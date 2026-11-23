@@ -1,0 +1,57 @@
+{
+  "lowrank": {
+    "defect": "lowrank",
+    "operation": {
+      "op": "svd_lowrank",
+      "pattern": "mid.0",
+      "rank_ratio": 0.15,
+      "modules": [
+        {
+          "module": "mid.0",
+          "shape": [
+            192,
+            192,
+            3,
+            3
+          ],
+          "rank": 29
+        }
+      ]
+    },
+    "changed_elements": 331776,
+    "changed_fraction": 0.3872666660441315
+  },
+  "prune": {
+    "defect": "prune",
+    "operation": {
+      "per_param": {
+        "enc2.0.weight": {
+          "pruned": 82944,
+          "total": 165888
+        }
+      },
+      "pruned": 82944,
+      "total": 165888
+    },
+    "changed_elements": 82944,
+    "changed_fraction": 0.09681666651103288
+  },
+  "gn_scale": {
+    "defect": "gn_scale",
+    "operation": {
+      "op": "gn_gain_rescale",
+      "pattern": "*",
+      "scale": 0.1,
+      "params": [
+        "stem.1.weight",
+        "enc1.1.weight",
+        "enc2.1.weight",
+        "mid.1.weight",
+        "dec1.1.weight",
+        "dec2.1.weight"
+      ]
+    },
+    "changed_elements": 672,
+    "changed_fraction": 0.0007843942888625349
+  }
+}

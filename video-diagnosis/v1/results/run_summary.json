@@ -1,0 +1,12 @@
+{
+  "seed": 0,
+  "n_val": 300,
+  "n_diagnoses": 6,
+  "n_result_rows": 15,
+  "n_main_gifs": 15,
+  "n_motion_clips": 72,
+  "no_training": true,
+  "no_backward": true,
+  "llm_input": "architecture_and_weight_statistics_only",
+  "elapsed_finalize_s": 5.3097217082977295
+}

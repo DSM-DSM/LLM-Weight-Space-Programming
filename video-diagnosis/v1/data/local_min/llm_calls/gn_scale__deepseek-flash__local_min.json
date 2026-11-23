@@ -1,0 +1,58 @@
+{
+  "tag": "gn_scale__deepseek-flash__local_min",
+  "model": "deepseek-flash",
+  "defect_ground_truth": "gn_scale",
+  "prompt_sha256": "f26423a58a3be96eea4a0c623e8b8a8b12b2753c6bf0d8311fed21b6f2b49356",
+  "route": "direct_api.deepseek.com",
+  "status": "ok",
+  "http_status": 200,
+  "raw_text": "{\"defect_type\":\"gn_scale\",\"layer\":\"all_gn\",\"severity\":\"severe\",\"rationale\":\"6个GroupNorm增益均精确降为原始的0.1，卷积与偏置不变，激活被整体缩小10倍。\",\"suggested_fix\":\"将各GroupNorm的weight恢复为原始尺度（或乘10）并继续训练。\",\"confidence\":1.0}",
+  "api": {
+    "tokens_in": 2023,
+    "tokens_out": 363,
+    "reasoning_chars": 931,
+    "finish_reason": "stop",
+    "api_model": "deepseek-flash"
+  },
+  "response": {
+    "id": "a102435e-a681-4832-ac48-7f9c38a805bd",
+    "object": "chat.completion",
+    "created": 1794908229,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"defect_type\":\"gn_scale\",\"layer\":\"all_gn\",\"severity\":\"severe\",\"rationale\":\"6个GroupNorm增益均精确降为原始的0.1，卷积与偏置不变，激活被整体缩小10倍。\",\"suggested_fix\":\"将各GroupNorm的weight恢复为原始尺度（或乘10）并继续训练。\",\"confidence\":1.0}",
+          "reasoning_content": "We need answer only JSON. Need analyze. We have stats: all conv weights unchanged, all biases unchanged. GroupNorm weights (gain) current exactly 0.1 * original across all six GN layers. Means/std/Fro scale by 0.1. So defect type gn_scale. Layer all_gn? The question candidate gn_scale: GroupNorm逐通道增益被整体缩放. It occurs all GroupNorm layers stem.1, enc1.1, enc2.1, mid.1, dec1.1, dec2.1. Severity? scale factor 0.1 severe? Need decide. Since all GN gains reduced to 10%, activations after GN scaled by 0.1 before ReLU, effectively drastically suppresses features at every block. likely severe. Confidence high 1.0. Rationale ≤80 Chinese chars. suggested_fix one sentence. JSON only.\n\nNeed ensure layer field \"all_gn\" per allowed. severity severe. Rationale: 六个GroupNorm增益权重均精确降为原始的0.1，偏置/卷积不变，激活整体缩小10倍。 Within 80 Chinese chars. suggested_fix: 将各GroupNorm的weight恢复/重新初始化为原始尺度（或乘10）并重训。 One sentence. Confidence 1.0. Need no markdown."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 2023,
+      "completion_tokens": 363,
+      "total_tokens": 2386,
+      "prompt_tokens_details": {
+        "cached_tokens": 1792
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 278
+      },
+      "prompt_cache_hit_tokens": 1792,
+      "prompt_cache_miss_tokens": 231
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "diagnosis": {
+    "defect_type": "gn_scale",
+    "layer": "all_gn",
+    "severity": "severe",
+    "rationale": "6个GroupNorm增益均精确降为原始的0.1，卷积与偏置不变，激活被整体缩小10倍。",
+    "suggested_fix": "将各GroupNorm的weight恢复为原始尺度（或乘10）并继续训练。",
+    "confidence": 1.0
+  },
+  "elapsed_s": 2.71
+}

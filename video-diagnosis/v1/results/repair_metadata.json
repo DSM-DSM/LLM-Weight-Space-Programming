@@ -1,0 +1,187 @@
+{
+  "lowrank": {
+    "kimi": {
+      "defect_type": "lowrank",
+      "layer": "mid.0",
+      "confidence": 0.995,
+      "budget": 25701,
+      "targets": [
+        "mid.0.weight"
+      ],
+      "algorithm": "weight_only_lowrank",
+      "edit_count": 25701,
+      "details": {
+        "mid.0.weight": {
+          "observed_rank": 29,
+          "tail_n": 163,
+          "residual_energy": 84.79492320517602,
+          "candidate_frobenius": 16.102128982543945
+        }
+      },
+      "edit_frac": 0.029999579788773822,
+      "target_numel": 331776
+    },
+    "deepseek": {
+      "defect_type": "lowrank",
+      "layer": "mid.0",
+      "confidence": 0.99,
+      "budget": 25701,
+      "targets": [
+        "mid.0.weight"
+      ],
+      "algorithm": "weight_only_lowrank",
+      "edit_count": 25701,
+      "details": {
+        "mid.0.weight": {
+          "observed_rank": 29,
+          "tail_n": 163,
+          "residual_energy": 84.79492320517602,
+          "candidate_frobenius": 16.102128982543945
+        }
+      },
+      "edit_frac": 0.029999579788773822,
+      "target_numel": 331776
+    },
+    "random": {
+      "algorithm": "uniform_random_position_0.1_tensor_std",
+      "edit_count": 25701,
+      "edit_frac": 0.029999579788773822,
+      "requested_edit_count": 25701,
+      "seed": 0
+    }
+  },
+  "prune": {
+    "kimi": {
+      "defect_type": "prune",
+      "layer": "enc2.0",
+      "confidence": 0.99,
+      "budget": 25701,
+      "targets": [
+        "enc2.0.weight"
+      ],
+      "algorithm": "weight_only_prune",
+      "edit_count": 25701,
+      "details": {
+        "enc2.0.weight": {
+          "missing": 82944,
+          "completion_rank": 8,
+          "iterations": 20
+        }
+      },
+      "edit_frac": 0.029999579788773822,
+      "target_numel": 165888
+    },
+    "deepseek": {
+      "defect_type": "prune",
+      "layer": "enc2.0",
+      "confidence": 0.99,
+      "budget": 25701,
+      "targets": [
+        "enc2.0.weight"
+      ],
+      "algorithm": "weight_only_prune",
+      "edit_count": 25701,
+      "details": {
+        "enc2.0.weight": {
+          "missing": 82944,
+          "completion_rank": 8,
+          "iterations": 20
+        }
+      },
+      "edit_frac": 0.029999579788773822,
+      "target_numel": 165888
+    },
+    "random": {
+      "algorithm": "uniform_random_position_0.1_tensor_std",
+      "edit_count": 25701,
+      "edit_frac": 0.029999579788773822,
+      "requested_edit_count": 25701,
+      "seed": 0
+    }
+  },
+  "gn_scale": {
+    "kimi": {
+      "defect_type": "gn_scale",
+      "layer": "all_gn",
+      "confidence": 0.999,
+      "budget": 25701,
+      "targets": [
+        "stem.1.weight",
+        "enc1.1.weight",
+        "enc2.1.weight",
+        "mid.1.weight",
+        "dec1.1.weight",
+        "dec2.1.weight"
+      ],
+      "algorithm": "weight_only_gn_scale",
+      "edit_count": 672,
+      "details": {
+        "stem.1.weight": {
+          "gain_scale": 10.000000656208455
+        },
+        "enc1.1.weight": {
+          "gain_scale": 9.999998828990586
+        },
+        "enc2.1.weight": {
+          "gain_scale": 10.000000166960755
+        },
+        "mid.1.weight": {
+          "gain_scale": 9.999999831659197
+        },
+        "dec1.1.weight": {
+          "gain_scale": 9.999999398772859
+        },
+        "dec2.1.weight": {
+          "gain_scale": 9.999999843424236
+        }
+      },
+      "edit_frac": 0.0007843942888625349,
+      "target_numel": 672
+    },
+    "deepseek": {
+      "defect_type": "gn_scale",
+      "layer": "all_gn",
+      "confidence": 1.0,
+      "budget": 25701,
+      "targets": [
+        "stem.1.weight",
+        "enc1.1.weight",
+        "enc2.1.weight",
+        "mid.1.weight",
+        "dec1.1.weight",
+        "dec2.1.weight"
+      ],
+      "algorithm": "weight_only_gn_scale",
+      "edit_count": 672,
+      "details": {
+        "stem.1.weight": {
+          "gain_scale": 10.000000656208455
+        },
+        "enc1.1.weight": {
+          "gain_scale": 9.999998828990586
+        },
+        "enc2.1.weight": {
+          "gain_scale": 10.000000166960755
+        },
+        "mid.1.weight": {
+          "gain_scale": 9.999999831659197
+        },
+        "dec1.1.weight": {
+          "gain_scale": 9.999999398772859
+        },
+        "dec2.1.weight": {
+          "gain_scale": 9.999999843424236
+        }
+      },
+      "edit_frac": 0.0007843942888625349,
+      "target_numel": 672
+    },
+    "random": {
+      "algorithm": "uniform_random_position_0.1_tensor_std",
+      "edit_count": 672,
+      "edit_frac": 0.0007843942888625349,
+      "requested_edit_count": 672,
+      "seed": 0
+    }
+  }
+}

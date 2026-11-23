@@ -1,0 +1,51 @@
+{
+  "status": "INDEPENDENT_CHECK_OK",
+  "table": {
+    "clean": {
+      "mse": 0.007580485228414053,
+      "ssim": 0.9228651258214013,
+      "impl_mse": 0.0075804851949214935,
+      "impl_ssim": 0.9228652715682983
+    },
+    "damaged_gn": {
+      "mse": 0.04031412189078375,
+      "ssim": 0.2515425340932075,
+      "impl_mse": 0.040314123034477234,
+      "impl_ssim": 0.25154146552085876
+    },
+    "repaired_gn_V0": {
+      "mse": 0.04031412189078375,
+      "ssim": 0.2515425340932075,
+      "impl_mse": 0.040314123034477234,
+      "impl_ssim": 0.25154146552085876
+    },
+    "repaired_gn_V1_llm": {
+      "mse": 0.0075804852113526755,
+      "ssim": 0.9228651260196328,
+      "impl_mse": 0.0075804851949214935,
+      "impl_ssim": 0.9228652715682983
+    },
+    "repaired_gn_V2_random": {
+      "mse": 0.040289445686775206,
+      "ssim": 0.25171281434142384,
+      "impl_mse": 0.04028944671154022,
+      "impl_ssim": 0.25171181559562683
+    },
+    "repaired_gn_V3_oracle": {
+      "mse": 0.007580485228414053,
+      "ssim": 0.9228651258214013,
+      "impl_mse": 0.0075804851949214935,
+      "impl_ssim": 0.9228652715682983
+    }
+  },
+  "worst_impl_mse_diff": 1.1436934871378313e-09,
+  "worst_impl_ssim_diff": 1.068572348716934e-06,
+  "worst_relative_mse_diff": 2.279734231818098e-05,
+  "worst_relative_ssim_diff": 3.5166078920000704e-05,
+  "implementation_equivalent": true,
+  "device_agreement": true,
+  "injection_gn_is_x0.1": true,
+  "other_tensors_untouched": true,
+  "oracle_equals_clean": true,
+  "changed_elements": 672
+}

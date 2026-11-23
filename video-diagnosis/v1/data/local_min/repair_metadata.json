@@ -1,0 +1,43 @@
+{
+  "V0": {
+    "algorithm": "none",
+    "edit_count": 0,
+    "edit_frac": 0.0
+  },
+  "V1_llm": {
+    "defect_type": "gn_scale",
+    "layer": "all_gn",
+    "confidence": 1.0,
+    "algorithm": "gn_gain_rescale_from_diagnosis",
+    "targets": [
+      "stem.1.weight",
+      "enc1.1.weight",
+      "enc2.1.weight",
+      "mid.1.weight",
+      "dec1.1.weight",
+      "dec2.1.weight"
+    ],
+    "multiplier": 10.0,
+    "multiplier_source": "parsed_from_prescription",
+    "prescription_text": "将各GroupNorm的weight恢复为原始尺度（或乘10）并继续训练。 6个GroupNorm增益均精确降为原始的0.1，卷积与偏置不变，激活被整体缩小10倍。",
+    "executed_route": "gn_gain_rescale(x10.000000)",
+    "untaken_prescription_routes": [
+      "继续训练"
+    ],
+    "edit_count": 672,
+    "target_numel": 672,
+    "edit_frac": 0.0007843942888625349
+  },
+  "V2_random": {
+    "algorithm": "uniform_random_position_0.1_tensor_std",
+    "requested_edit_count": 25701,
+    "edit_count": 25701,
+    "edit_frac": 0.029999579788773822,
+    "seed": 0
+  },
+  "V3_oracle": {
+    "algorithm": "exact_clean_state",
+    "edit_count": 672,
+    "edit_frac": 0.0007843942888625349
+  }
+}

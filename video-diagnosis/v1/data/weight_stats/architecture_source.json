@@ -1,0 +1,16 @@
+{
+  "checkpoint": "/data2/work/final-project/checkpoints/sprite_long48_seed0/best.pt",
+  "checkpoint_epoch": 38,
+  "checkpoint_val": {
+    "mse": 0.007580509185791015,
+    "psnr": 21.224308578376753,
+    "ssim": 0.9228651515642802
+  },
+  "checkpoint_meta": {
+    "torch": "2.12.0+cu130",
+    "params": 856712,
+    "device": "cuda",
+    "n_train": 2000
+  },
+  "note": "工单所写 /data2/work/docshift/final-project 不存在；实际只读资产位于 /data2/work/final-project。"
+}

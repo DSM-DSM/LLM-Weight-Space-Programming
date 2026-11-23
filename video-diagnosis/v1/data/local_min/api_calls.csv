@@ -1,0 +1,10 @@
+timestamp,tag,model,http_status,attempt,tokens_in,tokens_out,latency_s,finish_reason,api_model,route,error
+2026-11-17T17:32:52+0800,gn_scale__deepseek-flash__local_min,deepseek-flash,200,0,2023,474,3.928,stop,deepseek-flash,direct_api.deepseek.com,
+2026-11-17T17:33:54+0800,gn_scale__deepseek-flash__local_min,deepseek-flash,200,0,2023,1477,10.147,stop,deepseek-flash,direct_api.deepseek.com,
+2026-11-17T17:33:59+0800,gn_scale__deepseek-flash__local_min_repeat,deepseek-flash,200,0,2023,698,4.672,stop,deepseek-flash,direct_api.deepseek.com,
+2026-11-17T17:34:46+0800,gn_scale__deepseek-flash__local_min,deepseek-flash,200,0,2023,333,2.626,stop,deepseek-flash,direct_api.deepseek.com,
+2026-11-17T17:34:49+0800,gn_scale__deepseek-flash__local_min_repeat,deepseek-flash,200,0,2023,423,3.528,stop,deepseek-flash,direct_api.deepseek.com,
+2026-11-17T17:35:33+0800,gn_scale__deepseek-flash__local_min,deepseek-flash,200,0,2023,450,4.765,stop,deepseek-flash,direct_api.deepseek.com,
+2026-11-17T17:35:39+0800,gn_scale__deepseek-flash__local_min_repeat,deepseek-flash,200,0,2023,850,6.087,stop,deepseek-flash,direct_api.deepseek.com,
+2026-11-17T17:37:10+0800,gn_scale__deepseek-flash__local_min,deepseek-flash,200,0,2023,363,2.708,stop,deepseek-flash,direct_api.deepseek.com,
+2026-11-17T17:37:14+0800,gn_scale__deepseek-flash__local_min_repeat,deepseek-flash,200,0,2023,488,3.895,stop,deepseek-flash,direct_api.deepseek.com,

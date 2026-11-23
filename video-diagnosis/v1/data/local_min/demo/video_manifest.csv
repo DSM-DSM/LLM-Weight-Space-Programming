@@ -1,0 +1,5 @@
+comparison,labels_text,path,n_frames,size
+before,clean ‖ damaged,D:\博士课程\数据科学中的计算机技能Ⅰ\新方向\v1_video\local_min\demo\gn_scale_before.gif,8,384x856
+after_llm,clean ‖ damaged ‖ llm,D:\博士课程\数据科学中的计算机技能Ⅰ\新方向\v1_video\local_min\demo\gn_scale_after_llm.gif,8,576x856
+after_random,clean ‖ damaged ‖ random,D:\博士课程\数据科学中的计算机技能Ⅰ\新方向\v1_video\local_min\demo\gn_scale_after_random.gif,8,576x856
+after_oracle,clean ‖ damaged ‖ oracle,D:\博士课程\数据科学中的计算机技能Ⅰ\新方向\v1_video\local_min\demo\gn_scale_after_oracle.gif,8,576x856

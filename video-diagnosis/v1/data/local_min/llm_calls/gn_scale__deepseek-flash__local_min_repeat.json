@@ -1,0 +1,58 @@
+{
+  "tag": "gn_scale__deepseek-flash__local_min_repeat",
+  "model": "deepseek-flash",
+  "defect_ground_truth": "gn_scale",
+  "prompt_sha256": "f26423a58a3be96eea4a0c623e8b8a8b12b2753c6bf0d8311fed21b6f2b49356",
+  "route": "direct_api.deepseek.com",
+  "status": "ok",
+  "http_status": 200,
+  "raw_text": "{\"defect_type\":\"gn_scale\",\"layer\":\"all_gn\",\"severity\":\"severe\",\"rationale\":\"6个GroupNorm增益均精确变为原始0.1倍，偏置与卷积权重不变，逐层特征被强烈压缩，影响全网络。\",\"suggested_fix\":\"恢复各GroupNorm增益为原值或将缩放后的权重乘以10。\",\"confidence\":0.99}",
+  "api": {
+    "tokens_in": 2023,
+    "tokens_out": 488,
+    "reasoning_chars": 746,
+    "finish_reason": "stop",
+    "api_model": "deepseek-flash"
+  },
+  "response": {
+    "id": "e768f977-f6da-44ca-812f-b1beac7c970c",
+    "object": "chat.completion",
+    "created": 1794908231,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"defect_type\":\"gn_scale\",\"layer\":\"all_gn\",\"severity\":\"severe\",\"rationale\":\"6个GroupNorm增益均精确变为原始0.1倍，偏置与卷积权重不变，逐层特征被强烈压缩，影响全网络。\",\"suggested_fix\":\"恢复各GroupNorm增益为原值或将缩放后的权重乘以10。\",\"confidence\":0.99}",
+          "reasoning_content": "我们需要回答JSON，不能多余。需要分析。看表：所有卷积权重和bias不变，零比例0。所有GroupNorm权重（每个block的GN weight，即... .1.weight）当前变成原始的约0.1倍（1.047->0.1047等），均值、std、F范数都精确0.1倍。bias不变。这是所有6个GN的逐通道增益被整体缩放 0.1。类型gn_scale，layer all_gn，严重性？缩放0.1，即增益接近0.1，会显著抑制归一化后信号，ReLU后幅度缩小，可能严重？需要判断 mild/moderate/severe。整体增益缩到10%，所有GroupNorm。网络训练后GN weight均值1，scaled 0.1，相当于每层归一化输出乘0.1（偏置未变），信号逐层衰减且可能ReLU死角。6层，全部，严重。但卷积权重未补偿。severe 可能。置信0.99。rationale≤80字中文。suggested_fix一句话。输出JSON。需要确保仅JSON。 rationale concise: “6个GroupNorm增益均精确变为原始0.1倍，bias与卷积权重不变；逐层信号被强烈压缩。” ≤80。 layer all_gn。severity severe 或 moderate？ 如果增益0.1，GN层后ReLU输出缩小10倍，bias小于0.02，基本被压小。所有层会导致梯度/激活大幅衰减。severe。 但注意GN的增益初始化为1，当前0.1并非零，模型仍可能运行，但性能应显著下降。严重程度 severe 可能合理。 也可以 moderate？ 需要诊断缺陷类型。缺陷类型 gn_scale。 6个GN全部。严重：增益仅10%，严重削弱激活。 输出JSON。"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 2023,
+      "completion_tokens": 488,
+      "total_tokens": 2511,
+      "prompt_tokens_details": {
+        "cached_tokens": 1792
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 402
+      },
+      "prompt_cache_hit_tokens": 1792,
+      "prompt_cache_miss_tokens": 231
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "diagnosis": {
+    "defect_type": "gn_scale",
+    "layer": "all_gn",
+    "severity": "severe",
+    "rationale": "6个GroupNorm增益均精确变为原始0.1倍，偏置与卷积权重不变，逐层特征被强烈压缩，影响全网络。",
+    "suggested_fix": "恢复各GroupNorm增益为原值或将缩放后的权重乘以10。",
+    "confidence": 0.99
+  },
+  "elapsed_s": 3.9
+}

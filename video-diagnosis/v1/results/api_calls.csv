@@ -1,0 +1,7 @@
+timestamp,tag,model,protocol,http_status,attempt,tokens_in,tokens_out,latency_s,reasoning_chars,finish_reason,route,error
+2026-11-17T17:08:32+0800,lowrank__kimi-k3.1-pro,kimi-k3.1-pro,responses,200,0,5891,1783,70.251,4996,completed,relay_tunnel,
+2026-11-17T17:08:53+0800,lowrank__deepseek-v4.1-flash,deepseek-v4.1-flash,chat_completions,200,0,5916,2760,21.587,10261,stop,relay_tunnel,
+2026-11-17T17:09:59+0800,prune__kimi-k3.1-pro,kimi-k3.1-pro,responses,200,0,5891,1574,65.984,5255,completed,relay_tunnel,
+2026-11-17T17:10:19+0800,prune__deepseek-v4.1-flash,deepseek-v4.1-flash,chat_completions,200,0,5916,2337,19.238,8581,stop,relay_tunnel,
+2026-11-17T17:10:53+0800,gn_scale__kimi-k3.1-pro,kimi-k3.1-pro,responses,200,0,5899,996,33.927,3076,completed,relay_tunnel,
+2026-11-17T17:10:58+0800,gn_scale__deepseek-v4.1-flash,deepseek-v4.1-flash,chat_completions,200,0,5924,764,5.861,2404,stop,relay_tunnel,

@@ -1,0 +1,11 @@
+{
+  "status": "remote_checks_passed",
+  "result_rows": 15,
+  "diagnoses": 6,
+  "main_gifs": 15,
+  "motion_clips": 72,
+  "markdown_tables": 4,
+  "log_bytes": 69311,
+  "oracle_exact": true,
+  "random_budget_matched": true
+}
