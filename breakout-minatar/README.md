@@ -9,16 +9,16 @@
 |:---|:---|
 | 路径 | 内容 |
 |:---|:---|
-| `code/` | 核心实现：`encode6.py` 六通道语义编码、`minatar_breakout.py` 环境逐行复刻、`w*_build.py` 各容量档构建、`w*_forward.py` 前向预算迭代、`eval_breakout.py` 评测、`s7_*.py` 各消融臂 |
-| `scripts/` | 一次性工具与修复脚本（源文件名以 `_` 开头者） |
+| `code/` | 核心实现，按方向分子目录：`b1/`（B1 路）、`baseline/`（手工 PD 与随机基线）、`env/`（`encode6.py` 六通道语义编码、`minatar_breakout.py` 环境逐行复刻）、`eval/`（`eval_breakout.py` 等评测与重测入口）、`probe/`（`s7_*.py` 各消融臂与调用记录）、`weights/`（`w*_build.py` 各容量档构建、`w*_forward.py` 前向预算迭代）；入口脚本（`w128b_forward.py`、`eval_any.py`、`baseline_random.py` 等）、演示页生成器与形状自检留 `code/` 根，历史备份在 `code/archive/` |
+| `scripts/` | 一次性工具脚本，按用途分 `weights/`（w 系列构建/补丁/收尾）、`check/`（编号与重建校验、独立复核）、`slides/`（演示页验收）|
 | `data/weights/` | 各档最终权重 `*.npz`（`w32b_dsh.npz`、`w96b_dsh.npz`、`w128b_dsh.npz` 等） |
 | `data/w*_round_data/` | 50 轮逐轮前向记录（每轮一个 npz/json） |
 | `data/calls/` | LLM 调用原始记录（`*.jsonl` + `*.meta.json`） |
 | `data/breakout_weights/`、`data/stage_snap/` | 手工扫描权重与分阶段快照 |
-| `results/` | 评测输出：`eval_*.json` / `eval_*.md`、`*_rounds.json`、`s7_*.csv` 消融与预算表、`w*_diag/` 逐轮诊断 |
+| `results/` | 评测与实验产出，按方向分 `probe/`（`s7_*` 消融与零前向探针、`r01–r03`、`dump*`）、`weights/`（`w*_rounds/bilinear/forward_budget`、`w96b_*` 交付自检、`bn_*`/`diag_k4_*` 诊断、`w*_diag/` 逐轮诊断子目录）、`eval/`（`eval_*.json` 成品评测、`retest_results.json`）、`baseline/`（`ppo_600_wide.json`）；`w32b_rounds.json` 与 `w32b_initial_task.md` 因演示页生成器按 `results/` 根读取而留原位 |
 | `slides/` | 演示页全套：`SLIDES_weight_space_breakout.html`、`SLIDES_src_template.html`、`slide_tpl.html`、`rucsite.html`、`theme_pack.js`、`demo_breakout.gif`、`ruc_beamer_templates/` |
 | `figs/` | 论文图与作图脚本（`fig_*.png`、`make_*.py`） |
-| `docs/` | 报告与设计文档，总报告为 `REPORT_weight_space_breakout.md` |
+| `docs/` | 报告与设计文档：总报告 `REPORT_weight_space_breakout.md` 与汇报稿 `breakout_report_20261119.md` 留根；分析分 `design/`（`DESIGN_*.md`）、`eval/`（`eval_*.md`、`w96b_report.md`）、`forward_log/`（`*_forward_log.md`、`*_stage_log.md`）、`receipts/`（收据类）、`probe/`（`s7_mnist_pairs.md`）、`baseline/`（`ppo_600_wide.md`） |
 
 ## 入口命令
 
@@ -27,7 +27,7 @@
 python code/eval_breakout.py data/weights/w128b_dsh.npz --episodes 200 --seed 0
 
 # 前向预算迭代：跑第 k 轮、汇总成 rounds、只查看已消耗的前向次数
-python code/w128b_forward.py --round k --diag results/w128b_diag/w128b_roundk_diag.json
+python code/w128b_forward.py --round k --diag results/weights/w128b_diag/w128b_roundk_diag.json
 python code/w128b_forward.py --assemble
 python code/w128b_forward.py --ledger
 
