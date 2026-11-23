@@ -108,7 +108,7 @@
 | 页面数字 | 采用值 | 出处（文件 → 字段/位置） |
 |:---:|:---:|:---:|
 | 零前向最好 2.030、仍差两个数量级 | 2.030 | `REPORT_weight_space_breakout.md` §5.1、§六 第一条（工单给定值） |
-| 600 维编码器为人工设计、本项目实现 | — | `REPORT_weight_space_breakout.md` §2.1（`code/encode6.py`，非作者原版） |
+| 600 维编码器为人工设计、本项目实现 | — | `REPORT_weight_space_breakout.md` §2.1（`code/env/encode6.py`，非作者原版） |
 | v2 编码器方向可观测率 99.3% | 0.9930809781812857 | `atari_encoder_v2.json` → `s3_direction_observability.direction_observable_rate_v2` |
 | v2 分数未超 v1 | 47.834 vs 49.226（1,000 局，sticky 0.1） | `atari_v2_w32_eval_sticky010.json` → `mean` = 47.834；`atari_A_w32_eval_sticky010.json` → `mean` = 49.226 |
 | 跟列防守在约 70 分处饱和 | 69.645（1,000 局，sticky 0.1） | `atari_A_w128_eval100_sticky010.json` → `mean` = 69.645；`atari_v2_summary.md` §2（最终权重退化为纯跟列控制器的判别结果） |

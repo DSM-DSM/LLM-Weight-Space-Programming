@@ -15,7 +15,7 @@ w128（600→128→128→6，94,214 参数）上一版 50 次前向的均值只�
 
 ## 二、口径（与前几轮逐字一致）
 
-- 环境 `code/minatar_breakout.py`、编码 `code/encode6.py`：**只读**，md5 逐轮记录在回合 JSON 里。
+- 环境 `code/env/minatar_breakout.py`、编码 `code/env/encode6.py`：**只读**，md5 逐轮记录在回合 JSON 里。
 - `env.seed(1000+k)`，k 为轮次；sticky 0.1；单局上限 10,000 步；每次 200 局；动作按 softmax 采样，
   `np.random.default_rng(1000+k)`。
 - **噪声带每轮现场估计**（工单要求，不许用固定值）：
@@ -3526,7 +3526,7 @@ w128（600→128→128→6，94,214 参数）上一版 50 次前向的均值只�
 - **事故 2**：第 13 轮在串行批次里被中途终止（改用并行批次），该次未完成、未记台账，并行批次重跑。
 - **事故 3（影响归因，必须写明）**：并行批次里每轮都会继承上一轮的参数快照，而 `BASE` 没有钉死 `ph_c / dw_c`，于是 **R30 与 R31 继承了 R29 的 ph_c=12**（相位例外被破坏），两轮的 11.555 / 10.710 是**污染读数，不能用来归因 dw_c 或 dz**；R29 本身（ph_c=12 → 11.465）是有效读数，它说明 15 这个常数不能随便改小：ph_c=12 会让「砖块回弹帧（行 4、行差 0）」的线性形恰好等于 0，两相都不激活。其余 47 轮的参数快照逐轮核对过（`_w128b_paramcheck.py`），与计划一致。
 - 全程无梯度、无训练、无随机搜索：所有权重都是 `w128b_build.py` 里结构常数的解析函数；校准只有两件事——解角落常数补偿（3 个探针 × 10 个挡板列的实测-解方程）、解 β（一个未知量）。
-- 未修改 `code/encode6.py`、`code/minatar_breakout.py` 与任何既有 npz：每轮 env / encode6 md5 都记在回合 JSON 里（encode6 `0a8fb5830fab`、env `4fc13d13525c`），`w96_dsh.npz` / `w128_dsh.npz` 的 md5 与开工时一致（见 `verify_w128b.py`）。
+- 未修改 `code/env/encode6.py`、`code/env/minatar_breakout.py` 与任何既有 npz：每轮 env / encode6 md5 都记在回合 JSON 里（encode6 `0a8fb5830fab`、env `4fc13d13525c`），`w96_dsh.npz` / `w128_dsh.npz` 的 md5 与开工时一致（见 `verify_w128b.py`）。
 - 每轮权重快照：`w128b_round_data/w128b_weights_round{k}.npz`；交付的 `w128b_dsh.npz` = 第 35 轮的权重（该轮与第 14 轮是同一份配置，也是交付配置 C；权重由 `w128b_build.py` 从 `w128b_params_round35.json` 重建，md5 与快照一致）。
 - 未跑 1,000 局终评（不在本单范围）；本单只给 50×200 局的曲线与端点读数。
 

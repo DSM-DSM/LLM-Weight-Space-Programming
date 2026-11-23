@@ -61,6 +61,6 @@ python code/build_slides.py
 
 ## 已知限制
 
-- 600 维输入是本项目自研的 `code/encode6.py` 六通道语义编码（player / danger / reward / projectile / trail / gauge），**不是 MinAtar 原生 400 维四通道**；因此与 517.4 的对比只能读作「布局相似条件下的复刻」。
+- 600 维输入是本项目自研的 `code/env/encode6.py` 六通道语义编码（player / danger / reward / projectile / trail / gauge），**不是 MinAtar 原生 400 维四通道**；因此与 517.4 的对比只能读作「布局相似条件下的复刻」。
 - `data/calls/s7_feedback_01_BROKEN_3v8.jsonl` 是源目录里已标记为损坏的调用记录，按原名原样保留，未清洗。
 - 50 轮 × 200 局 = 10,000 局经验，与 PPO 每臂 1 亿步差四个数量级；两者的墙钟与算力不可换算比较。

@@ -2,7 +2,7 @@
 
 **目标**：MinAtar Breakout 的 600→32→32→6 网络，共 20,486 个参数（32*600+32 + 32*32+32 + 6*32+6），float64，不训练。
 
-**输入布局**：600 = 10×10×6，`idx = row*60 + col*6 + ch`；ch0 player / ch1 danger / ch2 reward / ch3 projectile / ch4 trail / ch5 gauge（以 `code/encode6.py` 为准，未修改该文件）。
+**输入布局**：600 = 10×10×6，`idx = row*60 + col*6 + ch`；ch0 player / ch1 danger / ch2 reward / ch3 projectile / ch4 trail / ch5 gauge（以 `code/env/encode6.py` 为准，未修改该文件）。
 
 **生成方式**：`w6_build_k4.py` 按 8 块增量长大；每块执行完立刻 `np.savez` 落盘并自检，自检结果写在本文件对应段落。权重是脚本里直接写出的 profile 展开，无训练、无梯度、无随机搜索。
 
@@ -197,7 +197,7 @@
 
 ## 最终前向自检（写完 20,486 个数之后）
 
-- state 来源：MinAtar Breakout 作者原版 Env（D:\博士课程\数据科学中的计算机技能Ⅰ\新方向\s7_weightgen\code\minatar_breakout.py，md5=4fc13d13525c975bfc92c16f7dd85e23）随机动作采样；编码用 code/encode6.py（md5=0a8fb5830fab7e358756f77a58a19310，未修改）
+- state 来源：MinAtar Breakout 作者原版 Env（D:\博士课程\数据科学中的计算机技能Ⅰ\新方向\s7_weightgen\code\minatar_breakout.py，md5=4fc13d13525c975bfc92c16f7dd85e23）随机动作采样；编码用 code/env/encode6.py（md5=0a8fb5830fab7e358756f77a58a19310，未修改）
 - 样本数：200
 - logit_std：5.131829（阈值 0.01）
 - 每个动作的 logit 均值：[0.0, -2.919759, -8.0, 0.839718, -8.0, -8.0]

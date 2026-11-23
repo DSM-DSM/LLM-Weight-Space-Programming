@@ -150,7 +150,7 @@ A.L.E: Arcade Learning Environment (version 0.12.1+8a8fafb)
 - 与第 1–50 轮（单进程串行共享一条 rng）相比，同一权重的均值有 ±1 量级抽样差（第 51 轮空操作复测
   给出 60.1650，第 52 轮同样 60.1650，说明并行口径本身是确定性的）；
   轮内比较一律同一口径，交付分数由未改动的 `code/atari_eval.py` 以 1,000 局给出。
-- 未改 `code/atari_encode.py`、`code/atari_eval.py`；未碰 w32/w64/w96 的产物与 out50 既有文件；
+- 未改 `code/encoder/atari_encode.py`、`code/atari_eval.py`；未碰 w32/w64/w96 的产物与 out50 既有文件；
   未装新包；未碰 4090D。新脚本与产物全部在远端新目录 `/data2/atari_work/a/p2out_w128/`。
 
 ## 8. 结论

@@ -51,12 +51,15 @@ import numpy as np
 
 gym.register_envs(ale_py)
 
+# 编码器已重组到 code/encoder/：挂上该子目录，--encoder atari_encode（模块名）继续可用
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "encoder"))
+
 Z95 = 1.959963984540054
 DEFAULT_SEEDS = (1000, 1001, 1002, 1003, 1004)
 
 
 def load_encoder(spec):
-    """支持 --encoder atari_encode（模块名）或 --encoder ./code/atari_encode.py（路径）。"""
+    """支持 --encoder atari_encode（模块名）或 --encoder ./code/encoder/atari_encode.py（路径）。"""
     if spec.endswith(".py") or os.sep in spec or "/" in spec:
         path = os.path.abspath(spec)
         modname = os.path.splitext(os.path.basename(path))[0]

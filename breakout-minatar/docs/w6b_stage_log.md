@@ -4,7 +4,7 @@
 
 **上一轮缺陷（本单要修的唯一问题）**：`w6_dsh_k4.npz` 的 w3 只读 h2[0]–h2[9]，而语义单元落在 h2[10]–h2[31]，语义量到输出层交集为空 —— `encode` 与 `encode_zeros` 的 logit 逐位相同（max-abs 差 0.000）。
 
-**输入布局**：600 = 10×10×6，`idx = row*60 + col*6 + ch`；ch0 player / ch1 danger / ch2 reward / ch3 projectile / ch4 trail / ch5 gauge（以 `code/encode6.py` 为准，未修改该文件）。
+**输入布局**：600 = 10×10×6，`idx = row*60 + col*6 + ch`；ch0 player / ch1 danger / ch2 reward / ch3 projectile / ch4 trail / ch5 gauge（以 `code/env/encode6.py` 为准，未修改该文件）。
 
 **语义行规划**：w1 第 0–7 行读 ch0、8–15 行读 ch3、**16–23 行读 ch1、24–31 行读 ch5**；w2 第 8–15 行（LOW）与 16–23 行（挡板位置）吃语义行；w3 六行一律同时读 h2[0..7] / h2[8..15] / h2[16..23] 三段。
 

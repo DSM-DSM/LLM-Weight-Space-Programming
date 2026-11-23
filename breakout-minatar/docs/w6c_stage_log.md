@@ -4,7 +4,7 @@
 
 **控制律**：PD 型追踪。目标列 L = 球列 + K·(球列 − 上一帧球列)（K=1.4），误差 e = L − 挡板列；e 越过死区就左右走，落在死区内就不动。前瞻项的物理理由：球与挡板水平速度都是 1 列/步，纯追踪永远追不上同向行进中的球。
 
-**输入布局**：600 = 10×10×6，`idx = row*60 + col*6 + ch`；ch0 player / ch1 danger / ch2 reward / ch3 projectile / ch4 trail / ch5 gauge（以 `code/encode6.py` 为准，未修改该文件）。
+**输入布局**：600 = 10×10×6，`idx = row*60 + col*6 + ch`；ch0 player / ch1 danger / ch2 reward / ch3 projectile / ch4 trail / ch5 gauge（以 `code/env/encode6.py` 为准，未修改该文件）。
 
 **语义通道的位置**：ch1（danger，第 26~29 行）与 ch5（gauge，第 22~25 行）全部接进 w2 的危险度组与挡板位置组（辅助段），**刻意不进 e 组**：w6b 的实测教训是语义量混进符号段再被 w3 左右反号读，会变成「球在高处恒定偏左」的偏置。
 
@@ -18,7 +18,7 @@
 
 **控制律**：PD 型追踪。目标列 L = 球列 + K·(球列 − 上一帧球列)（K=1.4），误差 e = L − 挡板列；e 越过死区就左右走，落在死区内就不动。前瞻项的物理理由：球与挡板水平速度都是 1 列/步，纯追踪永远追不上同向行进中的球。
 
-**输入布局**：600 = 10×10×6，`idx = row*60 + col*6 + ch`；ch0 player / ch1 danger / ch2 reward / ch3 projectile / ch4 trail / ch5 gauge（以 `code/encode6.py` 为准，未修改该文件）。
+**输入布局**：600 = 10×10×6，`idx = row*60 + col*6 + ch`；ch0 player / ch1 danger / ch2 reward / ch3 projectile / ch4 trail / ch5 gauge（以 `code/env/encode6.py` 为准，未修改该文件）。
 
 **语义通道的位置**：ch1（danger，第 26~29 行）与 ch5（gauge，第 22~25 行）全部接进 w2 的危险度组与挡板位置组（辅助段），**刻意不进 e 组**：w6b 的实测教训是语义量混进符号段再被 w3 左右反号读，会变成「球在高处恒定偏左」的偏置。
 
@@ -32,7 +32,7 @@
 
 **控制律**：PD 型追踪。目标列 L = 球列 + K·(球列 − 上一帧球列)（K=1.4），误差 e = L − 挡板列；e 越过死区就左右走，落在死区内就不动。前瞻项的物理理由：球与挡板水平速度都是 1 列/步，纯追踪永远追不上同向行进中的球。
 
-**输入布局**：600 = 10×10×6，`idx = row*60 + col*6 + ch`；ch0 player / ch1 danger / ch2 reward / ch3 projectile / ch4 trail / ch5 gauge（以 `code/encode6.py` 为准，未修改该文件）。
+**输入布局**：600 = 10×10×6，`idx = row*60 + col*6 + ch`；ch0 player / ch1 danger / ch2 reward / ch3 projectile / ch4 trail / ch5 gauge（以 `code/env/encode6.py` 为准，未修改该文件）。
 
 **语义通道的位置**：ch1（danger，第 26~29 行）与 ch5（gauge，第 22~25 行）全部接进 w2 的危险度组与挡板位置组（辅助段），**刻意不进 e 组**：w6b 的实测教训是语义量混进符号段再被 w3 左右反号读，会变成「球在高处恒定偏左」的偏置。
 

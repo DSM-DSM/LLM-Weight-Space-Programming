@@ -5,7 +5,7 @@
 口径：`ALE/Breakout-v5`、frameskip=4、TimeLimit(10000 agent step)、softmax 采样（非 argmax）、
 sticky 用 ALE `repeat_action_probability`；交付分为 1,000 局 = 5 组 × 200 局（reset 种子 1000–1004，
 组内共用一个环境种子，差异来自动作采样与 ALE 的 sticky RNG）。所有评测都由**未改动**的
-`code/atari_eval.py` 给出，编码器为 `code/atari_encode_v2.py`（800 维）。三个只读文件
+`code/atari_eval.py` 给出，编码器为 `code/encoder/atari_encode_v2.py`（800 维）。三个只读文件
 （`atari_encode.py`/`atari_eval.py`/`atari_encode_v2.py`）全程未改。
 
 ---

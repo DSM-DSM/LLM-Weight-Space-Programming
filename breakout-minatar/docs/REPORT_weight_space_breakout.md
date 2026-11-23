@@ -24,7 +24,7 @@ format:
 
 MinAtar 是 Atari 的紧凑重实现，Breakout 的状态是 10×10×4 的布尔张量，四个通道分别是挡板、球、轨迹、砖块。展平后 400 维，6 个动作（不动、左、上、右、下、发射），有效动作只有 0/1/3 三个。
 
-项目的主线网络是 600→32→32→6 及其加宽版本，隐层 tanh，输出 6 个 logit。600 维输入不是 MinAtar 原生维度（原生是 400 维四通道），而是把状态重新编码到 10×10×6 的语义通道（player、danger、reward、projectile、trail、gauge），展平后 600 维。这个编码由本项目实现，位于 `code/encode6.py`，**不是作者原版**，任何与 517.4 的对比都只能读作「布局相似条件下的复刻」。
+项目的主线网络是 600→32→32→6 及其加宽版本，隐层 tanh，输出 6 个 logit。600 维输入不是 MinAtar 原生维度（原生是 400 维四通道），而是把状态重新编码到 10×10×6 的语义通道（player、danger、reward、projectile、trail、gauge），展平后 600 维。这个编码由本项目实现，位于 `code/env/encode6.py`，**不是作者原版**，任何与 517.4 的对比都只能读作「布局相似条件下的复刻」。
 
 核心评测指标是单局得分，评估口径与博客一致：5 个种子各 200 回合共 1,000 局，动作从 softmax 采样，sticky action 概率 0.1，单局步数上限 10,000 步。
 
@@ -56,8 +56,8 @@ PPO 基线实现上有一个值得记录的优化。初版 rollout 每步把 bat
 
 |:---|:---|
 | 文件 | 职责 |
-|:---:`code/encode6.py`| 把 10×10×4 原生状态编码成 10×10×6 语义布局，含 `encode` 与 `encode_zeros` 两个版本 |
-|:---:`code/minatar_breakout.py`| MinAtar Breakout 的逐行等价复刻，用于本地前向 |
+|:---:`code/env/encode6.py`| 把 10×10×4 原生状态编码成 10×10×6 语义布局，含 `encode` 与 `encode_zeros` 两个版本 |
+|:---:`code/env/minatar_breakout.py`| MinAtar Breakout 的逐行等价复刻，用于本地前向 |
 |:---:`w96_build.py` / `w128b_build.py`| 各容量版本的权重构造器，含每轮修改的字面量表 |
 |:---:`w96_forward.py` / `w128b_forward.py`| 前向驱动，含预算硬上限与逐轮统计 |
 |:---:`eval6b.py` / `eval_w32b_run.py`| 1,000 局评估，口径与 `eval_robust.py` 逐行一致 |

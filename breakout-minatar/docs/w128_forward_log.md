@@ -14,10 +14,10 @@ w6d（600→64→64→6，43,014 参数，10 次前向）终评 **38.374**［35.
 
 ## 二、口径（与前几轮完全一致，逐轮记录 md5）
 
-- 环境：仓库内作者原版 `code/minatar_breakout.py`（未修改，逐轮打印 md5）；
-  外层包装与 `code/minatar_environment.py` 的 Environment 逐行等价（sticky 抽样走同一个 RandomState、
+- 环境：仓库内作者原版 `code/env/minatar_breakout.py`（未修改，逐轮打印 md5）；
+  外层包装与 `code/env/minatar_environment.py` 的 Environment 逐行等价（sticky 抽样走同一个 RandomState、
   `last_action` 跨局保留、`seed()` 同时种 `env.random` 与自身 random）。
-- 编码：`code/encode6.py` 的 `encode()`（完整 6 通道，未修改，逐轮打印 md5），展平 600 维。
+- 编码：`code/env/encode6.py` 的 `encode()`（完整 6 通道，未修改，逐轮打印 md5），展平 600 维。
 - 网络：600 → 128 → 128 → 6，隐层 tanh。参数量
   128·600+128 + 128·128+128 + 6·128+6 = 76,800+128+16,384+128+768+6 = **94,214**（`w128_build.py`
   每次构造都 assert 实测值）。
@@ -32,7 +32,7 @@ w6d（600→64→64→6，43,014 参数，10 次前向）终评 **38.374**［35.
 
 ### 3.1 先把上一版对物理的一处误读写清楚
 
-Breakout 源码（`code/minatar_breakout.py:62-96`）里，**撞墙、撞砖、撞顶、接球四种反弹都只翻转竖直方向**
+Breakout 源码（`code/env/minatar_breakout.py:62-96`）里，**撞墙、撞砖、撞顶、接球四种反弹都只翻转竖直方向**
 （映射 `[3,2,1,0]`：up-left→down-left、up-right→down-right…），水平方向只有撞墙时被夹到边界并翻向。
 所以球被挡板接起之后，**整个上升与下落过程水平方向不变**，"到第 8 行时的球列"就是
 
@@ -3418,7 +3418,7 @@ h2 对应 115 个单元：下降四族合取 40 + 挡板副本 9 + 方向副本 
 
 - 前向 **50 次，一次不多**：`w128_forward_budget.json` 逐条记录 round / seed / 200 局均值 / 权重 md5，第 51 次会被台账直接拒绝（批量脚本要跑第 50 轮时就被拒了，实测）。
 - 全程无梯度、无训练、无随机搜索：所有权重都是 `w128_build.py` 里结构常数的解析函数；校准只有「解方程 + 实测对账」两件事——五角常数补偿用实测常数解一次线性方程（并断言补后跨度 < 0.05），β 用两点探针解出。
-- 未修改 `code/encode6.py`（md5 `0a8fb5830fab`）与 `code/minatar_breakout.py`（md5 `4fc13d13525c`），50 轮逐轮记录；未改动任何既有 npz。
+- 未修改 `code/env/encode6.py`（md5 `0a8fb5830fab`）与 `code/env/minatar_breakout.py`（md5 `4fc13d13525c`），50 轮逐轮记录；未改动任何既有 npz。
 - 未跑 1,000 局终评（不在本单范围）。
 - 每轮权重快照：`w128_round_data/w128_weights_round{k}.npz` 与 `w128_params_round{k}.json`（k=0..49），交付轮是 k=49。
 

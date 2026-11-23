@@ -187,7 +187,7 @@ python code/atari_eval.py --policy random --episodes 50 --sticky 0.1 --out atari
 
 | 类别 | 内容 | 许可与出处 |
 |:---:|:---:|:---:|
-| 复用（环境库） | MinAtar 的 Breakout 环境实现；`code/minatar_breakout.py` 是 MinAtar Breakout 的逐行等价副本，供本地前向使用 | MIT，Kenny Young 与 Tian Tian，MinAtar 2019 |
+| 复用（环境库） | MinAtar 的 Breakout 环境实现；`code/env/minatar_breakout.py` 是 MinAtar Breakout 的逐行等价副本，供本地前向使用 | MIT，Kenny Young 与 Tian Tian，MinAtar 2019 |
 | 复用（Atari 环境） | gymnasium 1.4.0 与 ale-py 0.12.1 提供 `ALE/Breakout-v5`，ROM 由 ale-py 轮子内置 | MIT / GPL-2.0（ALE 本体），Farama Foundation |
 | 复用（思路与对照） | 原博客《Sparks of Weight-Space Programming》的思路与全部实验日志：https://rikiyat.github.io/blog/weight-space-programming/ 与 https://github.com/RikiyaT/lm_understand-logs | 仅作思路来源与对照，未复用其代码与权重 |
 | 复用（模板） | 演示页模板复用本人站点 ruc-yjy.site | 本人所有 |

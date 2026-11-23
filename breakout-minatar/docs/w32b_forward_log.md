@@ -1,7 +1,7 @@
 # w32b 前向预算消融：600→32→32→6（20,486 参数）× 50 次前向 × 每次 200 局
 
 **网络**：600 → 32 → 32 → 6（20,486 参数，float64，隐层 tanh，不训练、不梯度、不搜索）  
-**输入**：`code/encode6.py` 的 `encode()`（完整 6 通道，只读），展平 600 维  
+**输入**：`code/env/encode6.py` 的 `encode()`（完整 6 通道，只读），展平 600 维  
 **前向口径**：每次 200 局，`env.seed(1000+k)`，sticky=0.1，单局上限 10,000 步，动作从 softmax 采样（`np.random.default_rng(1000+k)`）  
 **前向预算**：50 次，一次不多（台账 `w32b_forward_budget.json` 逐条记录）  
 **对照**：w6c 同结构配 10 次前向（每次 100 局），1,000 局终评 **7.918** [7.377, 8.459]。  
@@ -1236,6 +1236,6 @@ R49  124.08 ██████████████████████�
 - 前向次数：**50 次 / 上限 50 次**，一次不多（台账 `w32b_forward_budget.json` 逐条记录轮次、seed、均值、sd、权重 md5、时间）。
 - 每次 200 局，`env.seed(1000+k)`，sticky=0.1，单局上限 10,000 步，softmax 采样：口径与 w6c/w6d 逐行一致。
 - 全程无梯度、无训练、无随机搜索：所有数字都是 Σ/W 的解析函数，每轮只改一处，改动写在 `w32b_build.py` 的 ROUND_EDITS 里（旧值→新值，逐轮可重建）。
-- `code/encode6.py`、`code/minatar_breakout.py` 与既有 npz 只读：每次前向 JSON 记录三个 md5（env `4fc13d13525c`、encode6 `0a8fb5830fab`、权重 md5）。
+- `code/env/encode6.py`、`code/env/minatar_breakout.py` 与既有 npz 只读：每次前向 JSON 记录三个 md5（env `4fc13d13525c`、encode6 `0a8fb5830fab`、权重 md5）。
 - 未跑 1,000 局终评（在本单的 deny 里）。
 

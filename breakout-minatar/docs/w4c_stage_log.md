@@ -3,7 +3,7 @@
 **目标**：只保留上一轮被证实有用的那一条改动（w3 宽覆盖 32 行），去掉自造的 danger/gauge 语义通道，
 把输入退回 MinAtar 原生四通道 400 维。参数量 32*400+32+32*32+32+6*32+6 = 12,800+32+1,024+32+192+6 = **14,086**，与 PPO 基线完全一致，可直接对比、无需折算。
 
-**输入布局**：400 = 10×10×4，`idx = row*40 + col*4 + ch`；ch0 paddle / ch1 ball / ch2 trail / ch3 brick，直接 `state.reshape(-1)`，**不调用 code/encode6.py**。
+**输入布局**：400 = 10×10×4，`idx = row*40 + col*4 + ch`；ch0 paddle / ch1 ball / ch2 trail / ch3 brick，直接 `state.reshape(-1)`，**不调用 code/env/encode6.py**。
 
 **w1 32 行分工**：A 段 0–7 读挡板列（ch0 第 9 行）、B 段 8–15 读球列（ch1，列 profile）、C 段 16–23 读球行（ch1，行 profile = 离底多近）、D 段 24–31 读砖块分布（ch3）与 trail/方向（ch2）。
 
@@ -20,7 +20,7 @@
 **目标**：只保留上一轮被证实有用的那一条改动（w3 宽覆盖 32 行），去掉自造的 danger/gauge 语义通道，
 把输入退回 MinAtar 原生四通道 400 维。参数量 32*400+32+32*32+32+6*32+6 = 12,800+32+1,024+32+192+6 = **14,086**，与 PPO 基线完全一致，可直接对比、无需折算。
 
-**输入布局**：400 = 10×10×4，`idx = row*40 + col*4 + ch`；ch0 paddle / ch1 ball / ch2 trail / ch3 brick，直接 `state.reshape(-1)`，**不调用 code/encode6.py**。
+**输入布局**：400 = 10×10×4，`idx = row*40 + col*4 + ch`；ch0 paddle / ch1 ball / ch2 trail / ch3 brick，直接 `state.reshape(-1)`，**不调用 code/env/encode6.py**。
 
 **w1 32 行分工**：A 段 0–7 读挡板列（ch0 第 9 行）、B 段 8–15 读球列（ch1，列 profile）、C 段 16–23 读球行（ch1，行 profile = 离底多近）、D 段 24–31 读砖块分布（ch3）与 trail/方向（ch2）。
 

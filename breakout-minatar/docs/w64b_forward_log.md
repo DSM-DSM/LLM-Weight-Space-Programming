@@ -1,7 +1,7 @@
 # w64b 前向预算实验：w6d 的 38.374 在五倍预算下还能走多远（600 → 64 → 64 → 6，43,014 参数，**50 次前向 × 200 局**）
 
 **网络**：600 → 64 → 64 → 6；参数 64·600+64 + 64·64+64 + 6·64+6 = 38,400+64+4,096+64+384+6 = **43,014**（`w64b_build.py` 每轮打印实测值核对，实测 43,014）
-**输入**：`code/encode6.py` 的 `encode()`（完整 6 通道，未修改），展平 600 维
+**输入**：`code/env/encode6.py` 的 `encode()`（完整 6 通道，未修改），展平 600 维
 **前向口径**：每次 **200 局**，`env.seed(1000+k)`，sticky=0.1，单局上限 10,000 步，动作从 softmax 采样（`default_rng(1000+k)`）
 **前向预算**：**50 次，一次不多**（台账 `w64b_forward_budget.json` 逐条记录）；总经验量 200 × 50 = **10,000 局**
 **起点**：`w6d_dsh.npz`（只读载入、不修改），文件 md5 `e95c02183262a89ba0dafe6dbc5a94a2`，数组内容 md5 `d879b02e46c3…`（= `w64b_build.py` 用 P0 逐位重建的结果，张量最大差 0.0，见 `w64b_build_report.json` 的 `bitwise_equal`）
@@ -1818,7 +1818,7 @@
 
 - 前向 **50 次，一次不多**：`w64b_forward_budget.json` 逐条记录 round / seed / 200 局均值 / 文件 md5 / 数组 md5 / 时间。
 - 全程**无梯度、无训练、无随机搜索**：所有权重都是 `w64b_build.py` 里结构常数的解析函数；校准只有解方程（β 增量重定位：按 d=0 残差相对 P0 的变化修正，并对 t_off 这类对称改动自动抵消）。
-- **未修改** `code/encode6.py`（md5 `0a8fb5830fab…`）、`code/minatar_breakout.py`（md5 `4fc13d13525c…`）与任何既有 npz（`w6d_dsh.npz` 只读，md5 仍是 `e95c02183262`）。
+- **未修改** `code/env/encode6.py`（md5 `0a8fb5830fab…`）、`code/env/minatar_breakout.py`（md5 `4fc13d13525c…`）与任何既有 npz（`w6d_dsh.npz` 只读，md5 仍是 `e95c02183262`）。
 - **未跑 1,000 局终评**（不在本单范围）。
 - 每轮权重快照：`w64b_round_data/w64b_weights_round{k}.npz`（k ≥ 1）；第 0 轮就是 `w6d_dsh.npz` 本身，可用 `python w64b_build.py --verify-w6d` 逐位重建（张量最大差 0.0）。
 

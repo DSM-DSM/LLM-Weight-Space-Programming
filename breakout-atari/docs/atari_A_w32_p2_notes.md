@@ -43,7 +43,7 @@ FIRE 次数、卡未发球局数、黏球局数）相加后与 `atari_A_round.ev
 
 ## 4. 未触碰的东西
 
-- `code/atari_encode.py`、`code/atari_eval.py`：只读调用，未改一个字节（第 51 轮的评测是
+- `code/encoder/atari_encode.py`、`code/atari_eval.py`：只读调用，未改一个字节（第 51 轮的评测是
   `import atari_A_round` 复用其 `evaluate`，源码未动）。
 - w64/w96/w128 的既有产物：只读。
 - 未装任何新包；`atari_A_build_p2.py` / `atari_A_round_p2*.py` 只依赖 numpy 与已有环境。

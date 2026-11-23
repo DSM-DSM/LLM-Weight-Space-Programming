@@ -3,10 +3,10 @@
 """w128b 前向评估：每次 200 局，产出十项读数 + 触顶统计。**每次调用消耗 1 次前向预算，上限 50 次。**
 
 口径（与本组前几轮一致，照 w6d/w96/w128_forward.py）：
-  - 环境：仓库内作者原版 code/minatar_breakout.py（未修改，脚本打印 md5）；
-    外层包装与 code/minatar_environment.py 的 Environment 逐行等价（sticky 抽样走同一个
+  - 环境：仓库内作者原版 code/env/minatar_breakout.py（未修改，脚本打印 md5）；
+    外层包装与 code/env/minatar_environment.py 的 Environment 逐行等价（sticky 抽样走同一个
     RandomState、last_action 跨局保留、seed() 同时种 env.random 与自身 random）。
-  - 编码：code/encode6.py 的 encode()（完整 6 通道，未修改，脚本打印 md5），展平 600 维。
+  - 编码：code/env/encode6.py 的 encode()（完整 6 通道，未修改，脚本打印 md5），展平 600 维。
   - env.seed(1000+k)，k 为轮次；动作从 softmax 采样，np.random.default_rng(1000+k)；
     sticky=0.1；单局上限 10,000 步。
 
@@ -72,7 +72,7 @@ def load_module(name, path):
 
 
 class EnvWrapper:
-    """与 code/minatar_environment.py 的 Environment 等价的最小包装（sticky 动作 + 随机种子）。"""
+    """与 code/env/minatar_environment.py 的 Environment 等价的最小包装（sticky 动作 + 随机种子）。"""
 
     def __init__(self, env_cls, sticky=STICKY):
         self.env = env_cls()

@@ -67,6 +67,6 @@ Asterix 与 Breakout 同为 400 维、通道结构对应（player / enemy / trai
 
 ## 六、文件位置
 
-本地 `新方向/s7_weightgen/`：`retest_results.json`、`supplement_results.json`、`code/eval_robust.py`、`code/retest_all.py`、`code/supplement.py`。
+本地 `新方向/s7_weightgen/`：`retest_results.json`、`supplement_results.json`、`code/eval/eval_robust.py`、`code/eval/retest_all.py`、`code/eval/supplement.py`。
 
 远端 `~/wsp_breakout/`：全部权重 `breakout_weights/`、`sweep/`、`v2/`，评估脚本 `eval_robust.py`、`retest_all.py`、`supplement.py`、`eval_any.py`。
