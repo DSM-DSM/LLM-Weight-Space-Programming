@@ -1,0 +1,14 @@
+{
+  "seed": 3,
+  "device": "auto",
+  "ckpt": "checkpoints/movingmnist_seed0/best.pt",
+  "data": "data/sprite/sprite_train.npz",
+  "val_data": "data/sprite/sprite_val.npz",
+  "out": "results/ablate_A1_no_diag_seed3.jsonl",
+  "doctor": "deepseek",
+  "rounds": 5,
+  "budget_steps": 400,
+  "steps_per_round": 80,
+  "finetune_n": 512,
+  "use_diagnostics": false
+}

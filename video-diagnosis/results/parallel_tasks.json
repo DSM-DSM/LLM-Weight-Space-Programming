@@ -1,0 +1,26 @@
+[
+  [
+    "python",
+    "scripts/run_surgery_loop.py",
+    "--config",
+    "results/parallel_cfg/seed0.json"
+  ],
+  [
+    "python",
+    "scripts/run_surgery_loop.py",
+    "--config",
+    "results/parallel_cfg/seed1.json"
+  ],
+  [
+    "python",
+    "scripts/run_surgery_loop.py",
+    "--config",
+    "results/parallel_cfg/seed2.json"
+  ],
+  [
+    "python",
+    "scripts/run_surgery_loop.py",
+    "--config",
+    "results/parallel_cfg/seed3.json"
+  ]
+]

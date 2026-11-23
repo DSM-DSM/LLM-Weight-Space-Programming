@@ -1,0 +1,17 @@
+{
+  "seed": 0,
+  "device": "auto",
+  "ckpt": "checkpoints/movingmnist_seed0/best.pt",
+  "data": "data/sprite/sprite_train.npz",
+  "val_data": "data/sprite/sprite_val.npz",
+  "finetune_n": 16,
+  "train_noise_sigma": 0.25,
+  "noise_kind": "gauss",
+  "budget_steps": 400,
+  "steps_per_round": 80,
+  "rounds": 5,
+  "out": "D:\\博士课程\\数据科学中的计算机技能Ⅰ\\final-project\\results\\regimes\\S1_B1_s0.jsonl",
+  "arm": "B1",
+  "steps_per_eval": 50,
+  "lr": 0.0001
+}

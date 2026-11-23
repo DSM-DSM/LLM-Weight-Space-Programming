@@ -1,0 +1,5 @@
+idx,seconds,returncode,cmd
+0,8.17,0,python scripts/run_surgery_loop.py --config results/parallel_cfg/seed0.json
+1,8.41,0,python scripts/run_surgery_loop.py --config results/parallel_cfg/seed1.json
+2,8.6,0,python scripts/run_surgery_loop.py --config results/parallel_cfg/seed2.json
+3,8.65,0,python scripts/run_surgery_loop.py --config results/parallel_cfg/seed3.json

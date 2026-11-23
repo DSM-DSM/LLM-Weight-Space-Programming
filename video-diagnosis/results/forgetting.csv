@@ -1,0 +1,5 @@
+experiment,adapt_ckpt,domainA_mse,domainA_ssim,note
+适配前(域A预训练),checkpoints/movingmnist_seed0/best.pt,0.025762,0.754542,基线
+B1 全量微调 1200步/16样本,results/regimes/ckpt_H2_1200.pt,0.061974,0.069453,σ=0.25
+B1 全量微调 3000步/16样本,results/regimes/ckpt_S2_3000.pt,0.073254,0.065662,σ=0.25
+Ours 受限编辑 1200步/16样本,results/regimes/H2_Ours_s0_best.pt,0.025809,0.703774,σ=0.25

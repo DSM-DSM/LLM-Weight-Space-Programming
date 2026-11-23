@@ -1,0 +1,14 @@
+{
+  "arm": "B1",
+  "seed": 1,
+  "device": "auto",
+  "ckpt": "checkpoints/movingmnist_seed0/best.pt",
+  "data": "data/sprite/sprite_train.npz",
+  "val_data": "data/sprite/sprite_val.npz",
+  "finetune_n": 16,
+  "train_noise_sigma": 0.25,
+  "budget_steps": 1200,
+  "steps_per_eval": 150,
+  "lr": 3e-05,
+  "out": "results/regimes/H2_B1lr3e5_s1.jsonl"
+}

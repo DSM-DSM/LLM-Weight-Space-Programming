@@ -1,0 +1,17 @@
+{
+  "seed": 1,
+  "device": "auto",
+  "ckpt": "checkpoints/movingmnist_seed0/best.pt",
+  "data": "data/sprite/sprite_train.npz",
+  "val_data": "data/sprite/sprite_val.npz",
+  "out": "results/small/Ours_small_seed1.jsonl",
+  "arm": "B1",
+  "budget_steps": 400,
+  "steps_per_eval": 50,
+  "finetune_n": 64,
+  "batch_size": 16,
+  "lr": 0.0001,
+  "doctor": "deepseek",
+  "rounds": 5,
+  "steps_per_round": 80
+}

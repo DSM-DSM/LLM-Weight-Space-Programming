@@ -1,0 +1,31 @@
+{
+  "seed": 0,
+  "frames": 12,
+  "n_input": 4,
+  "n_target": 8,
+  "size": [
+    64,
+    64
+  ],
+  "counts": {
+    "train": 2000,
+    "val": 300,
+    "test": 500
+  },
+  "files": {
+    "train": "data\\sprite\\sprite_train.npz",
+    "val": "data\\sprite\\sprite_val.npz",
+    "test": "data\\sprite\\sprite_test.npz"
+  },
+  "motions": [
+    "walk",
+    "run",
+    "jump",
+    "pause",
+    "teleport"
+  ],
+  "characters": [
+    "hero",
+    "villain"
+  ]
+}

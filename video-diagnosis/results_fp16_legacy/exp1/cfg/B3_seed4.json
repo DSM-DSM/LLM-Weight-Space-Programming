@@ -1,0 +1,13 @@
+{
+  "seed": 4,
+  "device": "auto",
+  "ckpt": "checkpoints/movingmnist_seed0/best.pt",
+  "data": "data/sprite/sprite_train.npz",
+  "val_data": "data/sprite/sprite_val.npz",
+  "out": "results/exp1/B3_seed4.jsonl",
+  "doctor": "random",
+  "rounds": 5,
+  "budget_steps": 400,
+  "steps_per_round": 80,
+  "finetune_n": 512
+}

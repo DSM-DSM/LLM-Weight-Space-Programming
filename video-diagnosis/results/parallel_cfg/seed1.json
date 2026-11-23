@@ -1,0 +1,14 @@
+{
+  "doctor": "random",
+  "rounds": 2,
+  "budget_steps": 400,
+  "steps_per_round": 100,
+  "finetune_n": 512,
+  "seed": 1,
+  "device": "auto",
+  "ckpt": "checkpoints/movingmnist_seed0/best.pt",
+  "data": "data/sprite/sprite_train.npz",
+  "val_data": "data/sprite/sprite_val.npz",
+  "out": "results/parallel_bench_surgery_1.jsonl",
+  "comment": "随机处方基准 B3：不需要 API key 的最小闭环"
+}

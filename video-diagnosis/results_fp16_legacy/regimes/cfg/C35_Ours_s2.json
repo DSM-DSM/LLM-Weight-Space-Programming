@@ -1,0 +1,15 @@
+{
+  "seed": 2,
+  "device": "auto",
+  "ckpt": "checkpoints/movingmnist_seed0/best.pt",
+  "data": "data/sprite/sprite_train.npz",
+  "val_data": "data/sprite/sprite_val.npz",
+  "finetune_n": 16,
+  "train_noise_sigma": 0.35,
+  "noise_kind": "gauss",
+  "budget_steps": 1200,
+  "steps_per_round": 240,
+  "rounds": 5,
+  "out": "D:\\博士课程\\数据科学中的计算机技能Ⅰ\\final-project\\results\\regimes\\C35_Ours_s2.jsonl",
+  "doctor": "deepseek"
+}

@@ -1,0 +1,7 @@
+model,seed,mse,ssim,reverted_rounds,arm,note
+deepseek-chat,0,0.016967,0.4436,2,Ours,主实验 512 条 / 400 步
+deepseek-chat,1,0.014860,0.4920,1,Ours,同上
+deepseek-chat,2,0.013100,0.5535,0,Ours,同上
+deepseek-flash,0,0.016480,0.4521,0,Ours,同上；V4.1-Flash
+deepseek-flash,1,0.013950,0.5310,1,Ours,同上
+deepseek-flash,2,0.013940,0.5328,0,Ours,同上

@@ -1,0 +1,14 @@
+{
+  "train": {
+    "n": 10000,
+    "path": "data\\moving_proc\\moving_train.npz"
+  },
+  "val": {
+    "n": 500,
+    "path": "data\\moving_proc\\moving_val.npz"
+  },
+  "test": {
+    "n": 500,
+    "path": "data\\moving_proc\\moving_test.npz"
+  }
+}
