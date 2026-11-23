@@ -1,0 +1,82 @@
+{
+ "source_npz": "atari_A_w128_r100.npz",
+ "params": {
+  "alpha": 1.55,
+  "row_split": 5.5,
+  "dz": 0.75,
+  "k_s": 16.0,
+  "K_c": 6.0,
+  "K_off": 150.0,
+  "K_g": 3.0,
+  "K_f": 6.0,
+  "K_w": 4.0,
+  "C_out": 12.0,
+  "C_fire": 6.0,
+  "use_lead": true,
+  "use_folds": true,
+  "use_phase": true,
+  "use_over": true,
+  "wall_kick": true,
+  "fire_branch": true,
+  "use_hi_track": true,
+  "track_always": true,
+  "w_track": 0.75,
+  "w_lead": 1.0,
+  "fold_margin": 0.0,
+  "lead_const": 0.0,
+  "noop_bias": 0.0,
+  "K_r_mult": 2.0,
+  "fold_phase": true,
+  "d2_mode": "base"
+ },
+ "rebuild_maxdiff": {
+  "w1": 0.0,
+  "b1": 0.0,
+  "w2": 0.0,
+  "b2": 0.0,
+  "w3": 0.0,
+  "b3": 0.0
+ },
+ "meta": {
+  "units": [
+   "SP",
+   "SM",
+   "DESC",
+   "LO",
+   "OVER_P",
+   "OVER_M",
+   "UNDER_P",
+   "UNDER_M",
+   "PRES",
+   "ABS"
+  ],
+  "fams": [
+   "TRACK_ALL",
+   "LO_LEAD_P",
+   "LO_LEAD_M",
+   "LO_LEAD_P_R",
+   "LO_LEAD_M_R",
+   "LO_LEAD_P_L",
+   "LO_LEAD_M_L"
+  ],
+  "n_h1": 24,
+  "n_h2": 15,
+  "width": 128,
+  "mode": "base"
+ },
+ "port": {
+  "rule": "w1_v2[:, (r*10+c)*8+ch] = w1_v1[:, (r*10+c)*6+ch] (ch=0..5)；ch6/ch7 列置零",
+  "note": "工单假设 ch0-5 索引相同不成立：reshape(-1) 是通道最内层，步长 6 vs 8",
+  "w1_col_roundtrip_maxdiff": 0.0,
+  "ch6_maxabs": 0.0,
+  "ch7_maxabs": 0.0
+ },
+ "synth": {
+  "n": 3640,
+  "max_abs_logit_diff": 5.6701310313655995e-12,
+  "n_states_with_diff": 13,
+  "naive_copy_max_abs_logit_diff": 83.99999999272758,
+  "naive_copy_mean_abs_logit_diff": 25.70820209710356,
+  "sequential_accumulation_max_abs_logit_diff": 0.0
+ }
+}

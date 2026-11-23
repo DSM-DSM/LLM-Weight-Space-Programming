@@ -1,0 +1,12 @@
+{
+ "weights": "/data2/atari_work/b1/weights/b1_r21.npz",
+ "episodes": 20,
+ "sticky": 0.1,
+ "dz": 0.5,
+ "frames_with_ball": 17839,
+ "agree_with_lead": 0.6293514210437805,
+ "agree_with_track": 0.6209428779640115,
+ "frames_lead_differs_from_track": 371,
+ "agree_with_lead_when_differ": 0.7008086253369272,
+ "agree_with_track_when_differ": 0.29649595687331537
+}

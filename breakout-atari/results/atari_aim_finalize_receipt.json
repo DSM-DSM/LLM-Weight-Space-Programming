@@ -1,0 +1,18 @@
+{
+ "merged_rounds": 50,
+ "accepted": 0,
+ "final_sha256": "1ae55e04ddad88afb762cc10df756a183f1b217307d4cf48f749f2163b56e287",
+ "anchor_sha256": "b545284fdb0d2fcea69a233fdf67c48d9f07006a8c1e1c26af1f7f16c954a4b3",
+ "weights_array_equal": {
+  "w1": true,
+  "b1": true,
+  "w2": true,
+  "b2": true,
+  "w3": true,
+  "b3": true
+ },
+ "identical_function": true,
+ "forward_maxdiff": 0.0,
+ "note": "np.savez 写时间戳，文件 sha256 不同不代表权重不同；判等用权重数组逐元素比较（全 True）",
+ "final_eval_source": "atari_aim_base_eval_sticky{010,025}.json（权重 sha256 相同）"
+}
