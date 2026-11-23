@@ -33,19 +33,19 @@ video-diagnosis/dist/
 # ---- 5. 命中敏感信息但按纪律不得修改的数据文件 ----
 #   数据文件（.json/.jsonl/.csv）只读，不做脱敏；逐条登记在
 #   _migration\pending_sanitization.csv，由用户决定后续处置。
-breakout-atari/results/atari_aplus_diag.json
-breakout-atari/results/atari_encoder.json
-breakout-atari/results/atari_env_setup.json
-breakout-atari/results/atari_probe.json
-breakout-atari/results/atari_work_diag.json
-breakout-minatar/results/eval_dsh_weights.json
-breakout-minatar/results/eval_raw_bn_dsh_k4_rep0.json
-breakout-minatar/results/eval_raw_bn_repro_a1_k4_rep0.json
-breakout-minatar/results/eval_raw_bn_repro_a3_k2_rep0.json
-breakout-minatar/results/eval_w4c.json
-breakout-minatar/results/eval_w6_dsh.json
-breakout-minatar/results/eval_w6_recheck.json
-breakout-minatar/results/eval_w6b.json
-breakout-minatar/results/eval_w6c.json
-breakout-minatar/results/eval_w6d.json
-breakout-minatar/results/eval_w96.json
+breakout-atari/results/route_a/atari_aplus_diag.json
+breakout-atari/results/encoder/atari_encoder.json
+breakout-atari/results/probe/atari_env_setup.json
+breakout-atari/results/probe/atari_probe.json
+breakout-atari/results/probe/atari_work_diag.json
+breakout-minatar/results/eval/eval_dsh_weights.json
+breakout-minatar/results/weights/eval_raw_bn_dsh_k4_rep0.json
+breakout-minatar/results/weights/eval_raw_bn_repro_a1_k4_rep0.json
+breakout-minatar/results/weights/eval_raw_bn_repro_a3_k2_rep0.json
+breakout-minatar/results/eval/eval_w4c.json
+breakout-minatar/results/eval/eval_w6_dsh.json
+breakout-minatar/results/eval/eval_w6_recheck.json
+breakout-minatar/results/eval/eval_w6b.json
+breakout-minatar/results/eval/eval_w6c.json
+breakout-minatar/results/eval/eval_w6d.json
+breakout-minatar/results/eval/eval_w96.json
