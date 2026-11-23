@@ -1,0 +1,22 @@
+{
+  "title": "对照：整块关掉回弹族接线（bounce_p 0，与 dz 1.25 定版配成一对）",
+  "diagnosis": "在最好的 dz 上重做一次「接线 vs 不接线」的同容量对照，这是工单第三条要的直接证据。",
+  "change_summary": "bounce_p 0.05→0.00",
+  "overrides": {
+    "K_c": 6.0,
+    "K_off": 150.0,
+    "k_s": 0.6,
+    "n_up": 12,
+    "tau_up_step": 0.9,
+    "bounce_p": 0.05,
+    "use_depth2": false,
+    "depth2_p": 0.0,
+    "dz": 1.25,
+    "off_bias": 0.33,
+    "lead": 0.0,
+    "phase_fix": true,
+    "dir_wall_fix": true,
+    "use_asc": true,
+    "use_bounce": false
+  }
+}

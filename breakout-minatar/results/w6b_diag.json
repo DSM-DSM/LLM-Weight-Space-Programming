@@ -1,0 +1,68 @@
+{
+  "file": "w6b_dsh_k4.npz",
+  "npz_md5": "fd04bf96894579633c7b2591514080a9",
+  "thresholds": {
+    "semantic_row_share": 0.6,
+    "h1_unit_w2_share": 0.05,
+    "semantic_to_output_intersection_min": 8,
+    "w3_unique_h2_rows_min": 16,
+    "max_abs_logit_diff_min": 0.01,
+    "logit_std_min": 0.5,
+    "corr_signed_drive_min": 0.5
+  },
+  "n_states": 200,
+  "state_source": "MinAtar Breakout 作者原版 Env 随机动作采样（同 w6b_wiring.json）",
+  "logit_std": 6.875661,
+  "logit_std_per_action": [
+    0.557491,
+    10.287053,
+    0.107091,
+    10.251579,
+    0.094574,
+    0.085145
+  ],
+  "logit_mean_per_action": [
+    -0.216389,
+    -2.760124,
+    -7.950403,
+    -0.734036,
+    -8.028868,
+    -8.04461
+  ],
+  "corr_signed_drive": 0.92056,
+  "sign_agree": 1.0,
+  "mean_diff_ball_right": 22.0484,
+  "mean_diff_aligned": 0.2197,
+  "mean_diff_ball_left": -15.8466,
+  "n_ball_right": 85,
+  "n_aligned": 22,
+  "n_ball_left": 93,
+  "corr_urgency_vs_ball_row": 0.950128,
+  "urgency_gain_ball_low_minus_high": 1.211313,
+  "urgency_mean_ball_low": -1.2446,
+  "urgency_mean_ball_high": -2.4559,
+  "ball_row_hist": {
+    "3": 23,
+    "4": 35,
+    "5": 35,
+    "6": 35,
+    "7": 36,
+    "8": 36
+  },
+  "greedy_action_hist": {
+    "0": 22,
+    "1": 90,
+    "2": 0,
+    "3": 88,
+    "4": 0,
+    "5": 0
+  },
+  "checks": {
+    "logit_std_gt_0.5": true,
+    "corr_signed_drive_gt_0.5": true,
+    "sign_agree_gt_0.5": true,
+    "urgency_gain_positive": true
+  },
+  "passed": true,
+  "note": "前向公式：logits = w3·tanh(w2·tanh(w1·x + b1) + b2) + b3（输出层无激活）。corr_signed_drive = corr(logit[3]−logit[1], 球列−挡板列)，衡量'往球那边推'的方向正确性；corr_urgency_vs_ball_row = corr(½(logit[1]+logit[3]), 球行)，球行越大=球越贴底，正值表示 danger 语义确实把左右两行一起抬高（贴底时急），这是 w3 第 8~15 段（ch1 的危险度）真正进了输出层的直接证据。"
+}

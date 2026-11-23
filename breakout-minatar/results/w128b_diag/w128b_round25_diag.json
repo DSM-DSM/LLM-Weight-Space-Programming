@@ -1,0 +1,22 @@
+{
+  "title": "容量对照：整块关掉上升相四族（48 单元读数归零）",
+  "diagnosis": "工单要的「构造 vs 容量」对照：单元一个不少（仍 94,214 参数），只把上升相读数归零。96 那版这一项值 −94.455。",
+  "change_summary": "use_asc off",
+  "overrides": {
+    "K_c": 6.0,
+    "K_off": 150.0,
+    "k_s": 0.6,
+    "n_up": 12,
+    "tau_up_step": 0.9,
+    "bounce_p": 0.05,
+    "use_depth2": false,
+    "depth2_p": 0.0,
+    "dz": 1.25,
+    "off_bias": 0.33,
+    "lead": 0.0,
+    "phase_fix": true,
+    "dir_wall_fix": true,
+    "use_asc": false,
+    "use_bounce": true
+  }
+}

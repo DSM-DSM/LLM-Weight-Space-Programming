@@ -1,0 +1,23 @@
+{
+  "title": "方向墙修正幅度收一档（dw_c 27→30）",
+  "diagnosis": "左墙停留帧判 +1 的裕度变化。",
+  "change_summary": "dw_c 27.0→30.0",
+  "overrides": {
+    "K_c": 6.0,
+    "K_off": 150.0,
+    "k_s": 0.6,
+    "n_up": 12,
+    "tau_up_step": 0.9,
+    "bounce_p": 0.05,
+    "use_depth2": false,
+    "depth2_p": 0.0,
+    "dz": 1.25,
+    "off_bias": 0.33,
+    "lead": 0.0,
+    "phase_fix": true,
+    "dir_wall_fix": true,
+    "use_asc": true,
+    "use_bounce": true,
+    "dw_c": 30.0
+  }
+}

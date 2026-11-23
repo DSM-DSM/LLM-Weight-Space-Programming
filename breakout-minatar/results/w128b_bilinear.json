@@ -1,0 +1,113 @@
+{
+  "params_snapshot": "w128b_round_data/w128b_params_round35.json",
+  "n_params": 94214,
+  "criterion": {
+    "landing_gt": 0.5,
+    "bounce_gt": 0.4,
+    "w3_bounce_l1_gt": 0.0,
+    "agree_dn_gt": 0.9,
+    "split": "合成状态按球列奇偶对半切，报测试集 R²；特征只用实际接线的 h2 单元；岭回归（特征数与样本数同量级，必须正则）"
+  },
+  "tests": {
+    "landing_desc": {
+      "n_tr": 171,
+      "n_te": 171,
+      "n_feat": 40,
+      "r2_test": 0.62411,
+      "r2_insample": 0.645626
+    },
+    "landing_asc": {
+      "n_tr": 81,
+      "n_te": 81,
+      "n_feat": 72,
+      "r2_test": 0.994371,
+      "r2_insample": 0.999624
+    },
+    "bounce_col_asc": {
+      "n_tr": 81,
+      "n_te": 81,
+      "n_feat": 24,
+      "r2_test": 0.818465,
+      "r2_insample": 0.83715
+    },
+    "landing_all": {
+      "n_tr": 252,
+      "n_te": 252,
+      "n_feat": 112,
+      "r2_test": 0.726374,
+      "r2_insample": 0.759244
+    },
+    "landing_ballcol_only": {
+      "n_tr": 252,
+      "n_te": 252,
+      "n_feat": 1,
+      "r2_test": 0.031764,
+      "r2_insample": 0.033421
+    },
+    "landing_raw600": {
+      "n_tr": 252,
+      "n_te": 252,
+      "n_feat": 600,
+      "r2_test": -0.659533,
+      "r2_insample": -0.415796
+    },
+    "landing_no_asc_no_bounce": {
+      "n_tr": 252,
+      "n_te": 252,
+      "n_feat": 88,
+      "r2_test": 0.398033,
+      "r2_insample": 0.41125
+    }
+  },
+  "readout_accuracy_desc": {
+    "n": 144,
+    "max_abs_err": 0.001,
+    "p99_abs_err": 0.001,
+    "share_within_05": 1.0
+  },
+  "readout_l1": {
+    "asc": 656.6399999999996,
+    "bounce": 34.56000000000001,
+    "depth2": 0.0
+  },
+  "agree_descending": 0.977778,
+  "agree_ascending": 0.970988,
+  "agree_all": 0.974383,
+  "agree_descending_without_phase_dir_fix": 0.977778,
+  "precision_dn": 0.888889,
+  "precision_up": 0.888889,
+  "bias_dn": 5e-06,
+  "bias_up": -0.075147,
+  "n_states": 3240,
+  "comps": {
+    "mask_w": [
+      0.0,
+      -1.7048853557212311,
+      -0.7885787287628077
+    ],
+    "consts": {
+      "desc": -64.2,
+      "asc_p": -62.495,
+      "asc_m": -63.411
+    },
+    "const_after": {
+      "desc": -62.953,
+      "asc_p": -62.953,
+      "asc_m": -62.953
+    },
+    "const_spread": 3.5140246268383635e-09,
+    "pad_drift": {
+      "desc": 0.0,
+      "asc_p": 0.0,
+      "asc_m": 0.0
+    }
+  },
+  "beta": 62.953267,
+  "passes": {
+    "landing_gt05": true,
+    "bounce_gt04": true,
+    "w3_bounce_l1_gt0": true,
+    "agree_dn_gt09": true
+  },
+  "verdict": "landing_gt05：过；bounce_gt04：过；w3_bounce_l1_gt0：过；agree_dn_gt09：过"
+}

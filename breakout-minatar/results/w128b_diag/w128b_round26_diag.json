@@ -1,0 +1,22 @@
+{
+  "title": "上升阶梯改回 8 阈值 × 1.2 列（覆盖 0.5~8.9）",
+  "diagnosis": "阶梯密度对照：看「加密」到底换多少分。",
+  "change_summary": "n_up 12→8；tau_up_step 0.9→1.2",
+  "overrides": {
+    "K_c": 6.0,
+    "K_off": 150.0,
+    "k_s": 0.6,
+    "n_up": 8,
+    "tau_up_step": 1.2,
+    "bounce_p": 0.05,
+    "use_depth2": false,
+    "depth2_p": 0.0,
+    "dz": 1.25,
+    "off_bias": 0.33,
+    "lead": 0.0,
+    "phase_fix": true,
+    "dir_wall_fix": true,
+    "use_asc": true,
+    "use_bounce": true
+  }
+}

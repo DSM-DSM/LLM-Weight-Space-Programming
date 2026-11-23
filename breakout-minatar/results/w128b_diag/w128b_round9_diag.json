@@ -1,0 +1,22 @@
+{
+  "title": "对照消融：关掉相位例外（退回 w128 的相位单元）",
+  "diagnosis": "工单第一条的同容量消融：相位退回 tanh(K_dy·行差 + K_dy/2)，行差 0 时输出 0、两相都不激活。96 那版这一项值 −183.445。",
+  "change_summary": "phase_fix on→off",
+  "overrides": {
+    "K_c": 6.0,
+    "K_off": 150.0,
+    "k_s": 0.6,
+    "n_up": 12,
+    "tau_up_step": 0.9,
+    "bounce_p": 0.05,
+    "use_depth2": false,
+    "depth2_p": 0.0,
+    "dz": 1.5,
+    "off_bias": 0.33,
+    "lead": 0.0,
+    "phase_fix": false,
+    "dir_wall_fix": true,
+    "use_asc": true,
+    "use_bounce": true
+  }
+}

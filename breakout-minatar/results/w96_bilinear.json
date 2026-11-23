@@ -1,0 +1,131 @@
+{
+  "n_params": 67590,
+  "threshold_sign_accuracy": 0.979592,
+  "measure_max_abs_err_vs_2Lm10": 1.129662,
+  "r2_h2_vs_landing_test": 0.992943,
+  "r2_raw600_vs_landing_test": -0.015891,
+  "r2_ballcol_vs_landing_test": 0.114664,
+  "r2_h2_vs_landing_ascending_test": 0.531589,
+  "r2_h2_vs_landing_ascending_r4_test": 0.559775,
+  "r2_h2_vs_bouncecol_folded_test": -0.745722,
+  "r2_h2_vs_bouncecol_unfolded_test": 0.951136,
+  "r2_h2_vs_landing_ascending_no_asc_families": 0.359763,
+  "r2_h2_vs_bouncecol_unfolded_no_asc_families": -0.0,
+  "n_descending_states": 160,
+  "n_ascending_states": 180,
+  "agree_descending": 1.0,
+  "agree_ascending": 0.900556,
+  "agree_ascending_r4": 0.901,
+  "agree_all": 0.947353,
+  "agree_descending_without_product": 0.499375,
+  "split_note": "按球列奇偶对半切，测试集上的 R²；特征只用实际接线的 h2 单元",
+  "criteria": {
+    "landing_r2_gt": 0.5,
+    "bounce_r2_gt": 0.4
+  },
+  "verdict": "乘积项成立：h2 对落点列线性 R² = 0.9929（测试集，判据 > 0.5）；对回弹点列（展开坐标）R² = 0.9511（判据 > 0.4）；去掉上升相四族后上升相 R² 从 0.5316 掉到 0.3598，说明 R² 不是靠容量堆出来的",
+  "params": {
+    "k_s": 0.6,
+    "K_e": 4.0,
+    "K_g": 6.0,
+    "K_dy": 12.0,
+    "K_c": 6.0,
+    "K_off": 150.0,
+    "K_p": 1.0,
+    "C_out": 8.0,
+    "dz": 1.5,
+    "calib": [
+      57.017808,
+      -10.000005,
+      -11.983084,
+      0.000887
+    ],
+    "n_dn": 10,
+    "tau_dn0": 0.5,
+    "tau_dn_step": 1.0,
+    "n_up": 6,
+    "tau_up0": 0.5,
+    "tau_up_step": 2.0,
+    "asc_w": 2.0,
+    "lead": 0.0,
+    "dwell": 0.0,
+    "phase_fix": true,
+    "dir_wall_fix": true,
+    "use_asc": true
+  },
+  "calib": {
+    "calib": [
+      57.017808,
+      -10.000005,
+      -11.983084,
+      0.000887
+    ],
+    "probe_resid": [
+      -0.0,
+      0.0001,
+      -0.0001,
+      0.0,
+      -31.8168,
+      31.6326,
+      0.1842
+    ],
+    "probes": [
+      {
+        "r": 6,
+        "c": 3,
+        "tr": 5,
+        "tc": 2,
+        "pad": 5,
+        "phase": 1
+      },
+      {
+        "r": 6,
+        "c": 6,
+        "tr": 5,
+        "tc": 7,
+        "pad": 4,
+        "phase": 1
+      },
+      {
+        "r": 4,
+        "c": 1,
+        "tr": 3,
+        "tc": 2,
+        "pad": 2,
+        "phase": 1
+      },
+      {
+        "r": 4,
+        "c": 2,
+        "tr": 5,
+        "tc": 1,
+        "pad": 8,
+        "phase": -1
+      },
+      {
+        "r": 5,
+        "c": 0,
+        "tr": 6,
+        "tc": 1,
+        "pad": 7,
+        "phase": -1
+      },
+      {
+        "r": 4,
+        "c": 7,
+        "tr": 5,
+        "tc": 8,
+        "pad": 1,
+        "phase": -1
+      },
+      {
+        "r": 6,
+        "c": 3,
+        "tr": 7,
+        "tc": 4,
+        "pad": 4,
+        "phase": -1
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "title": "候选 A 的第 8 次独立读数（端点均值用）",
+  "diagnosis": "继续给候选 A 增加独立读数，用来报端点均值与经验噪声尺。",
+  "change_summary": "无",
+  "overrides": {
+    "K_c": 6.0,
+    "K_off": 150.0,
+    "k_s": 0.6,
+    "n_up": 12,
+    "tau_up_step": 0.9,
+    "bounce_p": 0.05,
+    "use_depth2": false,
+    "depth2_p": 0.0,
+    "dz": 1.25,
+    "off_bias": 0.33,
+    "lead": 0.0,
+    "phase_fix": true,
+    "dir_wall_fix": true,
+    "use_asc": true,
+    "use_bounce": true
+  }
+}

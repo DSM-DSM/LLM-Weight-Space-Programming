@@ -1,0 +1,23 @@
+{
+  "title": "相位例外幅度收一档（ph_c 15→12）",
+  "diagnosis": "「行差 0 且行 ≥7 判上升」的边界从行 7 抬到 ~7.3，看边界帧判对率。",
+  "change_summary": "ph_c 15.0→12.0",
+  "overrides": {
+    "K_c": 6.0,
+    "K_off": 150.0,
+    "k_s": 0.6,
+    "n_up": 12,
+    "tau_up_step": 0.9,
+    "bounce_p": 0.05,
+    "use_depth2": false,
+    "depth2_p": 0.0,
+    "dz": 1.25,
+    "off_bias": 0.33,
+    "lead": 0.0,
+    "phase_fix": true,
+    "dir_wall_fix": true,
+    "use_asc": true,
+    "use_bounce": true,
+    "ph_c": 12.0
+  }
+}

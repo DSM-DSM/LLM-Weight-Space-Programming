@@ -1,0 +1,11 @@
+{
+  "round": 3,
+  "diagnosis": "本轮不改，理由：我按第 2 轮【5】的边界列证据写好了 K=1.0 → 0.5 的修改，但构建脚本里的比例断言写错（K=0.5 时 (1+K)/K = 3.0，我按 1.5 断言），`w6c_build.py --round 3` 在断言处中止，w6c_dsh.npz 实际仍是第 2 轮权重（md5 d9515aefe25f 与前一轮完全相同，本轮前向 JSON 里已按实际 md5 记录）。所以本轮前向测的是「同一份权重换一个 seed」：seed 103 得 7.41，而第 2 轮 seed 102 得 7.73。两者之差 0.32 就是这份权重在 100 局规模下的 seed 噪声量级，后面判断任何改进是否有效都要以此为尺子（远小于第 0→1 轮的 +4.97）。本轮的 K=0.5 修改顺延到第 4 轮执行。",
+  "change_summary": [
+    "本轮实际未改权重：w6c_dsh.npz md5 = d9515aefe259（与第 2 轮相同）",
+    "构建脚本第 3 轮修改因断言写错而中止（比例断言应为 (1+K)/K = 3.0）；已修复，修改顺延至第 4 轮",
+    "本轮前向的用途：同一份权重跨 seed 重测，得到 100 局规模的 seed 噪声 ≈ 0.32 分"
+  ],
+  "valid_round": false,
+  "evidence": "w6c_forward_budget.json（第 3 条记录 md5=d9515aefe259，与第 2 轮一致）；w6c_round_data/w6c_round2_forward.json 与 w6c_round3_forward.json 的 score_mean 对照"
+}

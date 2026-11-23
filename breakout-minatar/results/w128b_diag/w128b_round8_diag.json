@@ -1,0 +1,22 @@
+{
+  "title": "恢复回弹族接线（bounce_p 0.05），第 6 轮配置的重复读数",
+  "diagnosis": "恢复工单要求的接线，兼作第 6 轮配置的第二次独立读数。",
+  "change_summary": "bounce_p 0.00→0.05",
+  "overrides": {
+    "K_c": 6.0,
+    "K_off": 150.0,
+    "k_s": 0.6,
+    "n_up": 12,
+    "tau_up_step": 0.9,
+    "bounce_p": 0.05,
+    "use_depth2": false,
+    "depth2_p": 0.0,
+    "dz": 1.5,
+    "off_bias": 0.62,
+    "lead": 0.0,
+    "phase_fix": true,
+    "dir_wall_fix": true,
+    "use_asc": true,
+    "use_bounce": true
+  }
+}

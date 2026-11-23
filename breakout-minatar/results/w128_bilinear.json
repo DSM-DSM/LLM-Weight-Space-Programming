@@ -1,0 +1,95 @@
+{
+  "params_round": 49,
+  "n_params": 94214,
+  "criterion": {
+    "landing_gt": 0.5,
+    "bounce_gt": 0.4,
+    "first_after_top_gt": 0.4,
+    "split": "合成状态按球列奇偶对半切，报测试集 R²"
+  },
+  "threshold_identity": {
+    "dn_max_abs_err_vs_2k_minus_n": 1.806544,
+    "dn_sign_accuracy": 0.977778,
+    "up_max_abs_err_vs_2k_minus_n": 1.286128
+  },
+  "tests": {
+    "landing": {
+      "n": 324,
+      "r2_h2": 0.985539,
+      "r2_raw600": -0.033954,
+      "r2_ballcol": 0.011996,
+      "r2_h2_insample": 0.995243
+    },
+    "landing_dn": {
+      "n": 162,
+      "r2_h2": 0.979316,
+      "r2_raw600": -0.025813,
+      "r2_ballcol": 0.1683,
+      "r2_h2_insample": 0.990819
+    },
+    "landing_up": {
+      "n": 162,
+      "r2_h2": 0.992525,
+      "r2_raw600": -0.0,
+      "r2_ballcol": 0.431848,
+      "r2_h2_insample": 0.999977
+    },
+    "bounce_col_up": {
+      "n": 162,
+      "r2_h2": 0.998807,
+      "r2_raw600": -0.040173,
+      "r2_ballcol": 0.480282,
+      "r2_h2_insample": 0.999941
+    },
+    "first_after_top_up": {
+      "n": 162,
+      "r2_h2": 0.999627,
+      "r2_raw600": -0.035162,
+      "r2_ballcol": 0.26171,
+      "r2_h2_insample": 0.999942
+    },
+    "bounce_col_all": {
+      "n": 324,
+      "r2_h2": 0.747495,
+      "r2_raw600": -0.050382,
+      "r2_ballcol": 0.388193,
+      "r2_h2_insample": 0.790346
+    }
+  },
+  "passes": {
+    "landing>0.5": true,
+    "bounce>0.4": true,
+    "first_after_top>0.4": true
+  },
+  "verdict": "landing>0.5：过；bounce>0.4：过；first_after_top>0.4：过",
+  "agree_descending": 0.977778,
+  "agree_ascending": 1.0,
+  "agree_all": 0.988889,
+  "agree_descending_without_product": 0.461111,
+  "n_states": 3240,
+  "comps": {
+    "consts": {
+      "desc": -107.46,
+      "asc_p_hi": -105.419,
+      "asc_p_lo": -105.255,
+      "asc_m_hi": -106.263,
+      "asc_m_lo": -106.303
+    },
+    "const_after": {
+      "desc": -104.161,
+      "asc_p_hi": -104.161,
+      "asc_p_lo": -104.161,
+      "asc_m_hi": -104.161,
+      "asc_m_lo": -104.161
+    },
+    "const_spread": 4.543451836980239e-09,
+    "mask_w": [
+      0.0,
+      -2.04034841569063,
+      -2.204317184966783,
+      -1.1964600106189351,
+      -1.1572163633507984
+    ]
+  },
+  "beta": 104.164895
+}

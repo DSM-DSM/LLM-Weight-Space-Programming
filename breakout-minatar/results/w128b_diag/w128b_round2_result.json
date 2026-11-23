@@ -1,0 +1,22 @@
+{
+  "title": "瞄准领先 0.25 列（补偿 sticky 0.1 的动作重复）",
+  "diagnosis": "第 1 轮 325.935（±36.10）。掉球归因里「挡板已在接球集合内却因最后一帧动作走开」占 34.8%，且最后一帧 sticky 生效占 47.2%——决策裕度太薄，10% 的粘性重复就能把已到位的一帧踢出接球集合。lead 让瞄准点按方向偏 0.25 列，给粘性留余量（w96 那版扫到 lead=0.25 时读数最高）。",
+  "change_summary": "lead 0.00→0.25",
+  "overrides": {
+    "K_c": 6.0,
+    "K_off": 150.0,
+    "k_s": 0.6,
+    "n_up": 12,
+    "tau_up_step": 0.9,
+    "bounce_p": 0.05,
+    "use_depth2": false,
+    "depth2_p": 0.0,
+    "dz": 1.5,
+    "off_bias": 0.33,
+    "lead": 0.25,
+    "phase_fix": true,
+    "dir_wall_fix": true,
+    "use_asc": true,
+    "use_bounce": true
+  }
+}

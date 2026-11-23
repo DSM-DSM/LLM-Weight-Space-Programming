@@ -1,0 +1,316 @@
+{
+  "file": "w4c_dsh.npz",
+  "npz_md5": "2afe168f1126df4feda14aa2e8fc5d76",
+  "n_states": 200,
+  "thresholds": {
+    "total_params": 14086,
+    "w3_unique_h2_rows_min": 24,
+    "h2_dead_units_max": 0,
+    "logit_std_min": 0.5,
+    "corr_signed_drive_min": 0.5,
+    "sign_agree_min": 0.9,
+    "argmax_distinct_actions_min": 2
+  },
+  "logit_std": 6.971108,
+  "logit_std_per_action": [
+    0.354502,
+    10.76571,
+    0.186043,
+    10.737238,
+    0.186043,
+    0.186043
+  ],
+  "logit_mean_per_action": [
+    -1.389082,
+    -2.679852,
+    -8.062521,
+    -1.307786,
+    -8.062521,
+    -8.062521
+  ],
+  "corr_signed_drive": 0.951676,
+  "sign_agree": 1.0,
+  "mean_diff_ball_right": 22.6285,
+  "mean_diff_aligned": 0.0712,
+  "mean_diff_ball_left": -17.7481,
+  "n_ball_right": 85,
+  "n_aligned": 22,
+  "n_ball_left": 93,
+  "aligned_action_hist": {
+    "0": 22,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+  },
+  "aligned_margin_logit0_minus_left_right": {
+    "min": 0.3281,
+    "mean": 0.7051,
+    "n": 22,
+    "note": "对齐态（球列 = 挡板列）上 logit[0] − max(logit[1], logit[3])；全为正才说明贴底时不会被左右两行抬过动作 0（上一轮 w6b 的坑就是这里）。"
+  },
+  "urgency_defined_as": "logit[0]（本份把紧迫度接到「站住」这个动作上）",
+  "corr_urgency_vs_ball_row": 0.835057,
+  "urgency_gain_ball_low_minus_high": 0.813016,
+  "urgency_mean_ball_low": -1.0146,
+  "urgency_mean_ball_high": -1.8276,
+  "corr_h2_Q8_vs_ball_row": 0.957881,
+  "ball_row_hist": {
+    "3": 23,
+    "4": 35,
+    "5": 35,
+    "6": 35,
+    "7": 36,
+    "8": 36
+  },
+  "paddle_col_hist": {
+    "0": 2,
+    "1": 3,
+    "2": 9,
+    "3": 24,
+    "4": 79,
+    "5": 42,
+    "6": 29,
+    "7": 12
+  },
+  "h1_unit_std_min": 0.0,
+  "h1_dead_units_across_states": [
+    25
+  ],
+  "h1_dead_units_note": "在 200 个随机动作 state 上恒定的 w1 单元；这些是慢变量输入（随机采样里球行只到 3~8，砖块顶行始终没被打破），不是接线缺陷 —— 它们在 w2 里都有非零权重（h1_unused_units = 0）。",
+  "h2_dead_units_across_states": [],
+  "h2_unit_std_min": 0.05527,
+  "h2_unit_std": [
+    0.53455,
+    0.428102,
+    0.42043,
+    0.599977,
+    0.358464,
+    0.41174,
+    0.616275,
+    0.435801,
+    0.281988,
+    0.838751,
+    0.215151,
+    0.418738,
+    0.495637,
+    0.727222,
+    0.183693,
+    0.671119,
+    0.718375,
+    0.718375,
+    0.254256,
+    0.117342,
+    0.119588,
+    0.195847,
+    0.05527,
+    0.166042,
+    0.581964,
+    0.528807,
+    0.543142,
+    0.615965,
+    0.410167,
+    0.468501,
+    0.618978,
+    0.477974
+  ],
+  "greedy_action_hist": {
+    "0": 22,
+    "1": 93,
+    "2": 0,
+    "3": 85,
+    "4": 0,
+    "5": 0
+  },
+  "synthetic_column_sweep": {
+    "paddle_col_0": [
+      {
+        "ball_col": 0,
+        "argmax": 0,
+        "drive": 0.921,
+        "logit0": -0.7524
+      },
+      {
+        "ball_col": 1,
+        "argmax": 3,
+        "drive": 6.9968,
+        "logit0": -0.6969
+      },
+      {
+        "ball_col": 2,
+        "argmax": 3,
+        "drive": 10.9469,
+        "logit0": -0.6639
+      },
+      {
+        "ball_col": 3,
+        "argmax": 3,
+        "drive": 14.0261,
+        "logit0": -0.641
+      },
+      {
+        "ball_col": 4,
+        "argmax": 3,
+        "drive": 16.6328,
+        "logit0": -0.6231
+      },
+      {
+        "ball_col": 5,
+        "argmax": 3,
+        "drive": 32.7383,
+        "logit0": -0.5597
+      },
+      {
+        "ball_col": 6,
+        "argmax": 3,
+        "drive": 39.2018,
+        "logit0": -0.5134
+      },
+      {
+        "ball_col": 7,
+        "argmax": 3,
+        "drive": 44.2627,
+        "logit0": -0.4773
+      },
+      {
+        "ball_col": 8,
+        "argmax": 3,
+        "drive": 46.929,
+        "logit0": -0.4584
+      },
+      {
+        "ball_col": 9,
+        "argmax": 3,
+        "drive": 48.0891,
+        "logit0": -0.4503
+      }
+    ],
+    "paddle_col_4": [
+      {
+        "ball_col": 0,
+        "argmax": 1,
+        "drive": -15.6619,
+        "logit0": -0.9828
+      },
+      {
+        "ball_col": 1,
+        "argmax": 1,
+        "drive": -13.0602,
+        "logit0": -0.9632
+      },
+      {
+        "ball_col": 2,
+        "argmax": 1,
+        "drive": -9.6583,
+        "logit0": -0.9357
+      },
+      {
+        "ball_col": 3,
+        "argmax": 1,
+        "drive": -5.1308,
+        "logit0": -0.8973
+      },
+      {
+        "ball_col": 4,
+        "argmax": 0,
+        "drive": 0.0499,
+        "logit0": -0.8534
+      },
+      {
+        "ball_col": 5,
+        "argmax": 3,
+        "drive": 18.2495,
+        "logit0": -0.7732
+      },
+      {
+        "ball_col": 6,
+        "argmax": 3,
+        "drive": 27.0356,
+        "logit0": -0.7084
+      },
+      {
+        "ball_col": 7,
+        "argmax": 3,
+        "drive": 34.2146,
+        "logit0": -0.6557
+      },
+      {
+        "ball_col": 8,
+        "argmax": 3,
+        "drive": 38.481,
+        "logit0": -0.6243
+      },
+      {
+        "ball_col": 9,
+        "argmax": 3,
+        "drive": 40.6926,
+        "logit0": -0.6081
+      }
+    ],
+    "paddle_col_9": [
+      {
+        "ball_col": 0,
+        "argmax": 1,
+        "drive": -47.9634,
+        "logit0": -1.2303
+      },
+      {
+        "ball_col": 1,
+        "argmax": 1,
+        "drive": -47.081,
+        "logit0": -1.2244
+      },
+      {
+        "ball_col": 2,
+        "argmax": 1,
+        "drive": -45.6931,
+        "logit0": -1.2128
+      },
+      {
+        "ball_col": 3,
+        "argmax": 1,
+        "drive": -43.6936,
+        "logit0": -1.1944
+      },
+      {
+        "ball_col": 4,
+        "argmax": 1,
+        "drive": -41.438,
+        "logit0": -1.1735
+      },
+      {
+        "ball_col": 5,
+        "argmax": 1,
+        "drive": -26.8903,
+        "logit0": -1.1251
+      },
+      {
+        "ball_col": 6,
+        "argmax": 1,
+        "drive": -24.4439,
+        "logit0": -1.1087
+      },
+      {
+        "ball_col": 7,
+        "argmax": 1,
+        "drive": -20.357,
+        "logit0": -1.0782
+      },
+      {
+        "ball_col": 8,
+        "argmax": 1,
+        "drive": -12.9267,
+        "logit0": -1.0212
+      },
+      {
+        "ball_col": 9,
+        "argmax": 0,
+        "drive": -0.7953,
+        "logit0": -0.9282
+      }
+    ]
+  },
+  "sweep_note": "合成 state（挡板固定在第 9 行某列、球固定在第 9 行、无砖块）上扫描球列 0~9：argmax 应随球列相对挡板列左右切换，且球列 = 挡板列时选动作 0。",
+  "note": "前向公式：logits = w3·tanh(w2·tanh(w1·x + b1) + b2) + b3（输出层无激活）；输入为原生 400 维。"
+}

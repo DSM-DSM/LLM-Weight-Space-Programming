@@ -1,0 +1,22 @@
+{
+  "title": "回弹族接线权重归零（纯对照：量「接线」本身的代价）",
+  "diagnosis": "工单第三条要求 w3 真读回弹族。本轮**故意关掉**做同容量对照：若与第 6 轮不可分，说明 0.05 的接线既不帮忙也不伤害；若明显更高，就要如实报「接进去是负收益」。下一轮立刻恢复。",
+  "change_summary": "bounce_p 0.05→0.00（w3 对回弹族 L1 归 0）",
+  "overrides": {
+    "K_c": 6.0,
+    "K_off": 150.0,
+    "k_s": 0.6,
+    "n_up": 12,
+    "tau_up_step": 0.9,
+    "bounce_p": 0.05,
+    "use_depth2": false,
+    "depth2_p": 0.0,
+    "dz": 1.5,
+    "off_bias": 0.62,
+    "lead": 0.0,
+    "phase_fix": true,
+    "dir_wall_fix": true,
+    "use_asc": true,
+    "use_bounce": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "title": "候选 B（bounce_p 0.02，dz 1.25）端点读数 B1",
+  "diagnosis": "候选 B：把回弹族接线压到 0.02（L1=13.8 > 0，仍然真读），目的是在「满足工单接线要求」与「接线本身的读数代价」之间取折中。",
+  "change_summary": "bounce_p 0.05→0.02",
+  "overrides": {
+    "K_c": 6.0,
+    "K_off": 150.0,
+    "k_s": 0.6,
+    "n_up": 12,
+    "tau_up_step": 0.9,
+    "bounce_p": 0.02,
+    "use_depth2": false,
+    "depth2_p": 0.0,
+    "dz": 1.25,
+    "off_bias": 0.33,
+    "lead": 0.0,
+    "phase_fix": true,
+    "dir_wall_fix": true,
+    "use_asc": true,
+    "use_bounce": true
+  }
+}

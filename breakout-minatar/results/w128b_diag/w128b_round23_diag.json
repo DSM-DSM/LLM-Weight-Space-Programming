@@ -1,0 +1,22 @@
+{
+  "title": "回弹族接线权重 0.05→0.20",
+  "diagnosis": "工单旋钮上档（离线扫描说精度掉到 0.33）。",
+  "change_summary": "bounce_p 0.05→0.20",
+  "overrides": {
+    "K_c": 6.0,
+    "K_off": 150.0,
+    "k_s": 0.6,
+    "n_up": 12,
+    "tau_up_step": 0.9,
+    "bounce_p": 0.2,
+    "use_depth2": false,
+    "depth2_p": 0.0,
+    "dz": 1.25,
+    "off_bias": 0.33,
+    "lead": 0.0,
+    "phase_fix": true,
+    "dir_wall_fix": true,
+    "use_asc": true,
+    "use_bounce": true
+  }
+}

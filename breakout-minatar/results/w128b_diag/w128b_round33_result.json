@@ -1,0 +1,22 @@
+{
+  "title": "瞄准滞后半列（lead −0.25）作方向对照",
+  "diagnosis": "第 2 轮 lead=+0.25 崩到 33.06（偏右抑制左移）；本轮用 −0.25 作方向对照，若同样崩且掉球列翻转，就证明它是有偏旋钮、本构造不该用。",
+  "change_summary": "lead 0.00→-0.25",
+  "overrides": {
+    "K_c": 6.0,
+    "K_off": 150.0,
+    "k_s": 0.6,
+    "n_up": 12,
+    "tau_up_step": 0.9,
+    "bounce_p": 0.05,
+    "use_depth2": false,
+    "depth2_p": 0.0,
+    "dz": 1.25,
+    "off_bias": 0.33,
+    "lead": -0.25,
+    "phase_fix": true,
+    "dir_wall_fix": true,
+    "use_asc": true,
+    "use_bounce": true
+  }
+}

@@ -1,0 +1,502 @@
+{
+ "_note": "结论段的全部数字来源：w96b_rounds.json / w96b_stall_diag.json / w96b_endpoint.json",
+ "base_reads": {
+  "rounds": [
+   1,
+   2,
+   8,
+   10,
+   23,
+   41,
+   42,
+   43,
+   44,
+   45
+  ],
+  "means": [
+   289.79,
+   261.83,
+   323.665,
+   305.36,
+   291.3,
+   269.21,
+   283.565,
+   307.63,
+   315.45,
+   278.4
+  ],
+  "n": 10,
+  "mean": 292.62,
+  "sd": 20.173,
+  "spread": 61.835,
+  "se_of_level": 6.379,
+  "cap_shares": [
+   0.095,
+   0.07,
+   0.11,
+   0.09,
+   0.055,
+   0.07,
+   0.075,
+   0.105,
+   0.11,
+   0.07
+  ],
+  "cap_mean": 0.085
+ },
+ "per_read_se": 17.481,
+ "threshold_vs_level": 36.472,
+ "corr_mean_vs_cap_share": 0.8546,
+ "corr_mean_vs_cap_share_excl_crash": 0.8461,
+ "separable_above": [
+  {
+   "round": 24,
+   "title": "读数斜率加倍 C_out 16",
+   "mean": 357.42,
+   "delta_vs_level": 64.8,
+   "separable_vs_level": true,
+   "cap_share": 0.135
+  },
+  {
+   "round": 25,
+   "title": "读数斜率再加倍 C_out 24",
+   "mean": 345.31,
+   "delta_vs_level": 52.69,
+   "separable_vs_level": true,
+   "cap_share": 0.11
+  },
+  {
+   "round": 26,
+   "title": "挡板累积斜率 K_e 6",
+   "mean": 344.395,
+   "delta_vs_level": 51.775,
+   "separable_vs_level": true,
+   "cap_share": 0.115
+  },
+  {
+   "round": 29,
+   "title": "死区 dz 1.4（0.7 列）",
+   "mean": 335.355,
+   "delta_vs_level": 42.735,
+   "separable_vs_level": true,
+   "cap_share": 0.12
+  },
+  {
+   "round": 38,
+   "title": "上升族读数斜率 asc_w 1.5",
+   "mean": 340.085,
+   "delta_vs_level": 47.465,
+   "separable_vs_level": true,
+   "cap_share": 0.135
+  },
+  {
+   "round": 46,
+   "title": "定版块第 1 次读数（读数斜率 C_out 16，即采样温度加倍）",
+   "mean": 363.345,
+   "delta_vs_level": 70.725,
+   "separable_vs_level": true,
+   "cap_share": 0.135
+  },
+  {
+   "round": 48,
+   "title": "定版块第 3 次读数（读数斜率 C_out 16，即采样温度加倍）",
+   "mean": 334.42,
+   "delta_vs_level": 41.8,
+   "separable_vs_level": true,
+   "cap_share": 0.085
+  },
+  {
+   "round": 49,
+   "title": "定版块第 4 次读数（读数斜率 C_out 16，即采样温度加倍）",
+   "mean": 333.59,
+   "delta_vs_level": 40.97,
+   "separable_vs_level": true,
+   "cap_share": 0.08
+  }
+ ],
+ "separable_below": [
+  {
+   "round": 3,
+   "title": "第 8 行「行差 = 0」全帧强制不动（hold_r8=1）",
+   "mean": 86.71,
+   "delta_vs_level": -205.91,
+   "separable_vs_level": true,
+   "cap_share": 0.0
+  },
+  {
+   "round": 4,
+   "title": "仅第 8 行侧面弹回帧强制不动（hold_r8=2）",
+   "mean": 249.56,
+   "delta_vs_level": -43.06,
+   "separable_vs_level": true,
+   "cap_share": 0.065
+  },
+  {
+   "round": 5,
+   "title": "仅第 8 行接球帧强制不动（hold_r8=3，反向对照）",
+   "mean": 132.17,
+   "delta_vs_level": -160.45,
+   "separable_vs_level": true,
+   "cap_share": 0.01
+  },
+  {
+   "round": 7,
+   "title": "方向感知瞄准滞后 −0.5 列（反向对照）",
+   "mean": 17.595,
+   "delta_vs_level": -275.025,
+   "separable_vs_level": true,
+   "cap_share": 0.0
+  },
+  {
+   "round": 9,
+   "title": "hold_r8=2 + 冻结校准",
+   "mean": 212.22,
+   "delta_vs_level": -80.4,
+   "separable_vs_level": true,
+   "cap_share": 0.035
+  },
+  {
+   "round": 11,
+   "title": "方向感知领先 +0.5 列 + 读数斜率 C_out 16",
+   "mean": 247.705,
+   "delta_vs_level": -44.915,
+   "separable_vs_level": true,
+   "cap_share": 0.06
+  },
+  {
+   "round": 12,
+   "title": "方向感知领先 +0.5 列 + 挡板累积斜率 K_e 6",
+   "mean": 251.33,
+   "delta_vs_level": -41.29,
+   "separable_vs_level": true,
+   "cap_share": 0.055
+  },
+  {
+   "round": 17,
+   "title": "方向感知领先 +0.5 列 + 阈值族软化尺度 k_s 0.8",
+   "mean": 233.025,
+   "delta_vs_level": -59.595,
+   "separable_vs_level": true,
+   "cap_share": 0.055
+  },
+  {
+   "round": 18,
+   "title": "方向感知领先 +0.5 列 + 上升族读数斜率 asc_w 1.5",
+   "mean": 0.0,
+   "delta_vs_level": -292.62,
+   "separable_vs_level": true,
+   "cap_share": 0.0
+  },
+  {
+   "round": 19,
+   "title": "方向感知领先 +0.5 列 + 上升族阈值间隔 tau_up_step 1.75",
+   "mean": 225.32,
+   "delta_vs_level": -67.3,
+   "separable_vs_level": true,
+   "cap_share": 0.03
+  },
+  {
+   "round": 21,
+   "title": "缩短生存的对照①：死区放宽到 dz 1.75（0.875 列）",
+   "mean": 171.635,
+   "delta_vs_level": -120.985,
+   "separable_vs_level": true,
+   "cap_share": 0.01
+  },
+  {
+   "round": 22,
+   "title": "缩短生存的对照②：下降族阈值整体右移 tau_dn0 1.0",
+   "mean": 6.19,
+   "delta_vs_level": -286.43,
+   "separable_vs_level": true,
+   "cap_share": 0.0
+  }
+ ],
+ "pareto_front": [
+  {
+   "round": 46,
+   "mean": 363.345,
+   "cap_share": 0.135,
+   "title": "定版块第 1 次读数（读数斜率 C_out 16，即采样温度加倍）"
+  },
+  {
+   "round": 24,
+   "mean": 357.42,
+   "cap_share": 0.135,
+   "title": "读数斜率加倍 C_out 16"
+  },
+  {
+   "round": 25,
+   "mean": 345.31,
+   "cap_share": 0.11,
+   "title": "读数斜率再加倍 C_out 24"
+  },
+  {
+   "round": 48,
+   "mean": 334.42,
+   "cap_share": 0.085,
+   "title": "定版块第 3 次读数（读数斜率 C_out 16，即采样温度加倍）"
+  },
+  {
+   "round": 49,
+   "mean": 333.59,
+   "cap_share": 0.08,
+   "title": "定版块第 4 次读数（读数斜率 C_out 16，即采样温度加倍）"
+  },
+  {
+   "round": 13,
+   "mean": 311.285,
+   "cap_share": 0.075,
+   "title": "方向感知领先 +0.5 列 + 死区 dz 1.25"
+  },
+  {
+   "round": 37,
+   "mean": 307.61,
+   "cap_share": 0.07,
+   "title": "门控裕度 K_off 120"
+  },
+  {
+   "round": 23,
+   "mean": 291.3,
+   "cap_share": 0.055,
+   "title": "恢复基线（第 4 次读数）"
+  },
+  {
+   "round": 40,
+   "mean": 281.695,
+   "cap_share": 0.05,
+   "title": "上升族阈值相位 tau_up0 1.5"
+  },
+  {
+   "round": 34,
+   "mean": 277.975,
+   "cap_share": 0.045,
+   "title": "挡板副本权重 K_p 0.5"
+  },
+  {
+   "round": 6,
+   "mean": 258.525,
+   "cap_share": 0.045,
+   "title": "方向感知瞄准领先 +0.5 列（冻结校准）"
+  },
+  {
+   "round": 19,
+   "mean": 225.32,
+   "cap_share": 0.03,
+   "title": "方向感知领先 +0.5 列 + 上升族阈值间隔 tau_up_step 1.75"
+  },
+  {
+   "round": 21,
+   "mean": 171.635,
+   "cap_share": 0.01,
+   "title": "缩短生存的对照①：死区放宽到 dz 1.75（0.875 列）"
+  },
+  {
+   "round": 5,
+   "mean": 132.17,
+   "cap_share": 0.01,
+   "title": "仅第 8 行接球帧强制不动（hold_r8=3，反向对照）"
+  },
+  {
+   "round": 3,
+   "mean": 86.71,
+   "cap_share": 0.0,
+   "title": "第 8 行「行差 = 0」全帧强制不动（hold_r8=1）"
+  },
+  {
+   "round": 7,
+   "mean": 17.595,
+   "cap_share": 0.0,
+   "title": "方向感知瞄准滞后 −0.5 列（反向对照）"
+  },
+  {
+   "round": 22,
+   "mean": 6.19,
+   "cap_share": 0.0,
+   "title": "缩短生存的对照②：下降族阈值整体右移 tau_dn0 1.0"
+  },
+  {
+   "round": 18,
+   "mean": 0.0,
+   "cap_share": 0.0,
+   "title": "方向感知领先 +0.5 列 + 上升族读数斜率 asc_w 1.5"
+  }
+ ],
+ "best_round": {
+  "round": 46,
+  "mean": 363.345,
+  "delta": 84.945,
+  "separable": true,
+  "cap_share": 0.135,
+  "cap_n": 27,
+  "noncap": 292.769,
+  "ratio": 0.08187,
+  "zero_run": 160,
+  "title": "定版块第 1 次读数（读数斜率 C_out 16，即采样温度加倍）",
+  "weight_md5_prefix": "036b9252"
+ },
+ "lowest_cap_round": {
+  "round": 3,
+  "mean": 86.71,
+  "delta": -175.12,
+  "separable": true,
+  "cap_share": 0.0,
+  "cap_n": 0,
+  "noncap": 86.71,
+  "ratio": 0.08417,
+  "zero_run": 157,
+  "title": "第 8 行「行差 = 0」全帧强制不动（hold_r8=1）",
+  "weight_md5_prefix": "36418226"
+ },
+ "w96_eval": {
+  "mean": 287.894,
+  "lo": 272.54,
+  "hi": 303.248,
+  "sd": 247.725,
+  "cap_share": 0.086,
+  "cap_n": 86
+ },
+ "endpoint": {
+  "note": "最后两组 5×200 局读数合成 1,000 局终评；与 w96 的 287.894 同口径",
+  "base_block_rounds": [
+   41,
+   42,
+   43,
+   44,
+   45
+  ],
+  "final_block_rounds": [
+   46,
+   47,
+   48,
+   49,
+   50
+  ],
+  "w96_eval_1000": {
+   "mean": 287.894,
+   "ci95": [
+    272.54,
+    303.248
+   ],
+   "sd": 247.725,
+   "cap_share": 0.086,
+   "cap_episodes": 86
+  },
+  "baseline": {
+   "label": "基线（w96 权重）1,000 局",
+   "rounds": [
+    41,
+    42,
+    43,
+    44,
+    45
+   ],
+   "n": 1000,
+   "n_cap": 86,
+   "cap_share": 0.086,
+   "mean": 290.851,
+   "sd": 246.653,
+   "se": 7.8,
+   "ci95": [
+    275.563,
+    306.139
+   ],
+   "median": 213.5,
+   "min": 0.0,
+   "max": 840.0,
+   "steps_mean": 3561.8,
+   "steps_median": 2600.0,
+   "cap_score_median": 819.5,
+   "cap_score_mean": 817.3,
+   "cap_steps_mean": 10000.0,
+   "noncap_mean": 241.316,
+   "score_per_step": 0.081658,
+   "quantiles": {
+    "1": 4.0,
+    "5": 17.0,
+    "25": 97.0,
+    "50": 213.5,
+    "75": 428.0,
+    "95": 815.0,
+    "99": 834.0
+   }
+  },
+  "final": {
+   "label": "定版 1,000 局",
+   "rounds": [
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "n": 1000,
+   "n_cap": 111,
+   "cap_share": 0.111,
+   "mean": 331.322,
+   "sd": 261.415,
+   "se": 8.267,
+   "ci95": [
+    315.119,
+    347.525
+   ],
+   "median": 266.5,
+   "min": 0.0,
+   "max": 840.0,
+   "steps_mean": 4051.1,
+   "steps_median": 3246.0,
+   "cap_score_median": 818.0,
+   "cap_score_mean": 816.66,
+   "cap_steps_mean": 10000.0,
+   "noncap_mean": 270.723,
+   "score_per_step": 0.081786,
+   "quantiles": {
+    "1": 4.0,
+    "5": 13.950000000000003,
+    "25": 107.0,
+    "50": 266.5,
+    "75": 512.5,
+    "95": 824.0,
+    "99": 834.0
+   }
+  },
+  "comparison": {
+   "delta": 40.471,
+   "se_delta": 11.366,
+   "ci95_delta": [
+    18.195,
+    62.747
+   ],
+   "separable": true,
+   "verdict": "定版均值超出基线的 95% 带（Δ=+40.471，±22.276）",
+   "cap_share_delta": 0.025
+  },
+  "cap_arithmetic": {
+   "final_n_cap": 111,
+   "final_cap_mean": 816.66,
+   "final_noncap_mean": 270.72,
+   "final_mean_without_cap_episodes": 270.72,
+   "interpretation": "把触顶局整块拿掉，均值会从 331.32 掉到 270.72（−60.60）——「消除触顶」与「抬高均值」在这套环境里是反方向的"
+  }
+ },
+ "plan_revisions": [
+  {
+   "rounds": "11-20",
+   "before": "hold_r8=2 + 单参数",
+   "after": "方向感知领先 +0.5 列 + 单参数",
+   "reason": "R4（249.56）与 R9（212.22）两个 hold_r8=2 读数都低于四条基线读数（均值 295.16），hold 构造被实测削弱，后续组合改在领先偏置上做"
+  },
+  {
+   "rounds": "46-50",
+   "before": "hold_r8=2 + lead_dir=0.5",
+   "after": "lead_dir=0.5",
+   "reason": "同上：定版不装被削弱的构造；修订在日志与本节留痕"
+  },
+  {
+   "rounds": "46-50",
+   "before": "lead_dir=0.5（冻结校准）",
+   "after": "C_out=16",
+   "reason": "C_out 有三处独立读数高于基线（w96 R32=332.03、R24=357.42、R25=345.31），而 lead_dir=+0.5 只有 R6=258.53 一处、且低于基线均值；按「改动必须有实测支撑」改用 C_out 16"
+  }
+ ]
+}

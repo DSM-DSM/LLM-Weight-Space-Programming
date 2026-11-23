@@ -1,0 +1,53 @@
+{
+ "note": "合成状态（不跑局、不消耗前向预算）：检验冻结校准与上升族斜率改动的冲突",
+ "rows": [
+  {
+   "case": "A_基线_校准重解",
+   "agree_dn": 1.0,
+   "agree_up": 0.9006,
+   "agree_all": 0.9474,
+   "aim_desc_abs": 0.0,
+   "aim_asc_abs": 0.5444
+  },
+  {
+   "case": "B_基线_冻结校准",
+   "agree_dn": 1.0,
+   "agree_up": 0.9006,
+   "agree_all": 0.9474,
+   "aim_desc_abs": 0.0,
+   "aim_asc_abs": 0.5444
+  },
+  {
+   "case": "C_ascw1.5_校准重解",
+   "agree_dn": 1.0,
+   "agree_up": 0.8333,
+   "agree_all": 0.9118,
+   "aim_desc_abs": 0.0,
+   "aim_asc_abs": 0.8583
+  },
+  {
+   "case": "D_ascw1.5_冻结校准",
+   "agree_dn": 0.51,
+   "agree_up": 0.5567,
+   "agree_all": 0.5347,
+   "aim_desc_abs": 6.3,
+   "aim_asc_abs": 3.75
+  },
+  {
+   "case": "E_lead0.5_冻结校准",
+   "agree_dn": 0.9587,
+   "agree_up": 0.8944,
+   "agree_all": 0.9247,
+   "aim_desc_abs": 0.2062,
+   "aim_asc_abs": 0.5278
+  },
+  {
+   "case": "F_lead0.5_校准重解",
+   "agree_dn": 1.0,
+   "agree_up": 0.9006,
+   "agree_all": 0.9474,
+   "aim_desc_abs": 0.0,
+   "aim_asc_abs": 0.5444
+  }
+ ]
+}

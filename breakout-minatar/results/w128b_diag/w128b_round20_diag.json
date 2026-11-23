@@ -1,0 +1,22 @@
+{
+  "title": "阈值族软化尺度 0.6→0.8",
+  "diagnosis": "k_s 决定 h1 阈值陡度与 h2 合取的硬化余量（K_c·Σh1 必须盖过 K_off/2）。",
+  "change_summary": "k_s 0.60→0.80",
+  "overrides": {
+    "K_c": 6.0,
+    "K_off": 150.0,
+    "k_s": 0.8,
+    "n_up": 12,
+    "tau_up_step": 0.9,
+    "bounce_p": 0.05,
+    "use_depth2": false,
+    "depth2_p": 0.0,
+    "dz": 1.25,
+    "off_bias": 0.33,
+    "lead": 0.0,
+    "phase_fix": true,
+    "dir_wall_fix": true,
+    "use_asc": true,
+    "use_bounce": true
+  }
+}

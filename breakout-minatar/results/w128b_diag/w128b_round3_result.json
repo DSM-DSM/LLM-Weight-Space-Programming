@@ -1,0 +1,22 @@
+{
+  "title": "撤回瞄准领先（lead 0.25→0），定版配置的重复读数",
+  "diagnosis": "第 2 轮 lead=0.25 崩到 33.060（±4.81，掉球 200/200、98 次掉在 0 列）。原因是 lead 只抬 logit3、只压 logit1：b3[3] += 2Cc·lead、b3[1] −= 2Cc·lead，等于**整体偏右**，左墙附近的左移修正被抑制，于是回到第 0 轮那种「球落在 0 列、挡板在 1 列不动」的形态。lead 在本构造里是有偏旋钮，撤回。本轮同时是第 1 轮配置的第二次独立读数（seed=1003），给噪声尺。",
+  "change_summary": "lead 0.25→0.00（其余=第 1 轮）",
+  "overrides": {
+    "K_c": 6.0,
+    "K_off": 150.0,
+    "k_s": 0.6,
+    "n_up": 12,
+    "tau_up_step": 0.9,
+    "bounce_p": 0.05,
+    "use_depth2": false,
+    "depth2_p": 0.0,
+    "dz": 1.5,
+    "off_bias": 0.33,
+    "lead": 0.0,
+    "phase_fix": true,
+    "dir_wall_fix": true,
+    "use_asc": true,
+    "use_bounce": true
+  }
+}

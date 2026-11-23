@@ -1,0 +1,419 @@
+{
+ "note": "50 轮配置的构造预检（不跑局、不消耗前向预算）",
+ "n_ok": 50,
+ "n": 50,
+ "rounds_equal_to_w96": [
+  1,
+  2,
+  8,
+  10,
+  23,
+  41,
+  42,
+  43,
+  44,
+  45
+ ],
+ "rows": [
+  {
+   "round": 1,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "e7422184ec51215aacda708ca7988c6b",
+   "equals_w96": true,
+   "title": "基线复现：w96 定版配置（不动任何一处）"
+  },
+  {
+   "round": 2,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "e7422184ec51215aacda708ca7988c6b",
+   "equals_w96": true,
+   "title": "基线第 2 次独立读数（噪声尺）"
+  },
+  {
+   "round": 3,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "36418226707f4aab2e47c55ceca870c8",
+   "equals_w96": false,
+   "title": "第 8 行「行差 = 0」全帧强制不动（hold_r8=1）"
+  },
+  {
+   "round": 4,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "a2311a7f07895489a828727fce74cd1c",
+   "equals_w96": false,
+   "title": "仅第 8 行侧面弹回帧强制不动（hold_r8=2）"
+  },
+  {
+   "round": 5,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "e1c850ee7406066ab2931b7171bf1f45",
+   "equals_w96": false,
+   "title": "仅第 8 行接球帧强制不动（hold_r8=3，反向对照）"
+  },
+  {
+   "round": 6,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "abab3ba25bb20e96b8d72072757a7ee1",
+   "equals_w96": false,
+   "title": "方向感知瞄准领先 +0.5 列（冻结校准）"
+  },
+  {
+   "round": 7,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "9852bd7d7cce5257ba4cde420f0a0f41",
+   "equals_w96": false,
+   "title": "方向感知瞄准滞后 −0.5 列（反向对照）"
+  },
+  {
+   "round": 8,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "e7422184ec51215aacda708ca7988c6b",
+   "equals_w96": true,
+   "title": "冻结校准的基线（lead_dir=0）"
+  },
+  {
+   "round": 9,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "a2311a7f07895489a828727fce74cd1c",
+   "equals_w96": false,
+   "title": "hold_r8=2 + 冻结校准"
+  },
+  {
+   "round": 10,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "e7422184ec51215aacda708ca7988c6b",
+   "equals_w96": true,
+   "title": "恢复基线（第 3 次读数）"
+  },
+  {
+   "round": 11,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "7abed9e47679c0852ede81020ee6009f",
+   "equals_w96": false,
+   "title": "方向感知领先 +0.5 列 + 读数斜率 C_out 16"
+  },
+  {
+   "round": 12,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "35ff50b1aab91bd22b9b005653460760",
+   "equals_w96": false,
+   "title": "方向感知领先 +0.5 列 + 挡板累积斜率 K_e 6"
+  },
+  {
+   "round": 13,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "c5d455444120aba4be0d092964bf4e7d",
+   "equals_w96": false,
+   "title": "方向感知领先 +0.5 列 + 死区 dz 1.25"
+  },
+  {
+   "round": 14,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "5216c8b08aac3e5e3f456dc887977e00",
+   "equals_w96": false,
+   "title": "方向感知领先 +0.5 列 + 固定领先 lead 0.25"
+  },
+  {
+   "round": 15,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "98252d24807df845bb5a2f605cf310bb",
+   "equals_w96": false,
+   "title": "方向感知领先放大到 0.75 列"
+  },
+  {
+   "round": 16,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "1dc64d694373c54bf3664c1a95720a90",
+   "equals_w96": false,
+   "title": "方向感知领先缩到 0.25 列"
+  },
+  {
+   "round": 17,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "a43843535adb73d0e39a3a57cdc54781",
+   "equals_w96": false,
+   "title": "方向感知领先 +0.5 列 + 阈值族软化尺度 k_s 0."
+  },
+  {
+   "round": 18,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "e884f6388ae7d94ab4cc2a1d08846de3",
+   "equals_w96": false,
+   "title": "方向感知领先 +0.5 列 + 上升族读数斜率 asc_w "
+  },
+  {
+   "round": 19,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "6edab21350669379714c887987d0ca99",
+   "equals_w96": false,
+   "title": "方向感知领先 +0.5 列 + 上升族阈值间隔 tau_up"
+  },
+  {
+   "round": 20,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "66a0811a6091748c5de9dc2fd00dfb56",
+   "equals_w96": false,
+   "title": "方向感知领先 +0.5 列 + 挡板副本权重 K_p 0.5"
+  },
+  {
+   "round": 21,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "433b71dbb71ec41c32eb90f3e6cd2a25",
+   "equals_w96": false,
+   "title": "缩短生存的对照①：死区放宽到 dz 1.75（0.875 列"
+  },
+  {
+   "round": 22,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "830874fdc0bc20a35c8e3ae93e42c04e",
+   "equals_w96": false,
+   "title": "缩短生存的对照②：下降族阈值整体右移 tau_dn0 1.0"
+  },
+  {
+   "round": 23,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "e7422184ec51215aacda708ca7988c6b",
+   "equals_w96": true,
+   "title": "恢复基线（第 4 次读数）"
+  },
+  {
+   "round": 24,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "036b9252bce71dc6518ba95ec68f2605",
+   "equals_w96": false,
+   "title": "读数斜率加倍 C_out 16"
+  },
+  {
+   "round": 25,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "eb13f8e26faf594f5d41de25b8662ece",
+   "equals_w96": false,
+   "title": "读数斜率再加倍 C_out 24"
+  },
+  {
+   "round": 26,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "2fa266cb5b17ffa53b3ae5a2d2af9662",
+   "equals_w96": false,
+   "title": "挡板累积斜率 K_e 6"
+  },
+  {
+   "round": 27,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "2b06f49b32f4bbfdd8aed5f46bcb6ba5",
+   "equals_w96": false,
+   "title": "挡板累积斜率 K_e 3"
+  },
+  {
+   "round": 28,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "e90d264a866b85ad8ccccd890c8166bc",
+   "equals_w96": false,
+   "title": "死区 dz 1.25（0.625 列）"
+  },
+  {
+   "round": 29,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "26ffd75ef307c6f59d69511cd54a20ac",
+   "equals_w96": false,
+   "title": "死区 dz 1.4（0.7 列）"
+  },
+  {
+   "round": 30,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "7ade508ba52e8128b505a2a3b3580368",
+   "equals_w96": false,
+   "title": "固定领先 lead 0.25"
+  },
+  {
+   "round": 31,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "8271c9e31c91abd3e864b9950f32f7df",
+   "equals_w96": false,
+   "title": "固定领先 lead 0.5"
+  },
+  {
+   "round": 32,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "3aaa1b1e9c8e0fad5698bacfd10fb26a",
+   "equals_w96": false,
+   "title": "阈值族软化尺度 k_s 0.8"
+  },
+  {
+   "round": 33,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "f65dd299a0a8f83c2ec8ee0f7ada5c19",
+   "equals_w96": false,
+   "title": "阈值族软化尺度 k_s 0.45"
+  },
+  {
+   "round": 34,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "1cb3c8faac426b12ac533834600041be",
+   "equals_w96": false,
+   "title": "挡板副本权重 K_p 0.5"
+  },
+  {
+   "round": 35,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "28b3b50b385d145d0818566a72efc80c",
+   "equals_w96": false,
+   "title": "挡板副本权重 K_p 2.0"
+  },
+  {
+   "round": 36,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "be01efa0697966364cd9846edc120f70",
+   "equals_w96": false,
+   "title": "合取斜率 K_c 5"
+  },
+  {
+   "round": 37,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "dacbfc6b251db1118bc9e81518ccdb9c",
+   "equals_w96": false,
+   "title": "门控裕度 K_off 120"
+  },
+  {
+   "round": 38,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "c74f0649f843836a4677f024cdd4eb56",
+   "equals_w96": false,
+   "title": "上升族读数斜率 asc_w 1.5"
+  },
+  {
+   "round": 39,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "bb5ac3f37c5f0895261198e18a1a58fb",
+   "equals_w96": false,
+   "title": "上升族阈值间隔 tau_up_step 1.75"
+  },
+  {
+   "round": 40,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "84bf4ccfd842aaf2434e715ae0c17df5",
+   "equals_w96": false,
+   "title": "上升族阈值相位 tau_up0 1.5"
+  },
+  {
+   "round": 41,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "e7422184ec51215aacda708ca7988c6b",
+   "equals_w96": true,
+   "title": "基线块第 1 次读数（1,000 局终评的前一半）"
+  },
+  {
+   "round": 42,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "e7422184ec51215aacda708ca7988c6b",
+   "equals_w96": true,
+   "title": "基线块第 2 次读数（1,000 局终评的前一半）"
+  },
+  {
+   "round": 43,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "e7422184ec51215aacda708ca7988c6b",
+   "equals_w96": true,
+   "title": "基线块第 3 次读数（1,000 局终评的前一半）"
+  },
+  {
+   "round": 44,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "e7422184ec51215aacda708ca7988c6b",
+   "equals_w96": true,
+   "title": "基线块第 4 次读数（1,000 局终评的前一半）"
+  },
+  {
+   "round": 45,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "e7422184ec51215aacda708ca7988c6b",
+   "equals_w96": true,
+   "title": "基线块第 5 次读数（1,000 局终评的前一半）"
+  },
+  {
+   "round": 46,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "abab3ba25bb20e96b8d72072757a7ee1",
+   "equals_w96": false,
+   "title": "定版块第 1 次读数（方向感知领先 +0.5 列，不含 ho"
+  },
+  {
+   "round": 47,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "abab3ba25bb20e96b8d72072757a7ee1",
+   "equals_w96": false,
+   "title": "定版块第 2 次读数（方向感知领先 +0.5 列，不含 ho"
+  },
+  {
+   "round": 48,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "abab3ba25bb20e96b8d72072757a7ee1",
+   "equals_w96": false,
+   "title": "定版块第 3 次读数（方向感知领先 +0.5 列，不含 ho"
+  },
+  {
+   "round": 49,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "abab3ba25bb20e96b8d72072757a7ee1",
+   "equals_w96": false,
+   "title": "定版块第 4 次读数（方向感知领先 +0.5 列，不含 ho"
+  },
+  {
+   "round": 50,
+   "ok": true,
+   "n_params": 67590,
+   "md5": "abab3ba25bb20e96b8d72072757a7ee1",
+   "equals_w96": false,
+   "title": "定版块第 5 次读数（方向感知领先 +0.5 列，不含 ho"
+  }
+ ]
+}

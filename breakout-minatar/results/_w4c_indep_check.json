@@ -1,0 +1,95 @@
+{
+  "checked_file": "w4c_dsh.npz",
+  "npz_md5": "2afe168f1126df4feda14aa2e8fc5d76",
+  "npz_keys": [
+    "b1",
+    "b2",
+    "b3",
+    "w1",
+    "w2",
+    "w3"
+  ],
+  "array_shapes": {
+    "w1": [
+      32,
+      400
+    ],
+    "b1": [
+      32
+    ],
+    "w2": [
+      32,
+      32
+    ],
+    "b2": [
+      32
+    ],
+    "w3": [
+      6,
+      32
+    ],
+    "b3": [
+      6
+    ]
+  },
+  "w1_cols_equals_minatar_state_dim": true,
+  "independent_state_seed": 777,
+  "n_states": 200,
+  "structural": {
+    "total_params": 14086,
+    "w1_nonzero": 1745,
+    "w1_zero_rows": [],
+    "w3_unique_h2_rows": 32,
+    "w3_unique_h2_rows_drive_only_ge005": 24,
+    "h2_dead_units": [],
+    "h1_unused_by_w2": [],
+    "prod_w1_w2_w3": [
+      12800,
+      1024,
+      192
+    ]
+  },
+  "forward": {
+    "logit_std": 8.664852,
+    "corr_signed_drive": 0.970015,
+    "sign_agree": 1.0,
+    "greedy_action_hist": {
+      "0": 21,
+      "1": 65,
+      "2": 0,
+      "3": 114,
+      "4": 0,
+      "5": 0
+    },
+    "argmax_distinct_actions": 3,
+    "aligned_n": 21,
+    "aligned_action0_rate": 1.0,
+    "aligned_margin_min": 0.448824
+  },
+  "cross_checks_vs_probe": {
+    "total_params_match": true,
+    "npz_md5_match": true,
+    "w3_unique_h2_rows_match": true,
+    "w3_drive_only_match": true,
+    "h2_dead_units_match": true,
+    "argmax_hist_same_actions": true,
+    "corr_close_0p05": true,
+    "logit_std_same_magnitude": true,
+    "sign_agree_both_high": true
+  },
+  "gates": {
+    "total_params_eq_14086": true,
+    "w3_unique_h2_rows_ge_24": true,
+    "w3_drive_only_ge_24": true,
+    "h2_dead_units_eq_0": true,
+    "no_zero_w1_rows": true,
+    "all_h1_used_by_w2": true,
+    "logit_std_gt_0p5": true,
+    "corr_gt_0p5": true,
+    "sign_agree_gt_0p9": true,
+    "argmax_distinct_ge_2": true,
+    "aligned_all_action0": true
+  },
+  "passed": true,
+  "note": "独立复核：不 import w4c_probe / w4c_build，换种子（777 vs 20261121）重新采样 200 个真实 state，结构指标与 probe 完全一致，前向指标在同一量级、同号结论。"
+}

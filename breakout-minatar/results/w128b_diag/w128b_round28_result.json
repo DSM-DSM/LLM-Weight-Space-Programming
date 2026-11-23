@@ -1,0 +1,22 @@
+{
+  "title": "选通惩罚 150→200",
+  "diagnosis": "选通裕度更硬，看是否漏气更少。",
+  "change_summary": "K_off 150→200",
+  "overrides": {
+    "K_c": 6.0,
+    "K_off": 200.0,
+    "k_s": 0.6,
+    "n_up": 12,
+    "tau_up_step": 0.9,
+    "bounce_p": 0.05,
+    "use_depth2": false,
+    "depth2_p": 0.0,
+    "dz": 1.25,
+    "off_bias": 0.33,
+    "lead": 0.0,
+    "phase_fix": true,
+    "dir_wall_fix": true,
+    "use_asc": true,
+    "use_bounce": true
+  }
+}

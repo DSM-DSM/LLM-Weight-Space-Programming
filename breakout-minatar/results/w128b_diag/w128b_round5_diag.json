@@ -1,0 +1,22 @@
+{
+  "title": "死区放宽到 0.875 列作反向对照（dz 1.75）",
+  "diagnosis": "反向对照：把死区放宽到 0.875 列。若「越窄越好」为真，这轮应明显掉分；若与第 4 轮不可分，说明死区在 0.625~0.875 之间不是瓶颈，改别的。",
+  "change_summary": "dz 1.25→1.75",
+  "overrides": {
+    "K_c": 6.0,
+    "K_off": 150.0,
+    "k_s": 0.6,
+    "n_up": 12,
+    "tau_up_step": 0.9,
+    "bounce_p": 0.05,
+    "use_depth2": false,
+    "depth2_p": 0.0,
+    "dz": 1.75,
+    "off_bias": 0.33,
+    "lead": 0.0,
+    "phase_fix": true,
+    "dir_wall_fix": true,
+    "use_asc": true,
+    "use_bounce": true
+  }
+}

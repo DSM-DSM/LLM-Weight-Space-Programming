@@ -1,0 +1,22 @@
+{
+  "title": "上升相 horizon 偏置对齐 E[t↑]（off_bias 0.33→0.62）",
+  "diagnosis": "第 1 轮实测折返行分布（按帧）b=0/2/3/4 = 0.062/0.364/0.312/0.262，E[b] = 2.69，E[t↑] = r + 8 − 2E[b] = r + 2.62，主假设 r+2 平均差 0.62 列。把 off_bias 提到 0.62 对齐均值。",
+  "change_summary": "off_bias 0.33→0.62",
+  "overrides": {
+    "K_c": 6.0,
+    "K_off": 150.0,
+    "k_s": 0.6,
+    "n_up": 12,
+    "tau_up_step": 0.9,
+    "bounce_p": 0.05,
+    "use_depth2": false,
+    "depth2_p": 0.0,
+    "dz": 1.5,
+    "off_bias": 0.62,
+    "lead": 0.0,
+    "phase_fix": true,
+    "dir_wall_fix": true,
+    "use_asc": true,
+    "use_bounce": true
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "n_rounds": 50,
+  "episodes_per_round": 200,
+  "endpoint": {
+    "n": 5,
+    "mean": 314.215,
+    "sd": 23.825,
+    "se": 10.655,
+    "values": [
+      294.985,
+      295.695,
+      353.585,
+      315.195,
+      311.615
+    ]
+  },
+  "endpoint_all": {
+    "n": 6,
+    "mean": 308.246,
+    "sd": 25.843,
+    "se": 10.551,
+    "values": [
+      278.4,
+      294.985,
+      295.695,
+      353.585,
+      315.195,
+      311.615
+    ]
+  },
+  "ablations": {
+    "关掉相位例外": {
+      "round": 2,
+      "score": 106.345,
+      "ref_round": 1,
+      "ref_score": 289.79,
+      "delta": -183.445
+    },
+    "关掉方向墙修正": {
+      "round": 4,
+      "score": 68.23,
+      "ref_round": 3,
+      "ref_score": 283.13,
+      "delta": -214.9
+    },
+    "关掉上升相四族": {
+      "round": 6,
+      "score": 174.315,
+      "ref_round": 5,
+      "ref_score": 268.77,
+      "delta": -94.455
+    }
+  },
+  "median_episode_sd": 243.6126,
+  "measured_band": 33.763,
+  "n_separable": 34,
+  "best_round": {
+    "round": 48,
+    "score": 353.585
+  },
+  "w6d": 38.374,
+  "ratio": 8.033,
+  "bounce_row_share": [
+    0.0209,
+    0.2945,
+    0.326,
+    0.3585,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "drop_tail_last8": [
+    3.922,
+    2.175
+  ]
+}

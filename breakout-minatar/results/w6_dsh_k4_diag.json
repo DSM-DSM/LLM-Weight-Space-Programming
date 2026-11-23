@@ -1,0 +1,155 @@
+{
+  "file": "w6_dsh_k4.npz",
+  "shape": {
+    "w1": [
+      32,
+      600
+    ],
+    "b1": [
+      32
+    ],
+    "w2": [
+      32,
+      32
+    ],
+    "b2": [
+      32
+    ],
+    "w3": [
+      6,
+      32
+    ],
+    "b3": [
+      6
+    ]
+  },
+  "n_param": 20486,
+  "n_param_expected": 20486,
+  "dtype": "float64",
+  "w1_nonzero": 3026,
+  "w1_row_nonzero": {
+    "0": 100,
+    "1": 100,
+    "2": 50,
+    "3": 50,
+    "4": 10,
+    "5": 10,
+    "6": 5,
+    "7": 5,
+    "8": 110,
+    "9": 110,
+    "10": 110,
+    "11": 55,
+    "12": 55,
+    "13": 110,
+    "14": 88,
+    "15": 110,
+    "16": 100,
+    "17": 100,
+    "18": 100,
+    "19": 100,
+    "20": 100,
+    "21": 100,
+    "22": 200,
+    "23": 200,
+    "24": 30,
+    "25": 200,
+    "26": 9,
+    "27": 9,
+    "28": 100,
+    "29": 100,
+    "30": 200,
+    "31": 300
+  },
+  "w1_zero_rows": [],
+  "w1_row_cos_max": 0.953463,
+  "w1_row_cos_max_pair": [
+    1,
+    10
+  ],
+  "w1_row_min_l2": 0.376731,
+  "b1_min": -2.8,
+  "b1_max": 2.0,
+  "b1_nonzero": 19,
+  "tanh_effective_b1_units": 32,
+  "w2_nonzero": 65,
+  "w3_nonzero": 18,
+  "b3": [
+    0.0,
+    -2.45,
+    -8.0,
+    -2.45,
+    -8.0,
+    -8.0
+  ],
+  "w3_left_right_opposite": true,
+  "w3_left_right_pairs": [
+    {
+      "unit": 0,
+      "left": -3.0,
+      "right": 3.0
+    },
+    {
+      "unit": 1,
+      "left": -1.5,
+      "right": 1.5
+    },
+    {
+      "unit": 2,
+      "left": -1.0,
+      "right": 1.0
+    },
+    {
+      "unit": 3,
+      "left": -0.8,
+      "right": 0.8
+    },
+    {
+      "unit": 4,
+      "left": -1.2,
+      "right": 1.2
+    },
+    {
+      "unit": 5,
+      "left": -1.0,
+      "right": 1.0
+    },
+    {
+      "unit": 6,
+      "left": -0.6,
+      "right": 0.6
+    },
+    {
+      "unit": 7,
+      "left": -0.5,
+      "right": 0.5
+    }
+  ],
+  "w3_edge_guard": {
+    "left_edge": 1.5,
+    "right_edge": 1.5
+  },
+  "logit_std": 5.131829,
+  "logit_mean_per_action": [
+    0.0,
+    -2.919759,
+    -8.0,
+    0.839718,
+    -8.0,
+    -8.0
+  ],
+  "left_right_response": {
+    "corr": 0.913267,
+    "sign_agree": 1.0,
+    "mean_diff_ball_right": 13.8829,
+    "mean_diff_aligned": -0.0973,
+    "mean_diff_ball_left": -10.1601,
+    "n_ball_right": 107,
+    "n_aligned": 21,
+    "n_ball_left": 72
+  },
+  "forward_check_states": 200,
+  "forward_check_source": "MinAtar Breakout 作者原版 Env（D:\\博士课程\\数据科学中的计算机技能Ⅰ\\新方向\\s7_weightgen\\code\\minatar_breakout.py，md5=4fc13d13525c975bfc92c16f7dd85e23）随机动作采样；编码用 code/encode6.py（md5=0a8fb5830fab7e358756f77a58a19310，未修改）",
+  "npz_md5": "e12ecbb13e5e85293dd17ddb28889916",
+  "note": "600→32→32→6 未训练权重的分段生成结果。权重由 w6_build_k4.py 中 32 行字面量 profile 直接展开，无训练、无梯度、无随机搜索。w1 前 8 行读球列/挡板列，第 8~15 行形成 球列−挡板列 的带符号量，第 16~31 行处理 ch1 danger 与 ch5 gauge；w3 对第 0~7 号第二层单元给左右相反的符号，动作 0 在符号接近 0 时占优。行间 max|cos| 的 0.95 来自“球列 profile 在 10 个网格行上复制”的结构差异，不是同一向量重复。"
+}
