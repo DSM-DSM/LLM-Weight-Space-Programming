@@ -1,0 +1,51 @@
+# =====================================================================
+#  入库规则（2026-11-23 压轴单）
+#  原则：全库近乎全量入库；只排除「本地工作目录 / 构建产物 / 大数据 /
+#        命中敏感信息但按纪律不得修改的数据文件」四类。
+#  依据：_migration\large_assets.csv（43 项 ≥10MB 清单）、
+#        _migration\pending_sanitization.csv（待用户决定的数据文件）
+# =====================================================================
+
+# ---- 1. 下划线开头目录（含 _migration 台账、临时工作目录）----
+_*/
+
+# ---- 2. 运行日志与 Python / IDE 构建产物 ----
+*.log
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+*.bak
+.env*
+
+# ---- 3. 大数据（数据类，均可由下载 / 预处理脚本重建）----
+#   按 _migration\large_assets.csv 43 项 ≥10MB 里的「数据类」路径精确排除：
+#   MovingMNIST 原始 npy（781MB）、MNIST 原始 idx（44.86MB）与各预处理 npz。
+#   注意：w*.npz 权重与 checkpoints 的 .pt 不在此列（2026-11-23 已拍板全部入库）。
+video-diagnosis/data/movingmnist/
+video-diagnosis/data/mnist_raw/
+video-diagnosis/data/moving_proc/*.npz
+video-diagnosis/data/sprite/*.npz
+
+# ---- 4. 打包产物（与工作区内容重复的提交 zip）----
+video-diagnosis/dist/
+
+# ---- 5. 命中敏感信息但按纪律不得修改的数据文件 ----
+#   数据文件（.json/.jsonl/.csv）只读，不做脱敏；逐条登记在
+#   _migration\pending_sanitization.csv，由用户决定后续处置。
+breakout-atari/results/atari_aplus_diag.json
+breakout-atari/results/atari_encoder.json
+breakout-atari/results/atari_env_setup.json
+breakout-atari/results/atari_probe.json
+breakout-atari/results/atari_work_diag.json
+breakout-minatar/results/eval_dsh_weights.json
+breakout-minatar/results/eval_raw_bn_dsh_k4_rep0.json
+breakout-minatar/results/eval_raw_bn_repro_a1_k4_rep0.json
+breakout-minatar/results/eval_raw_bn_repro_a3_k2_rep0.json
+breakout-minatar/results/eval_w4c.json
+breakout-minatar/results/eval_w6_dsh.json
+breakout-minatar/results/eval_w6_recheck.json
+breakout-minatar/results/eval_w6b.json
+breakout-minatar/results/eval_w6c.json
+breakout-minatar/results/eval_w6d.json
+breakout-minatar/results/eval_w96.json

@@ -1,0 +1,20 @@
+# ===== video-diagnosis 本地忽略规则（2026-11-23 统一口径）=====
+# 说明：本文件旧版用 `data/`、`checkpoints/`、`*.npz`、`*.pt`、`results_fp16_legacy/`
+# 做全量排除，导致 checkpoints 与权重 npz 都不入库。2026-11-23 的压轴单已裁定：
+# ① checkpoints 与 w*.npz 权重全部入库；② 结果记录（json/csv）全部入库；
+# ③ 只排除大数据（data/ 下原始与预处理数据）、打包产物与构建垃圾，
+#    具体路径统一写在仓库根 `.gitignore`，此处不再重复，避免两处口径打架。
+#
+# 历史坑（保留提醒）：旧规则 `data/` 曾把 neurosurg/data/ 的源码（mnist_motion.py、
+# sprite_drama.py 等数据生成器）一起忽略，克隆后 gen_sprite_data.py 直接 ImportError，
+# 而本地因为工作区文件还在完全看不出来。因此今后凡是按目录做忽略，都要确认该目录里
+# 有没有源码文件。
+
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+Thumbs.db
+.DS_Store
+.env
+.env.local
