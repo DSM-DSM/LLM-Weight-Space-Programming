@@ -16,7 +16,7 @@
 | 7 | `neurosurg/doctor/*.py` | 医生：LLM / 规则 / 随机 | 提示词怎么拼、Schema 如何进提示词 |
 | 8 | `scripts/run_surgery_loop.py` | 闭环：体检→开方→执行→康复→回滚 | `budget_steps` 的账本、回滚门控 |
 | 9 | `neurosurg/train.py` | 训练与评测的基础设施 | bf16、噪声注入、按样本加权评测 |
-| 10 | `scripts/aggregate.py` | 数字来源：JSONL → 表格 | 臂名解析、均值/标准差口径 |
+| 10 | `scripts/eval/aggregate.py` | 数字来源：JSONL → 表格 | 臂名解析、均值/标准差口径 |
 
 ## 2. 目录职责一览
 
@@ -47,10 +47,10 @@
 ```powershell
 cd final-project
 # 校验默认核心清单
-python scripts/check_comment_only_change.py
+python scripts/audit/check_comment_only_change.py
 
 # 校验你刚改的文件（对比 git HEAD，去掉 docstring 后 AST 必须完全一致）
-python scripts/check_comment_only_change.py scripts/aggregate.py tests/test_ops.py
+python scripts/audit/check_comment_only_change.py scripts/eval/aggregate.py tests/test_ops.py
 ```
 
 判定标准：`一致 ✅` = 一行可执行代码都没变（注释与 docstring 不进 AST）。
@@ -61,9 +61,9 @@ python scripts/check_comment_only_change.py scripts/aggregate.py tests/test_ops.
 ### 3.2 看注释覆盖了多少
 
 ```powershell
-python scripts/report_doc_coverage.py            # Markdown 表格
-python scripts/report_doc_coverage.py --json     # 机器可读
-python scripts/report_doc_coverage.py --min-ratio 0.99   # 只列未全覆盖的文件
+python scripts/report/report_doc_coverage.py            # Markdown 表格
+python scripts/report/report_doc_coverage.py --json     # 机器可读
+python scripts/report/report_doc_coverage.py --min-ratio 0.99   # 只列未全覆盖的文件
 ```
 
 口径：docstring 覆盖率 = 带 docstring 的 def/class ÷ 全部 def/class；
@@ -83,7 +83,7 @@ python scripts/report_doc_coverage.py --min-ratio 0.99   # 只列未全覆盖的
 ```powershell
 python -m unittest discover -s tests -t .   # 54 个测试，应全绿
 python scripts/smoke_e2e.py                 # 端到端冒烟，输出 {"smoke": "PASS"}
-python scripts/verify_submission.py         # 提交前 17 项自检
+python scripts/ops/verify_submission.py         # 提交前 17 项自检
 ```
 
 三者都不需要 GPU 也能跑（会自动退到 CPU，速度慢一些）。

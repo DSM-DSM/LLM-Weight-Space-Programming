@@ -4,11 +4,11 @@
 - 主题：`Final-2026001411-俞锦越`
 - 附件 1：`dist/Final-2026001411-俞锦越.zip`
 - 附件 2（可选）：`dist/final-project.bundle`（含完整提交历史）
-- 附件大小、条目数、MD5 一律由脚本现算：`python scripts/email_draft.py`
+- 附件大小、条目数、MD5 一律由脚本现算：`python scripts/ops/email_draft.py`
   （重打包后手写的数字必然过期，所以文档里不写死）
 
-> 数字口径：以下每个数都能在 `report/report.pdf` 里找到；`scripts/audit_slides_numbers.py`
-> 与 `scripts/verify_submission.py` 会自动核对"讲稿/邮件里的数是否与报告一致"。
+> 数字口径：以下每个数都能在 `report/report.pdf` 里找到；`scripts/audit/audit_slides_numbers.py`
+> 与 `scripts/ops/verify_submission.py` 会自动核对"讲稿/邮件里的数是否与报告一致"。
 
 ---
 
@@ -42,10 +42,10 @@
 
 **复现**：`python -m unittest discover -s tests -t .`（54 个测试全绿）
 → `python scripts/smoke_e2e.py`（端到端冒烟，打印 `{"smoke": "PASS"}`）
-→ `python scripts/reproduce.py --stage all --seeds 0 1 2`。
+→ `python scripts/train/reproduce.py --stage all --seeds 0 1 2`。
 数据与权重未打包（体积与可复现性考虑），脚本可重新生成；DeepSeek API key 不入包，
 缺 key 时对应实验臂自动跳过，其余臂照常运行。
-交付前自检：`python scripts/verify_submission.py`（17 项，含"解压提交包在副本里跑测试"）。
+交付前自检：`python scripts/ops/verify_submission.py`（17 项，含"解压提交包在副本里跑测试"）。
 
 顺祝课程顺利，谢谢老师一学期的指导。
 
@@ -58,10 +58,10 @@
 
 | 步 | 动作 | 通过标准 |
 |:---:|:---|:---|
-| 1 | `python scripts/verify_submission.py` | 末行 `{"pass": true, "warnings": [], "failed": []}` |
-| 2 | `python scripts/make_submission_zip.py --student-id 2026001411 --name 俞锦越 --bundle` | 打印条目数与 bundle 大小 |
-| 3 | `python scripts/email_draft.py --write` | 生成 `dist/EMAIL_DRAFT.txt`，附件名/大小/MD5 与实际一致 |
-| 3b | `python scripts/audit_cross_documents.py` | 末行「通过：17 条事实（含遗忘/网格）…」 |
+| 1 | `python scripts/ops/verify_submission.py` | 末行 `{"pass": true, "warnings": [], "failed": []}` |
+| 2 | `python scripts/ops/make_submission_zip.py --student-id 2026001411 --name 俞锦越 --bundle` | 打印条目数与 bundle 大小 |
+| 3 | `python scripts/ops/email_draft.py --write` | 生成 `dist/EMAIL_DRAFT.txt`，附件名/大小/MD5 与实际一致 |
+| 3b | `python scripts/audit/audit_cross_documents.py` | 末行「通过：17 条事实（含遗忘/网格）…」 |
 | 4 | 打开 `dist/Final-2026001411-俞锦越.zip`，确认解压后第一层是 `neurosurg/`、`report/`、`tests/` | 没有多套一层目录 |
 | 5 | 检查邮件主题与收件人 | 主题 `Final-2026001411-俞锦越`；收件人 `2024001102@ruc.edu.cn` |
 | 6 | 发送后回看"已发送"里的附件大小 | 与第 3 步打印的一致（防止附件被邮箱截断） |

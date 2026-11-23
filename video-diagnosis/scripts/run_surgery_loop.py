@@ -14,8 +14,8 @@
 执行、康复、评估、回滚这四段代码对所有臂完全一致 —— 这是公平性的实现方式。
 
 用法：
-    python scripts/run_surgery_loop.py --config configs/surgery_random.json
-    python scripts/run_surgery_loop.py --config configs/surgery_deepseek.json --rounds 5
+    python scripts/run_surgery_loop.py --config configs/surgery/surgery_random.json
+    python scripts/run_surgery_loop.py --config configs/surgery/surgery_deepseek.json --rounds 5
 """
 
 from __future__ import annotations

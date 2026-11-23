@@ -32,7 +32,7 @@ Gitee 的"公开"仓库同样满足课程展示需求；如老师坚持 GitHub�
 
 ## 推送前的四条自检
 
-1. `python scripts/verify_submission.py` —— 应输出 `"pass": true`（17 项，含解压提交包验证）。
+1. `python scripts/ops/verify_submission.py` —— 应输出 `"pass": true`（17 项，含解压提交包验证）。
 2. `git ls-files | findstr /i "env"` —— 不应出现 `.env.local`。
 3. `git ls-files | findstr /i "\.pt$\|\.npz$"` —— 不应出现权重与数据。
 4. `git ls-files neurosurg/data` —— **应当**出现三个 `.py`（数据生成器是源码；

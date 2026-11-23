@@ -74,7 +74,7 @@ MEMIT 把写入分摊到多层，一次改上万条；MIT CSAIL 最近的**权�
 
 **54 个单元测试**覆盖：手术恒等性（scale=1 逐位不变）、剪枝精确条数、作用域隔离、死通道检测、Schema 拒绝非法处方、解冻失败兜底、执行层容错、**康复范围投影**（增益调整只能碰到极少量参数）、指标边界。端到端冒烟 `scripts/smoke_e2e.py` 串起数据生成→训练→闭环→全量微调臂→短剧生成并打印 `PASS`。
 
-工程上还有两处直接对应课程技术要求：`scripts/run_parallel.py` 用进程池并发执行互相独立的实验（4 个任务实测 2.98×、2 个任务 2.00×，见 `docs/parallel.md`）；`neurosurg/timing.py` 在三处计时点先 `torch.cuda.synchronize()` 再读表，避免把 GPU 异步下发时间当成真实耗时。
+工程上还有两处直接对应课程技术要求：`scripts/train/run_parallel.py` 用进程池并发执行互相独立的实验（4 个任务实测 2.98×、2 个任务 2.00×，见 `docs/parallel.md`）；`neurosurg/timing.py` 在三处计时点先 `torch.cuda.synchronize()` 再读表，避免把 GPU 异步下发时间当成真实耗时。
 
 实现中修掉的 bug（都写进测试）：剪枝阈值法在全 1 初始化增益上把整张量剪光；`torch.load` 在 torch≥2.6 默认 `weights_only=True`；诊断分位张量未置同设备导致 GPU 崩溃；执行报告含 torch 参数对象无法 JSON 序列化；配置带 BOM 解析失败；**康复范围泄漏**与**AMP 未配 GradScaler**（6.6）。
 
@@ -267,13 +267,13 @@ A1 去掉诊断；A2 接受判据改 SSIM；A3 关闭康复；A4 关闭回滚门
 ## 8 复现
 
 ```powershell
-python scripts/reproduce.py --stage all --seeds 0 1 2      # 一条命令跑主流程
-python scripts/run_regimes.py --build --run all            # 预注册场景网格
-python scripts/aggregate.py --root results --out report     # 汇总成表
-python scripts/run_regimes.py --summary                     # 场景网格汇总
-python scripts/run_threshold_scan.py --seeds 0 1            # 步数×样本二维扫描
-python scripts/make_threshold_figure.py                     # 阈值地图
-python scripts/verify_submission.py                         # 交付前自检
+python scripts/train/reproduce.py --stage all --seeds 0 1 2      # 一条命令跑主流程
+python scripts/experiments/run_regimes.py --build --run all            # 预注册场景网格
+python scripts/eval/aggregate.py --root results --out report     # 汇总成表
+python scripts/experiments/run_regimes.py --summary                     # 场景网格汇总
+python scripts/experiments/run_threshold_scan.py --seeds 0 1            # 步数×样本二维扫描
+python scripts/report/make_threshold_figure.py                     # 阈值地图
+python scripts/ops/verify_submission.py                         # 交付前自检
 ```
 
 环境：Python 3.13 / torch 2.12+cu130 / RTX 5090 Laptop（详见 `docs/reproduce.md`）。密钥存 `.env.local`（不入库）。

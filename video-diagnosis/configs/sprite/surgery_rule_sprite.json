@@ -1,0 +1,15 @@
+{
+  "doctor": "rule",
+  "rounds": 3,
+  "budget_steps": 300,
+  "steps_per_round": 100,
+  "finetune_n": 512,
+  "seed": 0,
+  "device": "cpu",
+  "revert_on_regression": true,
+  "ckpt": "checkpoints/sprite_mid_seed0/best.pt",
+  "data": "data/sprite/sprite_train.npz",
+  "val_data": "data/sprite/sprite_val.npz",
+  "out": "results/surgery/surgery_rule_sprite.jsonl",
+  "comment": "B2 规则医生：管道验证用（正式实验为 MovingMNIST->sprite）"
+}

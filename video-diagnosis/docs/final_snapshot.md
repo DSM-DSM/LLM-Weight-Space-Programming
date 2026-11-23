@@ -4,7 +4,7 @@
 > 的步骤重跑一遍，把结果与本页对照；本页的**数字**会随改动过期，**判据**不会。
 > 附件 MD5 不写在这里（本文件在压缩包内，写 MD5 会自我指涉），一律以 `dist/MANIFEST.txt` 为准。
 
-## 1. 十二道闸（`python scripts/audit_all.py --quiet`）+ 交付自检
+## 1. 十二道闸（`python scripts/audit/audit_all.py --quiet`）+ 交付自检
 
 | 闸 | 命令 | 本版实测输出 |
 |:---:|:---|:---|

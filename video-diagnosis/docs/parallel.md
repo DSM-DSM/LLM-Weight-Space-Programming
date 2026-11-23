@@ -7,7 +7,7 @@
 实验之间**完全独立**：不同种子、不同场景、不同对照臂，各自是一段"训练 → 评估 → 落盘"。
 串行跑 162 个场景网格配置要几十分钟，并行能把墙钟压到 1/M 量级。
 
-## 2. 实现（`scripts/run_parallel.py`）
+## 2. 实现（`scripts/train/run_parallel.py`）
 
 | 决定 | 理由 |
 |:---:|:---|
@@ -19,8 +19,8 @@
 用法：
 
 ```powershell
-python scripts/run_parallel.py --tasks results/parallel_tasks.json --workers 4 `
-    --out results/parallel_bench.csv --sequential-baseline
+python scripts/train/run_parallel.py --tasks results/parallel/parallel_tasks.json --workers 4 `
+    --out results/parallel/parallel_bench.csv --sequential-baseline
 ```
 
 任务清单是 JSON（`list[list[str]]`，每项一条命令的 argv）；也可用多个 `--cmd "..."` 直接给。
@@ -40,7 +40,7 @@ python scripts/run_parallel.py --tasks results/parallel_tasks.json --workers 4 `
 - **"各任务耗时之和"从 33.8 s 涨到 44.1 s**：4 个进程抢 CPU 时每个任务都会变慢。
   这是真实的资源竞争，不是测量误差——所以"加速比"要用墙钟算，不能用"总 CPU 时间"算。
 
-复现：`results/parallel_tasks.json`（任务清单）、`results/parallel_bench*.csv`（逐任务耗时）。
+复现：`results/parallel/parallel_tasks.json`（任务清单）、`results/parallel_bench*.csv`（逐任务耗时）。
 
 ## 4. 计时口径修正：GPU 异步
 
@@ -55,6 +55,6 @@ python scripts/run_parallel.py --tasks results/parallel_tasks.json --workers 4 `
 
 | 课程要求 | 本项目 |
 |:---|:---|
-| 并行计算 | `scripts/run_parallel.py`（进程级并发）+ 实测 2.00×/2.98× 加速比 |
+| 并行计算 | `scripts/train/run_parallel.py`（进程级并发）+ 实测 2.00×/2.98× 加速比 |
 | GPU 异步执行处理 | `neurosurg/timing.py` 的 `sync_device`，三处计时点统一同步后再读表 |
 | 计时可复现 | 串行/并行同一口径；`results/parallel_bench*.csv` 保留逐任务耗时 |

@@ -14,7 +14,7 @@
 | `data/` | 数据：`sprite/`、`moving_proc/`（预处理 npz）、`movingmnist/`（原始 npy）、`mnist_raw/`；获取与预处理见 `data/README.md` |
 | `checkpoints/` | 8 个训练好的 `best.pt` + `history.jsonl`；`_legacy_fp16/` 为 fp16 旧产物 |
 | `results/` | 主结果（`*.jsonl` 逐轮、`*_best.pt`、`exp1/`、`regimes/`、`small/`、`threshold/`、`parallel_*`） |
-| `results_fp16_legacy/` | fp16 时期基线记录（B1/B2/B3/Ours 同构目录） |
+| `results/legacy_fp16/` | fp16 时期基线记录（B1/B2/B3/Ours 同构目录） |
 | `report/` | `report.md` / `report.pdf`、`summary.csv`、`tables.md`、`figs/`、`figs_mid/` |
 | `slides/` | `slides.pdf` / `slides.md`、`cheat_card.pdf`、`notes.md`、`REHEARSAL.md` |
 | `scripts/` | 40+ 脚本：数据生成、训练、手术闭环、汇总、审计、出图、出 PDF |
@@ -31,22 +31,22 @@ pip install -r requirements.txt
 # 自检三件套
 python -m unittest discover -s tests -t .        # 54 个测试，末行应为 OK
 python scripts/smoke_e2e.py                      # 端到端冒烟，末行 "smoke": "PASS"
-python scripts/audit_all.py --quiet              # 十二道闸一次跑完
+python scripts/audit/audit_all.py --quiet              # 十二道闸一次跑完
 
 # 数据（首次会经 torchvision 下载 MNIST 原始图到 data/mnist_raw）
 python scripts/gen_sprite_data.py --out data/sprite --seed 0 --n-train 2000
-python scripts/gen_moving_data.py --out data/moving_proc --n-train 10000
+python scripts/data/gen_moving_data.py --out data/moving_proc --n-train 10000
 
 # 训练与手术
-python scripts/train_domain.py --config configs/movingmnist_pretrain.json
-python scripts/run_surgery_loop.py --config configs/surgery_random.json    # 无需 API key
-python scripts/run_surgery_loop.py --config configs/surgery_deepseek.json  # 需 API key
-python scripts/run_all_arms.py --ckpt checkpoints/movingmnist_seed0/best.pt `
+python scripts/train_domain.py --config configs/movingmnist/movingmnist_pretrain.json
+python scripts/run_surgery_loop.py --config configs/surgery/surgery_random.json    # 无需 API key
+python scripts/run_surgery_loop.py --config configs/surgery/surgery_deepseek.json  # 需 API key
+python scripts/train/run_all_arms.py --ckpt checkpoints/movingmnist_seed0/best.pt `
     --data data/sprite/sprite_train.npz --val data/sprite/sprite_val.npz `
     --out results/exp1 --seeds 0 1 2 --budget 400
 
 # 从随包结果重算表格（不训练）
-python scripts/aggregate.py --root results --out report
+python scripts/eval/aggregate.py --root results --out report
 ```
 
 ## 结果表（`report/summary.csv` 原文，n = 该臂的 run 数）
@@ -79,5 +79,5 @@ python scripts/aggregate.py --root results --out report
 ## 已知限制
 
 - `dist/final-project.bundle` 是 git bundle（含完整提交历史，等同 `.git`），按「绝不复制 .git」的口径未入库。
-- `results/` 与 `results_fp16_legacy/` 里的 `*_best.pt` 共 43 个 ≥10MB 文件，逐个大小与「入库 / 写下载说明」标记见仓库根 `_migration/large_assets.csv`。
+- `results/` 与 `results/legacy_fp16/` 里的 `*_best.pt` 共 43 个 ≥10MB 文件，逐个大小与「入库 / 写下载说明」标记见仓库根 `_migration/large_assets.csv`。
 - 本仓库不含 git 元数据；如需提交请在本仓库内另做 `git init`（本单未做）。

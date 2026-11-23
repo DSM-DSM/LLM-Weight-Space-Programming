@@ -7,15 +7,15 @@
 ```powershell
 python -m unittest discover -s tests -t .            # 54 个测试，末行应为 OK
 python scripts/smoke_e2e.py                          # 多行 JSON，最后一行的 "smoke" 应为 "PASS"
-python scripts/aggregate.py --root results --out report   # 从随包结果重算表格，无需训练
-python scripts/build_pdfs.py                             # 重建报告/slides/速查卡（写入 PDF 元数据）
+python scripts/eval/aggregate.py --root results --out report   # 从随包结果重算表格，无需训练
+python scripts/report/build_pdfs.py                             # 重建报告/slides/速查卡（写入 PDF 元数据）
 ```
 
 这三条覆盖了"代码能跑、流水线能通、结果能重算"。要重新训练见第 2 节。
 
 > 2026-11-11 实测：把提交包解压到空目录后按上面三条走，测试 54 个全过、冒烟末行 PASS、
 > 汇总脚本从 `results/` 重算出的表与报告一致；`--stage sprite_data --n-train 64` 也能在无 GPU 下跑通。
-> 另：解压副本里跑 `python scripts/audit_all.py --quiet` 也是 12 道闸全过——
+> 另：解压副本里跑 `python scripts/audit/audit_all.py --quiet` 也是 12 道闸全过——
 > 数字/版面/文档/依赖四类检查都不依赖开发目录。
 
 
@@ -60,7 +60,7 @@ python -m pip install --index-url https://download.pytorch.org/whl/cu130 `
 ## 2. 一条命令跑通主流程
 
 ```powershell
-python scripts/reproduce.py --stage all --seeds 0 1 2
+python scripts/train/reproduce.py --stage all --seeds 0 1 2
 ```
 
 阶段：`sprite_data`（域 B 数据）→ `pretrain_a`（域 A 预训练）→ `arms`（B1/B2/B3/Ours）→ `report_assets`（出表出图）。日志落在 `runs/<时间戳>/`，汇总写入 `summary.json`。
@@ -70,40 +70,40 @@ python scripts/reproduce.py --stage all --seeds 0 1 2
 ```powershell
 # 3.1 两个域的数据
 python scripts/gen_sprite_data.py --out data/sprite --seed 0 --n-train 2000
-python scripts/gen_moving_data.py --out data/moving_proc --n-train 10000
+python scripts/data/gen_moving_data.py --out data/moving_proc --n-train 10000
 
 # 3.2 域 A 预训练（base=48）与大模型（base=96，供场景网格 G3/H3/N2 用）
-python scripts/train_domain.py --config configs/movingmnist_pretrain.json
-python scripts/train_domain.py --config configs/movingmnist_big.json
+python scripts/train_domain.py --config configs/movingmnist/movingmnist_pretrain.json
+python scripts/train_domain.py --config configs/movingmnist/movingmnist_big.json
 
 # 3.3 域 B 直训（上限参照）
-python scripts/train_domain.py --config configs/sprite_mid.json
+python scripts/train_domain.py --config configs/sprite/sprite_mid.json
 
 # 3.4 手术闭环
-python scripts/run_surgery_loop.py --config configs/surgery_random.json      # B3，无需 key
-python scripts/run_surgery_loop.py --config configs/surgery_deepseek.json    # Ours，需 key
+python scripts/run_surgery_loop.py --config configs/surgery/surgery_random.json      # B3，无需 key
+python scripts/run_surgery_loop.py --config configs/surgery/surgery_deepseek.json    # Ours，需 key
 
 # 3.5 主实验四臂 × 多种子 + 汇总
-python scripts/run_all_arms.py --ckpt checkpoints/movingmnist_seed0/best.pt `
+python scripts/train/run_all_arms.py --ckpt checkpoints/movingmnist_seed0/best.pt `
     --data data/sprite/sprite_train.npz --val data/sprite/sprite_val.npz `
     --out results/exp1 --seeds 0 1 2
-python scripts/aggregate.py --root results --out report
+python scripts/eval/aggregate.py --root results --out report
 
 # 3.6 预注册场景网格（G/H/C/N 共 150 份配置）
-python scripts/run_regimes.py --build
-python scripts/run_regimes.py --run all --seeds 0 1 2
-python scripts/run_regimes.py --summary
+python scripts/experiments/run_regimes.py --build
+python scripts/experiments/run_regimes.py --run all --seeds 0 1 2
+python scripts/experiments/run_regimes.py --summary
 
 # 3.7 出图
-python scripts/make_figures.py --baseline checkpoints/movingmnist_seed0/best.pt `
+python scripts/report/make_figures.py --baseline checkpoints/movingmnist_seed0/best.pt `
     --surgery results/exp1/Ours_seed0_best.pt --reference checkpoints/sprite_mid_seed0/best.pt `
     --data data/sprite/sprite_val.npz --out report/figs
-python scripts/make_regime_figures.py --out report/figs
+python scripts/report/make_regime_figures.py --out report/figs
 
 # 3.8 短剧（参考版 / 术前 / 术后）
-python scripts/make_drama.py --ckpt checkpoints/sprite_mid_seed0/best.pt --out demo/drama/out --tag demo_best
-python scripts/make_drama.py --ckpt checkpoints/movingmnist_seed0/best.pt --out demo/drama/out --tag pre_surgery
-python scripts/make_drama.py --ckpt results/exp1/Ours_seed0_best.pt --out demo/drama/out --tag post_surgery
+python scripts/report/make_drama.py --ckpt checkpoints/sprite_mid_seed0/best.pt --out demo/drama/out --tag demo_best
+python scripts/report/make_drama.py --ckpt checkpoints/movingmnist_seed0/best.pt --out demo/drama/out --tag pre_surgery
+python scripts/report/make_drama.py --ckpt results/exp1/Ours_seed0_best.pt --out demo/drama/out --tag post_surgery
 
 # 3.9 报告与 slides 的 PDF
 pandoc report/report.md -o report/report.pdf --pdf-engine=xelatex `
@@ -118,20 +118,20 @@ pandoc slides/slides.md -o slides/slides.pdf -t beamer --pdf-engine=xelatex `
 ### 3.10 遗忘度（适配后回测源域）
 
 ```powershell
-python scripts/eval_ckpt.py --ckpt checkpoints/movingmnist_seed0/best.pt --data data/moving_proc/moving_val.npz
-python scripts/eval_ckpt.py --ckpt results/regimes/ckpt_H2_1200.pt  --data data/moving_proc/moving_val.npz
-python scripts/eval_ckpt.py --ckpt results/regimes/ckpt_S2_3000.pt  --data data/moving_proc/moving_val.npz
-python scripts/eval_ckpt.py --ckpt results/regimes/H2_Ours_s0_best.pt --data data/moving_proc/moving_val.npz
-python scripts/make_forgetting_figure.py --out report/figs/forgetting.png
+python scripts/eval/eval_ckpt.py --ckpt checkpoints/movingmnist_seed0/best.pt --data data/moving_proc/moving_val.npz
+python scripts/eval/eval_ckpt.py --ckpt results/regimes/ckpt_H2_1200.pt  --data data/moving_proc/moving_val.npz
+python scripts/eval/eval_ckpt.py --ckpt results/regimes/ckpt_S2_3000.pt  --data data/moving_proc/moving_val.npz
+python scripts/eval/eval_ckpt.py --ckpt results/regimes/H2_Ours_s0_best.pt --data data/moving_proc/moving_val.npz
+python scripts/report/make_forgetting_figure.py --out report/figs/forgetting.png
 ```
 
-测量值汇总在 `results/forgetting.csv`；`ckpt_H2_1200.pt` / `ckpt_S2_3000.pt` 是 `run_full_finetune.py` 在对应预算下产出的 `B1_final.pt` 的副本（该脚本每次运行都会覆盖同名文件，故先复制再评估）。
+测量值汇总在 `results/summary/forgetting.csv`；`ckpt_H2_1200.pt` / `ckpt_S2_3000.pt` 是 `run_full_finetune.py` 在对应预算下产出的 `B1_final.pt` 的副本（该脚本每次运行都会覆盖同名文件，故先复制再评估）。
 
 ### 3.11 阈值二维扫描（样本数 × 步数）
 
 ```powershell
-python scripts/run_threshold_scan.py --seeds 0 1     # 生成 results/threshold/scan.csv
-python scripts/make_threshold_figure.py              # 生成 report/figs/threshold.png
+python scripts/experiments/run_threshold_scan.py --seeds 0 1     # 生成 results/threshold/scan.csv
+python scripts/report/make_threshold_figure.py              # 生成 report/figs/threshold.png
 ```
 
 24 个格子 × 2 种子 = 48 次全量微调（干净数据、base 48、lr 1e-4），约 8 分钟。判读方式：相对零样本 MSE 变化为正 = 比不适配更差。
@@ -155,8 +155,8 @@ python scripts/make_threshold_figure.py              # 生成 report/figs/thresh
 | `checkpoints/<配置名>/` | `best.pt` + `history.jsonl`（逐 epoch） |
 | `demo/drama/final/` | 短剧 GIF/MP4 与关键帧拼图（入库）；`demo/drama/out/` 为生成目录（不入库） |
 | `results/threshold/scan.csv`、`report/figs/threshold.png` | 步数×样本二维扫描与阈值地图 |
-| `scripts/audit_report_tables.py` | 报告表格数字 vs 汇总脚本的自动审计（verify_submission 会调用） |
-| `scripts/audit_slides_numbers.py` | 讲稿数字 vs 报告的自动审计（防讲稿与报告漂移） |
+| `scripts/audit/audit_report_tables.py` | 报告表格数字 vs 汇总脚本的自动审计（verify_submission 会调用） |
+| `scripts/audit/audit_slides_numbers.py` | 讲稿数字 vs 报告的自动审计（防讲稿与报告漂移） |
 | `dist/Final-*.zip` | 提交包（白名单打包，含数据生成器、报告/幻灯片、短剧成片） |
 | `dist/final-project.bundle` | 单文件 git 仓库（含完整提交历史） |
 
@@ -168,7 +168,7 @@ python scripts/make_threshold_figure.py              # 生成 report/figs/thresh
 - 公平性检查（B1 学习率对照、步数对齐）配置见 `results/regimes/cfg/H*_B1lr*`。
 - 验收：`python -m unittest discover -s tests -t .` 全绿（54 个），`python scripts/smoke_e2e.py` 的**最后一行**为 `{"smoke": "PASS", ...}`。
 
-## 7. 提交前自检（`scripts/verify_submission.py`）
+## 7. 提交前自检（`scripts/ops/verify_submission.py`）
 
 一条命令跑 17 项检查，输出 Markdown 表 + JSON；只按 ❌ 决定退出码（⚠️ 不阻断）：
 
@@ -178,8 +178,8 @@ python scripts/make_threshold_figure.py              # 生成 report/figs/thresh
 
 
 ```powershell
-python scripts/verify_submission.py              # 完整（含解压提交包，约 30 秒）
-python scripts/verify_submission.py --no-zip-run # 快速（跳过解压验证）
+python scripts/ops/verify_submission.py              # 完整（含解压提交包，约 30 秒）
+python scripts/ops/verify_submission.py --no-zip-run # 快速（跳过解压验证）
 ```
 
 > 适用范围：这条检查要在**开发副本**（有 `dist/` 的那个目录）里跑。

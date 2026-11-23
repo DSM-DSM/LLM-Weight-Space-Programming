@@ -20,8 +20,8 @@
   shell 能把它跑起来的一层薄壳。
 
 用法：
-    python scripts/train_domain.py --config configs/movingmnist_small.json
-    python scripts/train_domain.py --config configs/sprite_mid.json
+    python scripts/train_domain.py --config configs/movingmnist/movingmnist_small.json
+    python scripts/train_domain.py --config configs/sprite/sprite_mid.json
 """
 
 from __future__ import annotations

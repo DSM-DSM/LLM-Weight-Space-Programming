@@ -9,7 +9,7 @@
 |:---:|:---|:---|
 | 全片彩排一遍并计时 | 总时长 ≤ 13:30（15 分钟场） | 手机计时，按 `notes.md` 逐页走过 |
 | 选定时长版本 | 明确今天用 10 / 15 / 20 分钟哪一版 | 见 `notes.md` 末尾的变体方案 |
-| 数字再核一遍 | 讲稿里每个数都能在 `report.pdf` 找到 | `python scripts/audit_report_tables.py` |
+| 数字再核一遍 | 讲稿里每个数都能在 `report.pdf` 找到 | `python scripts/audit/audit_report_tables.py` |
 | 打印机速查卡 | A4 单页、页码与 23 页 deck 对齐 | `cheat_card.pdf` |
 
 ## 2. 提前一天（11-30）
@@ -63,8 +63,8 @@
 为此加了一个逐段计时脚本：
 
 ```bash
-python scripts/rehearsal_timer.py          # 真实彩排：每段念完按回车
-python scripts/rehearsal_timer.py --demo   # 只自检脚本本身
+python scripts/ops/rehearsal_timer.py          # 真实彩排：每段念完按回车
+python scripts/ops/rehearsal_timer.py --demo   # 只自检脚本本身
 ```
 
 它会打印每段的 PDF 页码与提示语，结束时给"计划 vs 实际"的逐段偏差表，并把记录写到

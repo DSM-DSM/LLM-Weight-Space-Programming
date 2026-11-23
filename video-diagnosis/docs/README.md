@@ -14,7 +14,7 @@
 | `slides/slides.pdf` | 课堂展示 slides（23 页，Beamer 16:9） |
 | `slides/notes.md` | 13:30 讲稿（16 段逐段时长 + 预判问答） |
 | `demo/drama/final/` | 短剧 GIF/MP4（参考版 / 术前 / 术后）与关键帧拼图 |
-| `results/` | 全部实验逐轮原始记录（JSONL，可离线复核）；`results/forgetting.csv` 为遗忘度测量 |
+| `results/` | 全部实验逐轮原始记录（JSONL，可离线复核）；`results/summary/forgetting.csv` 为遗忘度测量 |
 | `report/summary.md`、`results/regimes/summary.md` | 主实验/消融/场景网格汇总表 |
 
 ## 目录结构
@@ -44,8 +44,8 @@ docs/parallel.md           并行执行器与 GPU 同步计时（含实测加速
 ```
 
 > 每个核心模块都带**详细中文注释**（职责、硬约定、踩过的坑）。统计覆盖率用
-> `python scripts/report_doc_coverage.py`；补注释后用
-> `python scripts/check_comment_only_change.py` 可证明"一行可执行代码都没变"（AST 等价）。
+> `python scripts/report/report_doc_coverage.py`；补注释后用
+> `python scripts/audit/check_comment_only_change.py` 可证明"一行可执行代码都没变"（AST 等价）。
 
 ## 快速开始
 
@@ -53,9 +53,9 @@ docs/parallel.md           并行执行器与 GPU 同步计时（含实测加速
 pip install -r requirements.txt
 python -m unittest discover -s tests -t .        # 54 个测试，应全绿
 python scripts/smoke_e2e.py                      # 端到端冒烟，末行为 "smoke": "PASS"
-python scripts/audit_all.py --quiet              # 十二道闸一次跑完（汇总表 + 退出码）
-python scripts/verify_submission.py              # 提交前 17 项自检（含解压提交包跑测试）
-python scripts/verify_submission.py --no-zip-run # 快速版（跳过解压验证）
+python scripts/audit/audit_all.py --quiet              # 十二道闸一次跑完（汇总表 + 退出码）
+python scripts/ops/verify_submission.py              # 提交前 17 项自检（含解压提交包跑测试）
+python scripts/ops/verify_submission.py --no-zip-run # 快速版（跳过解压验证）
 ```
 
 > 只想快速验收、不训练：`docs/reproduce.md` 第 0 节给了三条命令（测试 / 冒烟 / 从随包结果重算表格）。
@@ -63,44 +63,44 @@ python scripts/verify_submission.py --no-zip-run # 快速版（跳过解压验�
 ```powershell
 # 数据与实验
 python scripts/gen_sprite_data.py --out data/sprite                        # 域 B 数据
-python scripts/gen_moving_data.py --out data/moving_proc --n-train 10000   # 域 A 数据
-python scripts/train_domain.py --config configs/movingmnist_pretrain.json  # 域 A 预训练（bf16）
-python scripts/run_surgery_loop.py --config configs/surgery_random.json    # 无需 key 的闭环
-python scripts/run_parallel.py --tasks results/parallel_tasks.json --workers 4 --out results/parallel_bench.csv
+python scripts/data/gen_moving_data.py --out data/moving_proc --n-train 10000   # 域 A 数据
+python scripts/train_domain.py --config configs/movingmnist/movingmnist_pretrain.json  # 域 A 预训练（bf16）
+python scripts/run_surgery_loop.py --config configs/surgery/surgery_random.json    # 无需 key 的闭环
+python scripts/train/run_parallel.py --tasks results/parallel/parallel_tasks.json --workers 4 --out results/parallel/parallel_bench.csv
 
 # 重建与交付
-python scripts/build_pdfs.py                     # 统一重建三个 PDF（含标题/作者等元数据）
-python scripts/email_draft.py --write            # 生成提交邮件文本（附件名/大小/MD5 现算）
-python scripts/rehearsal_timer.py                # 课堂彩排逐段计时（讲稿是提示式，只能实测）
+python scripts/report/build_pdfs.py                     # 统一重建三个 PDF（含标题/作者等元数据）
+python scripts/ops/email_draft.py --write            # 生成提交邮件文本（附件名/大小/MD5 现算）
+python scripts/ops/rehearsal_timer.py                # 课堂彩排逐段计时（讲稿是提示式，只能实测）
 ```
 
 十二道闸也可以单独跑（`audit_all.py` 就是依次调用它们）：
 
 ```powershell
-python scripts/audit_report_tables.py            # 报告表格三列 vs 汇总
-python scripts/audit_report_prose.py             # 报告正文数字 vs 原始结果
-python scripts/audit_cross_documents.py          # 报告/slides/讲稿/邮件 同一事实是否同一数值
-python scripts/audit_slides_numbers.py           # 讲稿数字是否都能在报告里找到
-python scripts/audit_table_pages.py              # 报告 11 张表是否跨页
-python scripts/audit_widows.py                   # 报告孤行/寡行
-python scripts/audit_doc_links.py                # 文档里的路径引用是否真实存在
-python scripts/audit_doc_flags.py                # 文档里教的命令行参数是否真被脚本接受
-python scripts/audit_cross_refs.py               # 报告章节交叉引用是否指向真实小节
-python scripts/audit_raw_tables.py               # 八张手抄表 145 格从原始数据重算
-python scripts/audit_requirements.py --strict    # requirements.txt 是否覆盖全部 import
-python scripts/build_pdfs.py --check             # 三个 PDF 的页数与元数据
+python scripts/audit/audit_report_tables.py            # 报告表格三列 vs 汇总
+python scripts/audit/audit_report_prose.py             # 报告正文数字 vs 原始结果
+python scripts/audit/audit_cross_documents.py          # 报告/slides/讲稿/邮件 同一事实是否同一数值
+python scripts/audit/audit_slides_numbers.py           # 讲稿数字是否都能在报告里找到
+python scripts/audit/audit_table_pages.py              # 报告 11 张表是否跨页
+python scripts/audit/audit_widows.py                   # 报告孤行/寡行
+python scripts/audit/audit_doc_links.py                # 文档里的路径引用是否真实存在
+python scripts/audit/audit_doc_flags.py                # 文档里教的命令行参数是否真被脚本接受
+python scripts/audit/audit_cross_refs.py               # 报告章节交叉引用是否指向真实小节
+python scripts/audit/audit_raw_tables.py               # 八张手抄表 145 格从原始数据重算
+python scripts/audit/audit_requirements.py --strict    # requirements.txt 是否覆盖全部 import
+python scripts/report/build_pdfs.py --check             # 三个 PDF 的页数与元数据
 ```
 
 ## 实验一览
 
 | 组 | 内容 | 命令 |
 |:---:|:---|:---|
-| 主实验 | B0/B1/B2/B3/Ours 四臂 × 8 种子 | `python scripts/run_all_arms.py ...` |
+| 主实验 | B0/B1/B2/B3/Ours 四臂 × 8 种子 | `python scripts/train/run_all_arms.py ...` |
 | 消融 | A1 去诊断 / A2 按 SSIM 选 / A3 无康复 / A4 无回滚 / A5 克制提示词 | `configs/ablate_*.json` |
-| 场景网格 | G1–G4、H1–H3、C 扫参、N1–N2、S1–S2（预注册） | `python scripts/run_regimes.py --build --run all` |
+| 场景网格 | G1–G4、H1–H3、C 扫参、N1–N2、S1–S2（预注册） | `python scripts/experiments/run_regimes.py --build --run all` |
 | 遗忘度 | 适配后回测域 A | 见 `docs/reproduce.md` 3.10 节 |
 | 公平性 | B1 学习率对照（1e-4 / 3e-5 / 1e-5） | `results/regimes/cfg/H2_B1lr*` |
-| 汇总 | 主表 + 消融 + 场景 | `python scripts/aggregate.py --root results --out report` |
+| 汇总 | 主表 + 消融 + 场景 | `python scripts/eval/aggregate.py --root results --out report` |
 
 ## 环境说明
 
@@ -108,7 +108,7 @@ python scripts/build_pdfs.py --check             # 三个 PDF 的页数与元数
 - 安装 GPU 版：`pip install --index-url https://download.pytorch.org/whl/cu130 --extra-index-url https://pypi.tuna.tsinghua.edu.cn/simple "torch==2.12.0+cu130" "torchvision==0.27.0+cu130"`。
 - 训练默认用 **bf16 AMP**（`amp_dtype`）：fp16 autocast 必须配 GradScaler，否则梯度下溢会让拟合显著变差（本项目踩过，见报告 6.6）。
 - DeepSeek 医生默认用 **`deepseek-flash`**（DeepSeek-V4.1-Flash）；可用 `DEEPSEEK_MODEL` 覆盖。需要 `DEEPSEEK_API_KEY`（写在仓库根的 `.env.local`，该文件不入库）；没有 key 时 Ours 臂自动跳过。
-- 模型敏感性：同一闭环 3 种子，flash 均值 0.01479 vs 旧 `deepseek-chat` 0.01498（见 `results/model_sensitivity.csv`）。
+- 模型敏感性：同一闭环 3 种子，flash 均值 0.01479 vs 旧 `deepseek-chat` 0.01498（见 `results/summary/model_sensitivity.csv`）。
 - **本机现行可跑环境（2026-11-16 实测）**：conda 环境 `llm-surgery`，解释器绝对路径 `D:\Anaconda\envs\llm-surgery\python.exe`；Python 3.13.18 / torch 2.14.1+cu130 / torchvision 0.29.1+cu130 / CUDA 13.0 / cuDNN 9.24.0 / NVIDIA 驱动 621.01（RTX 5090 Laptop，Blackwell sm_120）。
 - 口径说明：上面第一条（Python 3.13 / torch 2.12+cu130）是**出数时**的环境，报告里的表格数字都是在 torch 2.12.0+cu130 下产出的，未重算；在 2.14.1+cu130 下同一套 54 个测试也全过（`54 passed`），即 2.12 与 2.14 两版都能跑，`torch>=2.0` 的依赖声明不变。
 

@@ -1,5 +1,5 @@
 # ===== video-diagnosis 本地忽略规则（2026-11-23 统一口径）=====
-# 说明：本文件旧版用 `data/`、`checkpoints/`、`*.npz`、`*.pt`、`results_fp16_legacy/`
+# 说明：本文件旧版用 `data/`、`checkpoints/`、`*.npz`、`*.pt`、`results/legacy_fp16/`
 # 做全量排除，导致 checkpoints 与权重 npz 都不入库。2026-11-23 的压轴单已裁定：
 # ① checkpoints 与 w*.npz 权重全部入库；② 结果记录（json/csv）全部入库；
 # ③ 只排除大数据（data/ 下原始与预处理数据）、打包产物与构建垃圾，

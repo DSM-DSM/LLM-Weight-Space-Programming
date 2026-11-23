@@ -38,7 +38,7 @@
 
 ## 现场演示备选
 
-若时间允许：`python scripts/verify_submission.py` 现场跑一遍自检（约 5 秒），说明交付件完整性。
+若时间允许：`python scripts/ops/verify_submission.py` 现场跑一遍自检（约 5 秒），说明交付件完整性。
 
 ## 时长变形（老师临时改时间时用）
 

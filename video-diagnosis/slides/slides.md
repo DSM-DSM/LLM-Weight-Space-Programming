@@ -143,9 +143,9 @@ A3（关康复）三个种子全部回滚 = 完全没适配：**康复是前提�
 ## 复现：一条命令
 
 ```powershell
-python scripts/reproduce.py --stage all --seeds 0 1 2
-python scripts/run_regimes.py --build --run all
-python scripts/aggregate.py --root results --out report
+python scripts/train/reproduce.py --stage all --seeds 0 1 2
+python scripts/experiments/run_regimes.py --build --run all
+python scripts/eval/aggregate.py --root results --out report
 python -m unittest discover -s tests -t .     # 54 个测试
 ```
 

@@ -16,13 +16,13 @@
 
 ```powershell
 # 域 A：首次运行会经 torchvision 自动下载 MNIST 原始图到 data/mnist_raw（约 11 MB）
-python scripts/gen_moving_data.py --out data/moving_proc --seed 0 --n-train 10000 --n-val 500 --n-test 500
+python scripts/data/gen_moving_data.py --out data/moving_proc --seed 0 --n-train 10000 --n-val 500 --n-test 500
 
 # 域 B：全自研生成器，不读任何外部素材（零版权依赖）
 python scripts/gen_sprite_data.py --out data/sprite --seed 0 --n-train 2000 --n-val 300 --n-test 500
 ```
 
-脚本本体：`scripts/gen_moving_data.py`、`scripts/gen_sprite_data.py`；两个脚本的 docstring 里写明了全部参数默认值与输出文件清单。
+脚本本体：`scripts/data/gen_moving_data.py`、`scripts/gen_sprite_data.py`；两个脚本的 docstring 里写明了全部参数默认值与输出文件清单。
 
 产出：
 
@@ -46,4 +46,4 @@ python scripts/gen_sprite_data.py --out data/sprite --seed 0 --n-train 2000 --n-
 ## 注意
 
 - `data/` 下不存在被清洗或改写的文件；本目录内容与源目录逐字节一致（MD5 抽查见 `_migration/md5_check.csv`）。
-- 若只需要复现表格而不训练，不必重新生成数据：直接用 `checkpoints/` 与 `results/` 即可（`python scripts/aggregate.py --root results --out report`）。
+- 若只需要复现表格而不训练，不必重新生成数据：直接用 `checkpoints/` 与 `results/` 即可（`python scripts/eval/aggregate.py --root results --out report`）。

@@ -7,8 +7,8 @@ torch>=2.0
 torchvision>=0.15
 numpy>=1.24
 pillow>=10.0
-matplotlib>=3.8      # 生成报告与讲稿插图（scripts/make_figures.py、make_data_preview.py）
-pypdf>=4.0           # 交付自检读 PDF 页数（scripts/verify_submission.py）
+matplotlib>=3.8      # 生成报告与讲稿插图（scripts/report/make_figures.py、make_data_preview.py）
+pypdf>=4.0           # 交付自检读 PDF 页数（scripts/ops/verify_submission.py）
 
 # 可选依赖（按需安装）
 # lpips              # 感知指标 LPIPS：惰性导入，不装也能跑其余全部功能

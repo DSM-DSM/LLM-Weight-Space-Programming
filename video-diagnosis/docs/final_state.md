@@ -1,7 +1,7 @@
 # 交付快照（2026-11-11）
 
 > 这份文件记录"当前这一版"的确切状态：谁、什么内容、多大、怎么验。任何一次改动后请重跑
-> `scripts/make_submission_zip.py` 与 `scripts/verify_submission.py`，并把下面表格更新。
+> `scripts/ops/make_submission_zip.py` 与 `scripts/ops/verify_submission.py`，并把下面表格更新。
 
 ## 1. 身份与提交方式
 
@@ -37,13 +37,13 @@
 
 ```bash
 # 一条命令重跑主流程（约 20 分钟，CUDA）
-python scripts/reproduce.py --stage all --seeds 0 1 2
+python scripts/train/reproduce.py --stage all --seeds 0 1 2
 
 # 汇总成表（无需 GPU）
-python scripts/aggregate.py --root results --out report
+python scripts/eval/aggregate.py --root results --out report
 
 # 交付前自检（17 项）
-python scripts/verify_submission.py
+python scripts/ops/verify_submission.py
 ```
 
 ## 5. 已通过的验证（本版实测）
@@ -73,4 +73,4 @@ python scripts/verify_submission.py
 - Git 分支：`main`（仓库根 `final-project/` 自成一个 git 仓库）
 - 精确的提交号与产物 MD5 以 `dist/MANIFEST.txt` 为准——该文件由打包脚本生成时写入，
   避免文档里写死提交号导致"自我指涉、永远落后一版"
-- 报告 / slides 均为打包前的构建产物；`dist/` 由 `scripts/make_submission_zip.py` 直接打包
+- 报告 / slides 均为打包前的构建产物；`dist/` 由 `scripts/ops/make_submission_zip.py` 直接打包

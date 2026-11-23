@@ -19,28 +19,28 @@
 python -m unittest discover -s tests -t .
 
 # ② 三道数字闸
-python scripts/audit_report_tables.py        # 报告三列 73 格
-python scripts/audit_cross_documents.py      # 跨文档 17 条事实
-python scripts/audit_slides_numbers.py       # 讲稿 57 个小数
-python scripts/audit_requirements.py --strict # 依赖清单是否覆盖全部 import
-python scripts/audit_report_prose.py         # 报告正文（表格外）33 个小数是否可追溯
-python scripts/audit_table_pages.py          # 报告 11 张表是否被分页切开
-python scripts/audit_widows.py               # 报告孤行/寡行（页首页底只剩一行）
-python scripts/build_pdfs.py --check         # 三个 PDF 的页数与元数据（标题/作者非空）
-python scripts/audit_doc_links.py            # 文档里的路径引用是否失效
-python scripts/audit_doc_flags.py            # 文档里教的命令行参数是否真实存在
+python scripts/audit/audit_report_tables.py        # 报告三列 73 格
+python scripts/audit/audit_cross_documents.py      # 跨文档 17 条事实
+python scripts/audit/audit_slides_numbers.py       # 讲稿 57 个小数
+python scripts/audit/audit_requirements.py --strict # 依赖清单是否覆盖全部 import
+python scripts/audit/audit_report_prose.py         # 报告正文（表格外）33 个小数是否可追溯
+python scripts/audit/audit_table_pages.py          # 报告 11 张表是否被分页切开
+python scripts/audit/audit_widows.py               # 报告孤行/寡行（页首页底只剩一行）
+python scripts/report/build_pdfs.py --check         # 三个 PDF 的页数与元数据（标题/作者非空）
+python scripts/audit/audit_doc_links.py            # 文档里的路径引用是否失效
+python scripts/audit/audit_doc_flags.py            # 文档里教的命令行参数是否真实存在
 
 # 或者一条命令跑完上面全部：
-python scripts/audit_all.py --quiet          # 汇总表，12 道闸全过才算过
+python scripts/audit/audit_all.py --quiet          # 汇总表，12 道闸全过才算过
 
 # ③ 打包（同时生成 bundle）
-python scripts/make_submission_zip.py --student-id 2026001411 --name 俞锦越 --bundle
+python scripts/ops/make_submission_zip.py --student-id 2026001411 --name 俞锦越 --bundle
 
 # ④ 生成邮件文本（附件名/大小/MD5 现算）
-python scripts/email_draft.py --write
+python scripts/ops/email_draft.py --write
 
 # ⑤ 交付自检（17 项，含"解压包跑测试"与"克隆 bundle 跑测试"）
-python scripts/verify_submission.py
+python scripts/ops/verify_submission.py
 ```
 
 ## 2. 每条的通过标准
@@ -68,7 +68,7 @@ python scripts/verify_submission.py
 | 现象 | 多半是 | 处置 |
 |:---:|:---|:---|
 | ⑤ 报 `提交包可运行` ❌ | 打包漏文件（历史踩坑：`__init__.py` 被过滤） | 看 ⑤ 的说明列，重回 ③；必要时 `--no-zip-run` 先定位 |
-| ② 某条报数字不一致 | 改了 md 但没重跑 `aggregate.py` | 跑 `python scripts/aggregate.py --root results --out report` 后重跑 ② |
+| ② 某条报数字不一致 | 改了 md 但没重跑 `aggregate.py` | 跑 `python scripts/eval/aggregate.py --root results --out report` 后重跑 ② |
 | ③ 打印 `package_dirs_missing_init` 非空 | `.gitignore` 误伤 `neurosurg/data/*.py` 之类 | 检查 `.gitignore` 的例外规则，别用 `data/` 这种宽规则 |
 | ④ 说缺少文件 | 还没打包 | 先跑 ③ |
 
