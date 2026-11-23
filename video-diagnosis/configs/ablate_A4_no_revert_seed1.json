@@ -1,0 +1,15 @@
+{
+  "doctor": "deepseek",
+  "rounds": 5,
+  "budget_steps": 400,
+  "steps_per_round": 80,
+  "finetune_n": 512,
+  "seed": 1,
+  "device": "auto",
+  "revert_on_regression": false,
+  "ckpt": "checkpoints/movingmnist_seed0/best.pt",
+  "data": "data/sprite/sprite_train.npz",
+  "val_data": "data/sprite/sprite_val.npz",
+  "out": "results/ablate_A4_no_revert_seed1.jsonl",
+  "comment": "消融 A4：关掉回滚门控，量化门控机制的作用（允许有害改动留下）"
+}

@@ -1,0 +1,11 @@
+{
+  "domain": "sprite",
+  "data": { "dir": "data/sprite" },
+  "epochs": 3,
+  "batch_size": 16,
+  "lr": 0.001,
+  "seed": 0,
+  "device": "auto",
+  "out_dir": "checkpoints/sprite_seed0",
+  "comment": "域 B 直接训练上限参照（B1 的上界参考）"
+}

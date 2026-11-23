@@ -1,0 +1,15 @@
+{
+  "domain": "sprite",
+  "data": {
+    "dir": "data/sprite"
+  },
+  "epochs": 40,
+  "batch_size": 32,
+  "lr": 0.0015,
+  "loss": "msel1",
+  "seed": 0,
+  "device": "auto",
+  "out_dir": "checkpoints/sprite_long48_seed0",
+  "comment": "域 B 直训 base48 40 轮（短剧参考版）",
+  "base": 48
+}

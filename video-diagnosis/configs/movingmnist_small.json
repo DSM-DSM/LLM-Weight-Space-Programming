@@ -1,0 +1,11 @@
+{
+  "domain": "movingmnist",
+  "data": { "root": "data", "download": true },
+  "epochs": 2,
+  "batch_size": 16,
+  "lr": 0.001,
+  "seed": 0,
+  "device": "auto",
+  "out_dir": "checkpoints/movingmnist_seed0",
+  "comment": "冒烟配置：正式实验把 epochs 提到 15~30"
+}

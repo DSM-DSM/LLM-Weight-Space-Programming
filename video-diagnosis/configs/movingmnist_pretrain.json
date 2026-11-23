@@ -1,0 +1,13 @@
+{
+  "domain": "movingmnist",
+  "data": { "root": "data/moving_proc" },
+  "base": 48,
+  "epochs": 60,
+  "batch_size": 32,
+  "lr": 0.0015,
+  "loss": "msel1",
+  "seed": 0,
+  "device": "auto",
+  "out_dir": "checkpoints/movingmnist_seed0",
+  "comment": "域A 预训练（容量 48、60 轮）：自研双目标运动数据 前4帧 -> 后8帧"
+}

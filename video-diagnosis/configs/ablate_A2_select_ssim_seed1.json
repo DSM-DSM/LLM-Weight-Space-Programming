@@ -1,0 +1,16 @@
+{
+  "doctor": "deepseek",
+  "rounds": 5,
+  "budget_steps": 400,
+  "steps_per_round": 80,
+  "finetune_n": 512,
+  "seed": 1,
+  "device": "auto",
+  "revert_on_regression": true,
+  "select_metric": "ssim",
+  "ckpt": "checkpoints/movingmnist_seed0/best.pt",
+  "data": "data/sprite/sprite_train.npz",
+  "val_data": "data/sprite/sprite_val.npz",
+  "out": "results/ablate_A2_select_ssim_seed1.jsonl",
+  "comment": "消融 A2：以 SSIM 为接受判据，检验指标选择敏感性"
+}

@@ -1,0 +1,14 @@
+{
+  "domain": "sprite",
+  "data": {
+    "dir": "data/sprite"
+  },
+  "epochs": 40,
+  "batch_size": 32,
+  "lr": 0.0015,
+  "loss": "msel1",
+  "seed": 0,
+  "device": "auto",
+  "out_dir": "checkpoints/sprite_long_seed0",
+  "comment": "域B 长训练（40 轮，msel1），用于短剧演示与参考行"
+}

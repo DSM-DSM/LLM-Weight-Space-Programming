@@ -1,0 +1,14 @@
+{
+  "doctor": "deepseek",
+  "rounds": 3,
+  "budget_steps": 300,
+  "steps_per_round": 100,
+  "finetune_n": 512,
+  "seed": 0,
+  "device": "cpu",
+  "ckpt": "checkpoints/sprite_seed0/best.pt",
+  "data": "data/sprite/sprite_train.npz",
+  "val_data": "data/sprite/sprite_val.npz",
+  "out": "results/surgery_deepseek_sprite.jsonl",
+  "comment": "DeepSeek 闭环管道验证（sprite→sprite；正式实验为 MovingMNIST→sprite）"
+}
