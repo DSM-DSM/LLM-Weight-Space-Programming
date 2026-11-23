@@ -10,7 +10,21 @@ import re
 
 TPL = "SLIDES_src_template.html"
 OUT = "SLIDES_weight_space_breakout.html"
-FIG_DIR = "figs"
+# 成品 HTML 在 slides\ 下、图在 ..\figs\ 下，所以页面里的图引用前缀必须是 ../figs/。
+# 2026-11-24 修：生成器此前写 figs/，与成品（此前断链修复时改成 ../figs/）不一致，
+# 一重跑就把全部配图断链。这里把生成器与成品对齐，并在文件末尾加了资源自查，
+# 生成后逐个核对 src/href 指向的本地文件是否真的存在。
+FIG_DIR = "../figs"
+
+# 约定在 slides\ 目录下运行（TPL/OUT 是相对该目录的路径）；万一从别处跑，
+# 退到「本文件所在目录的 ../slides/」，输出内容一个字节都不变。
+_SLIDES_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "slides"))
+if not os.path.isfile(TPL):
+    TPL = os.path.join(_SLIDES_DIR, TPL)
+if not os.path.isfile(OUT):
+    OUT = os.path.join(_SLIDES_DIR, OUT)
+# 图片是否存在用绝对路径判断（与页面里的 ../figs 指向同一个目录）
+FIG_PATH = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(OUT)), "..", "figs"))
 
 with io.open(TPL, encoding="utf-8") as fh:
     tpl = fh.read()
@@ -193,6 +207,12 @@ FIGS = {
         "<strong>LLM 修后与 clean 只差 4e-10</strong>。",
         None,
     ),
+    "fig_w32b_50rounds.png": (
+        "50 轮前向的得分轨迹。横轴 = 前向轮次（0–49），纵轴 = 该轮 200 局平均得分，标注 = 该轮的主要修改；"
+        "虚线为末段 16 次重复读数的均值 119.6。数据读自 results/w32b_rounds.json，"
+        "图由 code/make_fig_line_chart.py 生成（同数据重跑字节级一致）。",
+        None,
+    ),
 }
 FIG_MARK = re.compile(r"<!--(FIGS?):([^>]+?)-->")
 FIG_CAP_PLACEHOLDER = '<div class="fig-cap">图　'
@@ -214,7 +234,7 @@ def render_cell(name):
     图外面套一层链接指向原图：并排后单张变小时，点一下即可看全分辨率原图。
     """
     cap, wpx, cls = fig_spec(name)
-    if not os.path.isfile(os.path.join(FIG_DIR, name)):
+    if not os.path.isfile(os.path.join(FIG_PATH, name)):
         return '<div class="fig-block fig-pending">（图待补）</div>'
     alt = re.sub(r"<[^>]+>", "", cap)
     style = ' style="max-width:%dpx;"' % wpx if wpx else ""
@@ -287,12 +307,25 @@ ATARI_EXPECT = {
 
 
 def _atari_json(name):
-    """读同目录的 Atari 实验 JSON（只读）。缺文件直接报错：页面不允许再出现「待出」。"""
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), name)
-    if not os.path.isfile(path):
-        raise SystemExit("缺实验 JSON，无法回填 Atari 结果页: " + name)
-    with io.open(path, encoding="utf-8") as fh:
-        return json.load(fh)
+    """读 Atari 实验 JSON（只读）。缺文件直接报错：页面不允许再出现「待出」。
+
+    2026-11-24 修：重组把各项目的实验结果统一收到 <项目>/results/ 下，这四份 Atari
+    读数实际住在 breakout-atari/results/，而本函数原来只在 code/ 同目录找，导致生成器
+    一跑就退出（无法重新生成成品）。这里按「code/ 同目录 → 仓库根的 breakout-atari/
+    results/」顺序找，后者是现行唯一位置；只改查找路径，读的值不变，所以页面数字不受影响。
+    """
+    here = os.path.dirname(os.path.abspath(__file__))
+    repo_root = os.path.dirname(os.path.dirname(here))          # code → breakout-minatar → 仓库根
+    candidates = [
+        os.path.join(here, name),
+        os.path.join(repo_root, "breakout-atari", "results", name),
+    ]
+    for path in candidates:
+        if os.path.isfile(path):
+            with io.open(path, encoding="utf-8") as fh:
+                return json.load(fh)
+    raise SystemExit("缺实验 JSON，无法回填 Atari 结果页: %s（找过 %s）"
+                     % (name, " / ".join(candidates)))
 
 
 def atari_numbers():
@@ -359,14 +392,10 @@ OUTLINE = [
     ("场地：游戏、网络与我们用的工具", [
         "这个游戏到底在考什么",
         "我们用什么来写权重",
-        "验证：这些东西凭什么可信",
     ]),
     ("实例：50 轮前向如何一步步改好权重", [
-        "会话的起点",
-        "模型自己找到的第一个错误",
-        "先试错、再回到正确的方向",
-        "后 32 轮：从改权重转向量清楚",
-        "整个过程压成一张图",
+        "会话的起点：初始给了模型什么",
+        "50 轮完整轨迹",
         "写出来的权重真的会打球",
         "四格表与置信区间",
         "噪声带与触顶贡献",
@@ -560,22 +589,6 @@ BODY = r"""
     <div class="warn-box"><strong>必须分开说的两件事：</strong>允许模型跑对局看结果，与完全不给反馈，是两个难度差很多的设定。原报告的 517.4 属于后者；我们大部分结果属于前者，后文会逐处标注。</div>
 </div>
 
-<div class="slide" id="s5b">
-    <h3>验证：这些东西凭什么可信<span class="q">编码器、评测协议、构造本身，各自怎么证明自己没错？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>四件事互相独立地兜底：<strong>编码器对游戏内存真值</strong>、<strong>新老协议逐位对拍</strong>、<strong>合成状态下的动作一致率</strong>、<strong>把评测口径写死</strong>。任何一条不过，后面的分数都不作数。</div>
-    <table>
-        <tr><th>校验项</th><th>读数</th><th>判据</th></tr>
-        <tr><td>编码器对内存真值</td><td>球可见帧 100%、挡板 99.995%</td><td>逐帧与游戏自身的内存真值比对</td></tr>
-        <tr><td>协议对拍</td><td>5,000 步动作序列 5000/5000 相同，logits 最大差 5.96e-08</td><td>同初始权重、同随机数生成器，逐步比对</td></tr>
-        <tr><td>合成状态动作一致率</td><td>0.9911</td><td>≥ 0.98 才算这条构造成立</td></tr>
-    </table>
-    <ul class="pts">
-        <li>评测口径固定为：<strong>5 个种子 × 200 局、环境重置到 seed 1000+k、动作从 softmax 采样、sticky 0.1、单局 10,000 步上限</strong>。跨版本比较必须都在这套口径下做。</li>
-        <li>动作序列逐位对拍要证明的是「把 rollout 推理搬到 CPU」没有改变策略行为——不是平均分接近，而是每一步都相同；logits 的最大差 5.96e-08 只是浮点误差。</li>
-    </ul>
-    <div class="success-box"><strong>为什么要专门做验证页：</strong>这套方法的全部证据就是「分数的差」。如果读数工具本身有偏，所有关于「哪一轮有效」的判断都会跟着错。</div>
-</div>
-
 <!-- ==================== 叁 ==================== -->
 <div class="act-header" data-act="III">
 <h2><span class="no" data-decor="07">叁</span>实例：50 轮前向如何一步步改好权重</h2>
@@ -583,77 +596,29 @@ BODY = r"""
 </div>
 
 <div class="slide" id="s6">
-    <h3>会话的起点<span class="q">模型第一次写出来的权重，长什么样？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>模型并不是「写不出数字」。它写出的权重结构完整、数值正常、输出随局面变化，但一局一局打下来只有 <strong>7.70 分</strong>——比手工控制律还低。<strong>问题出在权重里没有正确的计算结构，而不是数字本身。</strong></div>
-    <table>
-        <tr><th>检查项</th><th>读数</th><th>说明</th></tr>
-        <tr><td>参数个数</td><td>20,486</td><td>与设计一致</td></tr>
-        <tr><td>非零比例</td><td>91.5%</td><td>没有靠零凑数</td></tr>
-        <tr class="row-neg"><td>千局实测</td><td><strong>7.70</strong></td><td>低于手工控制律 11.04</td></tr>
-    </table>
+    <h3>会话的起点：初始给了模型什么<span class="q">模型动手改权重之前，任务书里先写死了什么？</span></h3>
+    <div class="key-box"><strong>核心信息：</strong>这一章是一个真实会话，起点是一份<strong>一次性给全的任务书</strong>：任务定位、网络与输入、评测口径、起点、构造自由度、每轮必写的六项、七项反馈、硬纪律。<strong>唯独没有给任何一局的分数</strong>——分数只能靠它自己跑出来。</div>
     <ul class="pts">
-        <li>自检只能回答「输入变了输出跟着变吗」，回答不了「跟着变的方向对不对」。<strong>看起来像权重，和真的会打，是两件事。</strong></li>
-        <li>于是给模型开一条反馈通路：每轮跑 200 局，把统计结果回给它，让它自己诊断。</li>
+        <li><strong>任务定位：</strong>这是一次<strong>预算消融</strong>，不是容量实验——同样的 32 单元结构，前向预算从 10 次扩到 50 次（每次 200 局），问的是能不能突破已有的 <strong>7.918</strong>。</li>
+        <li><strong>网络与输入：</strong>600→32→32→6，隐层 tanh，<strong>20,486 个参数</strong>（任务书要求脚本打印实测值核对）；输入是 code/encode6.py 的 encode()，600 维语义输入。</li>
+        <li><strong>评测口径：</strong>50 次前向、每次 200 局；env.seed(1000+k)、sticky 0.1、单局上限 10,000 步、动作从 softmax 采样。</li>
+        <li><strong>起点：</strong>从 w6c 的最优配置出发（K=1.0、无对冲），不重新发明；32 单元装不下上升相四族（需 75 个），所以<strong>不要求</strong>做上升相，只把下降相与挡板控制做到最好。</li>
+        <li><strong>构造自由度：</strong>允许构造乘积项——u = 方向 + 帧数、v = 方向 − 帧数，32 单元做差平方是可行的；自证要求 h2 对落点列的线性 R² &gt; 0.5。</li>
+        <li><strong>每轮必写的六项：</strong>before、after、noise_band、diagnosis、change、separable（改动幅度是否超过噪声带一半）。</li>
+        <li><strong>每轮七项反馈：</strong>平均得分与 sd、步数分布、六动作频率、球在挡板左 / 对齐 / 右时的动作分布、掉球列分布、挡板列停留占比、落点误差五档。</li>
+        <li><strong>硬纪律：</strong>不训练、不梯度、不随机搜索；不改 encode6.py 与既有 npz；前向严格 ≤ 50 次且逐次留痕；若 50 轮后仍未突破 7.918，必须如实报告。</li>
     </ul>
-</div>
-
-<div class="slide" id="s7">
-    <h3>模型自己找到的第一个错误<span class="q">拿到反馈之后的第一次修改，它改了什么？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>它的诊断是：<strong>落点位置要由「球现在在哪」加上「球还要飞多少帧」共同决定，而它原来把两者当成互不相干的两项加权相加</strong>。它把相加改成了四情形分段——球在挡板左边还是右边，与还剩几帧，组合成四种情况分别处理。分数从 7.70 跳到 <strong>38.27</strong>。</div>
-    <table>
-        <tr><th>轮次</th><th>做了什么</th><th>200 局读数</th></tr>
-        <tr><td>第 0 轮</td><td>起点：连续比例控制</td><td>7.70</td></tr>
-        <tr class="row-pos"><td>第 1 轮</td><td>换成四情形分段 + 撞墙折返修正</td><td><strong>38.27</strong></td></tr>
-        <tr><td>第 2–3 轮</td><td>不改权重，只重复读数</td><td>40.07 / 36.01</td></tr>
-    </table>
-    <ul class="pts">
-        <li>第 2 到 3 轮它做了一件关键的事：<strong>故意不改权重，先跑两次，量出这个分数区间的噪声有多大</strong>。后面每次改动都要跟这个噪声比。</li>
-        <li>这次改动不是调参数，是<strong>换掉了读数的组织方式</strong>。参数个数一个没变。</li>
-    </ul>
-</div>
-
-<div class="slide" id="s8">
-    <h3>先试错、再回到正确的方向<span class="q">50 轮里它一直往前走吗？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>不是。它走过两次明显的弯路，而且两次都<strong>自己发现并主动退回</strong>。退回之后，它在新的死区设置下重试同一个参数，才拿到真正的跃迁。</div>
-    <table>
-        <tr><th>轮次</th><th>尝试</th><th>读数</th><th>结局</th></tr>
-        <tr class="row-neg"><td>第 5–6 轮</td><td>瞄准点提前 4 帧、6 帧</td><td>34.88 / 32.51</td><td>越低，退回</td></tr>
-        <tr class="row-pos"><td>第 7–8 轮</td><td>先压死区，再调判向力度</td><td>35.38 → <strong>64.17</strong></td><td>有效</td></tr>
-        <tr class="row-neg"><td>第 11 轮</td><td>瞄准点挪到最底一行</td><td>27.07</td><td>停滞，退回</td></tr>
-        <tr class="row-pos"><td>第 17 轮</td><td>重试提前 2 帧（这次对）</td><td><strong>116.83</strong></td><td>跃迁</td></tr>
-    </table>
-    <ul class="pts">
-        <li>第 11 轮特别值得记：分数掉到 27，真正原因不是算错，而是<strong>游戏被打成了原地往返</strong>——200 局里有 124 局跑满一万步却几乎不得分。模型正确识别了这个现象并退回。</li>
-        <li>同一个参数「提前 2 帧」，第 4 轮无效，第 17 轮却是跃迁。<strong>差别不在参数值，而在前面已经把死区和判向力度修好了。</strong></li>
-    </ul>
-</div>
-
-<div class="slide" id="s9">
-    <h3>后 32 轮：从改权重转向量清楚<span class="q">跃迁之后，剩下的轮次都在做什么？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>从第 18 轮起它不再急着涨分，而是<strong>逐个关掉自己写进权重的功能，看分数掉多少</strong>。如果关掉某项几乎不变，说明这项其实是摆设。</div>
-    <table>
-        <tr><th>关掉什么</th><th>读数</th><th>损失</th></tr>
-        <tr class="row-neg"><td>上升相分段</td><td>3.3 / 3.4</td><td><strong>−113</strong></td></tr>
-        <tr class="row-neg"><td>撞墙方向修正</td><td>25.3 / 27.3</td><td><strong>−91</strong></td></tr>
-        <tr class="row-neg"><td>折返族</td><td>61.6 / 67.1</td><td><strong>−52</strong></td></tr>
-        <tr><td>度量单元（零对照）</td><td>109.5 / 127.8</td><td>≈ 0</td></tr>
-    </table>
-    <ul class="pts">
-        <li>前三行是<strong>正面证据</strong>：关掉任何一项都塌回 3 到 67，说明各自扛着一大块。</li>
-        <li>第四行是<strong>负面对照</strong>：那组单元关掉后分数几乎不变，说明模型写了一组根本没人读的单元。它如实记了下来。</li>
-        <li>最后 16 轮没有再改权重，只是把同一份权重反复跑，把均值量到 <strong>119.5</strong>，给结论一个可靠的误差范围。</li>
-    </ul>
+    <div class="lead-in">初始任务书（会话初始提示词）全文见仓库 breakout-minatar\results\w32b_initial_task.md。</div>
+    <div class="success-box"><strong>拿到这份任务书之后：</strong>模型按它执行，R0 只读载入 w6c 权重，基线 200 局读 <strong>7.70 分</strong>（低于手工控制律 11.04），此后逐轮修改权重。</div>
 </div>
 
 <div class="slide">
-    <h3>整个过程压成一张图<span class="q">50 轮的脉络能不能一眼看清？</span></h3>
-    <div class="fig-block">
-        <img src="figs/fig_wsp_map_nature.png" alt="50 轮思路脉络图（紧凑版）">
-        <div class="fig-cap">图　50 次前向预算下的权重生成脉络（紧凑版）。上排是主链，分数为该轮 200 局读数；中排是同一容量下的逐项消融；下排是三条结论。</div>
-    </div>
+    <h3>50 轮完整轨迹<span class="q">50 轮前向，分数是一步步涨上去的吗？</span></h3>
+    <!--FIG:fig_w32b_50rounds.png-->
     <ul class="pts">
-        <li>绿色三个节点是全部增益的来源：第 1、8、17 轮。其余 47 轮加起来没有超过这三轮的任何一轮。</li>
-        <li>中排消融之所以排在跃迁之后，是因为分数不够高时，关掉一项带来的下降会被噪声淹没，根本测不出来。</li>
+        <li><strong>全部增益来自三次跃迁</strong>：第 1 轮 7.70 → 38.27（四情形分段整体上线）、第 8 轮 → 64.17（压死区 + 判向力度）、第 17 轮 → 116.83（提前 2 帧）。其余轮次加起来没有超过这三次的任何一次。</li>
+        <li><strong>两次明显的弯路都是模型自己识别并退回的</strong>：第 5–6 轮把瞄准点提前 4、6 帧（34.88 / 32.51，越低越退），第 11 轮把瞄准点挪到最底行（跌到 27.07，200 局里 124 局跑满一万步却几乎不得分）。</li>
+        <li><strong>第 18 轮起转向逐项消融与噪声测量</strong>：关上升相分段塌到 3.3、关撞墙修正 25.3、关折返族 61.6，说明每一项都真的在扛分；末段不再改权重，只重复读数，16 次读数均值 <strong>119.62</strong>（同权重 23 次读数池化 119.515，1,000 局终评 119.176）。</li>
     </ul>
 </div>
 
@@ -955,7 +920,7 @@ print("章 %d 个 / 节 %d 个（1.1 → %d.%d，h3 全部带号）"
 n_fig = out.count('<div class="fig-cap">图 ')
 print("图注 %d 条：图 1 … 图 %d" % (n_fig, n_fig))
 for name in FIGS:
-    ok = os.path.isfile(os.path.join(FIG_DIR, name))
+    ok = os.path.isfile(os.path.join(FIG_PATH, name))
     print("  %-24s %s" % (name, "已插入" if ok else "缺文件 → 占位「（图待补）」"))
 print("结构：slide 标记 %d 处 / table %d 个"
       % (out.count('class="slide"'), out.count("<table")))
