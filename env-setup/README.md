@@ -6,15 +6,18 @@
 
 ## 目录
 
+三份 freeze 与三份环境说明**按机器各成一个子目录**（`llm-surgery/`、`new5090/`、`ruc5090/`），
+装环境用的脚本留在 `scripts/`——读的人先认机器、再认文件，不必在同一个平铺目录里按文件名前缀猜归属。
+
 |:---|:---|
 | 路径 | 内容 |
 |:---|:---|
-| `llm-surgery-pip-freeze.txt` | Windows 本机 conda 环境 `llm-surgery` 的 pip freeze 全量 |
-| `new5090-pip-freeze.txt` | new-5090 服务器同环境的 pip freeze |
-| `ruc5090-pip-freeze.txt` | RUC 超算 `gpu-5090` 分区同环境的 pip freeze |
-| `llm-surgery-环境说明.md` | 本机（Windows + RTX 5090 Laptop，sm_120）建环境全过程与实测结论 |
-| `new5090-环境说明.md` | new-5090（单卡 RTX 5090，32,607 MiB，驱动 580.82.09）实测事实 |
-| `ruc5090-环境说明.md` | RUC `gpu-5090`（SLURM 22.05.8，登录节点无 GPU）实测事实 |
+| `llm-surgery/llm-surgery-pip-freeze.txt` | Windows 本机 conda 环境 `llm-surgery` 的 pip freeze 全量 |
+| `new5090/new5090-pip-freeze.txt` | new-5090 服务器同环境的 pip freeze |
+| `ruc5090/ruc5090-pip-freeze.txt` | RUC 超算 `gpu-5090` 分区同环境的 pip freeze |
+| `llm-surgery/llm-surgery-环境说明.md` | 本机（Windows + RTX 5090 Laptop，sm_120）建环境全过程与实测结论 |
+| `new5090/new5090-环境说明.md` | new-5090（单卡 RTX 5090，32,607 MiB，驱动 580.82.09）实测事实 |
+| `ruc5090/ruc5090-环境说明.md` | RUC `gpu-5090`（SLURM 22.05.8，登录节点无 GPU）实测事实 |
 | `scripts/01-install.ps1` | 装环境（Windows 侧） |
 | `scripts/01b-fix-pipcheck.ps1` | `pip check` 失败后的修复 |
 | `scripts/02-verify.ps1` | 版本矩阵与 GPU 前反向自检 |
@@ -42,7 +45,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\03-acceptance.ps1
 python scripts\probe_env.py
 
 # 从 pip freeze 重建（等价于装环境后核对）
-pip install -r llm-surgery-pip-freeze.txt
+pip install -r llm-surgery/llm-surgery-pip-freeze.txt
 ```
 
 ## 脱敏说明（本目录是唯一被清洗的目录）

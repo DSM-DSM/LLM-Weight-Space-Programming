@@ -313,13 +313,20 @@ def _atari_json(name):
     读数实际住在 breakout-atari/results/，而本函数原来只在 code/ 同目录找，导致生成器
     一跑就退出（无法重新生成成品）。这里按「code/ 同目录 → 仓库根的 breakout-atari/
     results/」顺序找，后者是现行唯一位置；只改查找路径，读的值不变，所以页面数字不受影响。
+
+    2026-11-24 再修：results/ 下面又按实验方向分了子目录——B1 的读数在 results/b1/、
+    瞄准在 results/aim/、编码器在 results/encoder/（另有 route_a / v2 / probe 三组）。
+    候选列表因此逐个补上方向子目录；顺序固定为「code/ 同目录 → results 根 → b1 → aim →
+    encoder → route_a → v2 → probe」，谁先命中用谁。仍是纯查找路径改动，不碰任何读数逻辑。
     """
     here = os.path.dirname(os.path.abspath(__file__))
     repo_root = os.path.dirname(os.path.dirname(here))          # code → breakout-minatar → 仓库根
-    candidates = [
-        os.path.join(here, name),
-        os.path.join(repo_root, "breakout-atari", "results", name),
-    ]
+    atari_results = os.path.join(repo_root, "breakout-atari", "results")
+    atari_subdirs = ["", "b1", "aim", "encoder", "route_a", "v2", "probe"]
+    candidates = [os.path.join(here, name)]
+    for sub in atari_subdirs:
+        candidates.append(os.path.join(atari_results, sub, name) if sub
+                          else os.path.join(atari_results, name))
     for path in candidates:
         if os.path.isfile(path):
             with io.open(path, encoding="utf-8") as fh:

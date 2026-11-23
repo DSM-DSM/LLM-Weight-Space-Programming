@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """w6c 前向评估：100 局，产出六项聚合反馈。**每次调用消耗 1 次前向预算，上限 10 次。**
 
@@ -33,7 +33,8 @@ ROOT = Path(__file__).resolve().parent
 CODE = Path(r"D:\博士课程\数据科学中的计算机技能Ⅰ\新方向\s7_weightgen\code")
 NPZ = ROOT / "w6c_dsh.npz"
 DATA = ROOT / "w6c_round_data"
-DIAG = ROOT / "w6c_diag"
+PROJ = ROOT.parent.parent                                # code/weights → code → breakout-minatar
+DIAG = PROJ / "results" / "weights" / "w6c_diag"         # 诊断 JSON 已随 results 重组并入 results/weights/
 BUDGET = ROOT / "w6c_forward_budget.json"
 ROUNDS = ROOT / "w6c_rounds.json"
 LOG = ROOT / "w6c_forward_log.md"

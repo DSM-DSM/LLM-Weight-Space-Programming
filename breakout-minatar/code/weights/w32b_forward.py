@@ -33,7 +33,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent
 CODE = Path(r"D:\博士课程\数据科学中的计算机技能Ⅰ\新方向\s7_weightgen\code")
 DATA = ROOT / "w32b_round_data"
-DIAG = ROOT / "w32b_diag"
+PROJ = ROOT.parent.parent                                # code/weights → code → breakout-minatar
+DIAG = PROJ / "results" / "weights" / "w32b_diag"        # 诊断 JSON 已随 results 重组并入 results/weights/
 BUDGET = ROOT / "w32b_forward_budget.json"
 ROUNDS = ROOT / "w32b_rounds.json"
 LOG = ROOT / "w32b_forward_log.md"

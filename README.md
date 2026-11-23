@@ -18,13 +18,13 @@
 
 ### 2.1 三套环境分别对应哪台机器、哪部分实验
 
-仓库只保留三套实测环境，全部依赖以三份 pip freeze 原始文件为准，文件放在 `env-setup/` 下，已做安全清洗（内网地址、用户名、非标准端口替换为占位符）。
+仓库只保留三套实测环境，全部依赖以三份 pip freeze 原始文件为准，文件按机器分放在 `env-setup/llm-surgery/`、`env-setup/new5090/`、`env-setup/ruc5090/` 三个子目录下（每台机器一个 freeze 加一份环境说明），已做安全清洗（内网地址、用户名、非标准端口替换为占位符）。
 
 | 环境名 | 机器 | 承担的实验 | freeze 文件 |
 |:---:|:---:|:---:|:---:|
-| llm-surgery | 本机（Windows，单卡 RTX 5090 Laptop，24 GB） | 开发机：单元测试、小规模训练、video-diagnosis 开发与冒烟、MinAtar 早期本地前向 | `env-setup/llm-surgery-pip-freeze.txt`（101 行） |
-| new5090 | 评估机（Linux，单卡 RTX 5090，32 GB） | 评测机：MinAtar 1,000 局权重评估、Atari ALE 评估、video-diagnosis 远端复现 | `env-setup/new5090-pip-freeze.txt`（109 行） |
-| ruc5090 | 集群（RUC 超算 gpu-5090 分区，SLURM 调度） | 复现机：video-diagnosis 的 GPU 作业按 SLURM 提交复现 | `env-setup/ruc5090-pip-freeze.txt`（109 行） |
+| llm-surgery | 本机（Windows，单卡 RTX 5090 Laptop，24 GB） | 开发机：单元测试、小规模训练、video-diagnosis 开发与冒烟、MinAtar 早期本地前向 | `env-setup/llm-surgery/llm-surgery-pip-freeze.txt`（101 行） |
+| new5090 | 评估机（Linux，单卡 RTX 5090，32 GB） | 评测机：MinAtar 1,000 局权重评估、Atari ALE 评估、video-diagnosis 远端复现 | `env-setup/new5090/new5090-pip-freeze.txt`（109 行） |
+| ruc5090 | 集群（RUC 超算 gpu-5090 分区，SLURM 调度） | 复现机：video-diagnosis 的 GPU 作业按 SLURM 提交复现 | `env-setup/ruc5090/ruc5090-pip-freeze.txt`（109 行） |
 
 补充说明两点。其一，PPO 对照基线在另一台双 RTX 4090D 主机上训练（torch 2.12.1+cu130、Python 3.10.12），该机未留存 pip freeze，版本取自主项目报告的实验设置一节。其二，Atari 侧在评估机上用独立虚拟环境，与上表 new5090 的 llm-surgery 环境隔离，其版本单列在 2.3 节。
 
@@ -132,24 +132,24 @@ python -m pip install "torch>=2.0" "torchvision>=0.15" "numpy>=1.24"
 
 | 项目 | 命令 | 说明 |
 |:---:|:---:|:---:|
-| breakout-minatar | `python code/eval_big.py w128b_dsh.npz --game breakout --episodes 10` | 三层网络稳健评测：5 个 seed（1000–1004）× 10 局 = 50 局快速评测；`--episodes 200` 即标准 1,000 局口径 |
+| breakout-minatar | `python code/eval_big.py data/weights/w128b_dsh.npz --game breakout --episodes 10` | 三层网络稳健评测：5 个 seed（1000–1004）× 10 局 = 50 局快速评测；`--episodes 200` 即标准 1,000 局口径 |
 | breakout-minatar | `python code/baseline_random.py --episodes 50 --sticky 0.1 --seed 0` | 随机策略基线，50 局，输出 JSON 到标准输出 |
-| breakout-minatar | `python code/eval_breakout_b.py w128b_dsh.npz --episodes 50 --seed 0` | 单 seed 50 局的最小评测入口（三层网络通用） |
-| breakout-minatar | `python code/eval_any.py w128b_dsh.npz breakout --episodes 50` | 跨游戏对照入口，第二个位置参数是游戏名 |
+| breakout-minatar | `python code/eval_breakout_b.py data/weights/w128b_dsh.npz --episodes 50 --seed 0` | 单 seed 50 局的最小评测入口（三层网络通用） |
+| breakout-minatar | `python code/eval_any.py data/weights/w128b_dsh.npz breakout --episodes 50` | 跨游戏对照入口，第二个位置参数是游戏名 |
 | breakout-atari | `python code/atari_eval.py --policy random --episodes 50 --sticky 0.1 --out atari_rand50.json` | ALE 随机基线，50 局；`--sticky 0.25` 为 ALE 默认口径 |
-| breakout-atari | `python code/atari_eval.py --weights atari_A_w128.npz --encoder atari_encode --episodes 50 --sticky 0.1 --out atari_w128_50.json` | 用 v1 编码器评测 A 路 128 单元权重 |
+| breakout-atari | `python code/atari_eval.py --weights data/route_a/atari_A_w128.npz --encoder atari_encode --episodes 50 --sticky 0.1 --out atari_w128_50.json` | 用 v1 编码器评测 A 路 128 单元权重 |
 | video-diagnosis | `python -m unittest discover -s tests -t .` | 54 个单元测试（stdlib unittest），应全绿 |
 | video-diagnosis | `python scripts/smoke_e2e.py` | 端到端冒烟：迷你数据 → 训练 → 手术闭环 → 短剧，末行为 `"smoke": "PASS"` |
 | video-diagnosis | `python scripts/gen_sprite_data.py --out data/sprite` | 生成域 B 剧情数据（零版权，程序化 sprite） |
-| video-diagnosis | `python scripts/train_domain.py --config configs/sprite_small.json` | 域 B 直接训练的上限参照（最小规模配置） |
-| video-diagnosis | `python scripts/run_surgery_loop.py --config configs/surgery_random.json` | 随机处方闭环（不需要 API 凭据），可作为闭环的最小可运行示例 |
+| video-diagnosis | `python scripts/train_domain.py --config configs/sprite/sprite_small.json` | 域 B 直接训练的上限参照（最小规模配置） |
+| video-diagnosis | `python scripts/run_surgery_loop.py --config configs/surgery/surgery_random.json` | 随机处方闭环（不需要 API 凭据），可作为闭环的最小可运行示例 |
 | video-diagnosis/v1 | `python code/v1_main.py prepare --root .` | V1 前置阶段：注入三种缺陷、生成盲诊断统计 |
 | gaussian-contamination | `python code/s0_main.py --rhos 0.00 --seeds 42 --steps 400 --no-llm` | 单档污染强度的最小复现（`--no-llm` 只跑非语言模型臂） |
 | gaussian-contamination | `python code/align_check.py` | 对齐自检：核对结果表与原始记录的口径 |
 | cifar-surgery | `python code/s1_main.py --phase base` | 基础阶段（多档比例 × 多个种子的权重手术网格） |
 | cifar-surgery | `python code/validate_s1.py` | 结果表校验；`--final` 为定稿校验 |
 
-命令中的脚本名与参数名逐一取自源码里的 argparse 定义，没有臆造。数据文件（`w128b_dsh.npz`、`atari_A_w128.npz`）随仓库交付。
+命令中的脚本名与参数名逐一取自源码里的 argparse 定义，没有臆造。权重文件随仓库交付，但重组后不再与脚本同目录，所以表中一律写相对项目根的路径。两处与"查找机制"有关的细节决定路径该怎么写，值得单说明：其一，`eval_big.py` 的位置参数是一个 **glob 模式**（源码里 `glob.glob(a.pattern)`），相对**当前工作目录**解析，因此必须写 `data/weights/w128b_dsh.npz`；写成裸文件名 `w128b_dsh.npz` 时匹配到 0 个文件，脚本不报错、只写出一份空结果。其二，`atari_eval.py` 的 `--encoder atari_encode` 传的是**模块名**，脚本自己把 `code/encoder/` 插进 `sys.path`，所以编码器归入子目录后这一项照旧可用，只需把 `--weights` 指向 `data/route_a/atari_A_w128.npz`。
 
 ### 4.2 可运行的小规模示例（三步，合计几分钟）
 
@@ -157,7 +157,7 @@ python -m pip install "torch>=2.0" "torchvision>=0.15" "numpy>=1.24"
 
 ```bash
 cd breakout-minatar
-python code/eval_big.py w128b_dsh.npz --game breakout --episodes 10
+python code/eval_big.py data/weights/w128b_dsh.npz --game breakout --episodes 10
 ```
 
 预期输出形如 `w128b_dsh  breakout  mean=...  ci95=[..., ...]  per_seed=[...]`，同时在当前目录写出 `big_results.json`。这条命令走的就是标准评测路径（5 seed × 10 局，seed 1000–1004、softmax 采样、sticky 0.1、单局 10,000 步上限），把 `--episodes` 改成 200 就得到第八节结果表里 128 单元那一格的 1,000 局口径。
@@ -167,7 +167,7 @@ video-diagnosis 用最小配置跑通训练：
 ```bash
 cd video-diagnosis
 python scripts/gen_sprite_data.py --out data/sprite
-python scripts/train_domain.py --config configs/sprite_small.json
+python scripts/train_domain.py --config configs/sprite/sprite_small.json
 ```
 
 `sprite_small.json` 的配置是 3 epoch、batch 16、学习率 1e-3、seed 0、`device: auto`、输出到 `checkpoints/sprite_seed0`，属于"域 B 直接训练的上限参照"，不涉及任何手术与语言模型调用。
@@ -218,24 +218,47 @@ LLM-Weight-Space-Programming/
 ├── LICENSE
 ├── .gitignore
 ├── breakout-minatar/          主项目：MinAtar Breakout 上的权重直写
-│   ├── code/                  编码器、环境等价副本、构建器、前向驱动、评测脚本
-│   ├── scripts/               运行入口与批量脚本
-│   ├── data/                  权重 npz 与阶段快照
-│   ├── results/               eval_*.json / eval_*.md / rounds / 汇总表
-│   ├── slides/                演示页 HTML 与生成器
+│   ├── code/                  入口脚本留根：评测入口、前向驱动、演示页生成器
+│   │   ├── weights/           权重构造、诊断、复核脚本（按容量档各一组）
+│   │   ├── eval/              评测脚本
+│   │   ├── probe/             反馈探针与编码器探针
+│   │   ├── baseline/          随机策略与手工控制律基线
+│   │   ├── b1/                B1 系列（从零构造）脚本
+│   │   ├── env/               MinAtar Breakout 逐行等价副本与六通道编码器
+│   │   └── archive/           废弃脚本的本地 .bak 备份（被 ignore，不入库）
+│   ├── scripts/               运行入口与批量脚本：check / slides / weights 三组
+│   ├── data/                  权重 npz（data/weights/）、阶段快照、逐轮 round_data
+│   ├── results/               评测 JSON 与轮次台账，根上留演示页要读的 w32b_rounds.json 与初始任务书
+│   │   ├── probe/  weights/  eval/  baseline/     四类结果按来源分组
+│   ├── docs/                  design / eval / forward_log / probe / baseline / receipts
+│   ├── slides/                演示页 HTML、模板与生成器
 │   ├── figs/                  图件
 │   └── README.md
 ├── breakout-atari/            Atari ALE Breakout：编码器 v1/v2、A 路与 A+ 路
+│   ├── code/                  入口 atari_eval.py 与 atari_validate_ram.py 留根
+│   │   └── probe/  encoder/  route_a/  v2/  aim/  b1/  六方向脚本分组
+│   ├── data/                  同六方向：RAM 真值校验、B1 规格、各组权重与实验数据
+│   ├── results/               同六方向：评测 JSON 与轮次台账
+│   ├── docs/                  aim / b1 / route_a / v2 四方向的说明与结论
+│   └── README.md
 ├── video-diagnosis/           小型视频预测模型的 LLM 神经外科
+│   ├── configs/               四组：sprite / surgery / movingmnist / ablation（full_finetune.json 留根）
+│   ├── scripts/               七组：train / eval / data / experiments / report / audit / ops
+│   │                          四个入口脚本（smoke_e2e、gen_sprite_data、train_domain、run_surgery_loop）留根
+│   ├── results/               exp1 / threshold / regimes / small / ablation / surgery / parallel / summary
+│   │   └── legacy_fp16/       AMP 修复前的废弃实验读数（改组时并入 results/ 之下）
+│   ├── docs/  report/  slides/  demo/  tests/     文档、报告与图、演示材料、54 个单元测试
 │   └── v1/                    V1 诊断流水线（注入三种缺陷 + 盲诊断 + 修复验证）
 ├── gaussian-contamination/    高斯污染注入：337 个权重的小网络，可修性边界
 ├── cifar-surgery/             CIFAR-10 / ResNet18 上的权重手术
 ├── env-setup/                 三套 pip freeze 与环境说明（已清洗）
+│   ├── llm-surgery/  new5090/  ruc5090/           每台机器一个子目录：freeze + 环境说明
+│   └── scripts/               装环境与验收脚本（01-install / 02-verify / 03-acceptance / probe_env）
 ├── docs/inventory/            资产盘点报告
 └── _migration/                迁移清单与 MD5 核对记录（不入 git）
 ```
 
-管理模式是"分项目 → code / scripts / data / results / slides / figs"：每个子项目自成一体，代码、运行入口、数据、结果、演示、图件各占一个目录，项目根放一份本项目 README。这样做的目的是让"读代码的人"和"看结果的人"不必共用一套命名约定。
+管理方式是两层分组：项目一层按"哪个子课题"分（minatar / atari / video / 污染 / CIFAR / 环境），项目内一层按"这批文件是干什么的"分——`code / scripts / data / results / docs / slides / figs` 各占一个目录，入口脚本留在 `code/` 与 `scripts/` 的根上（读的人不必先猜它躺在哪个子目录），其余脚本与结果再按实验方向（weights、eval、probe、route_a、v2、aim、b1 等）分下去。这样做的目的是让"读代码的人"和"看结果的人"不必共用一套命名约定，也让新增一个实验方向时只需新建一个同名子目录，而不是在一个平铺目录里继续加前缀。
 
 数据与权重政策：`data/` 下的大数据（MNIST、MovingMNIST、sprite 的原始与预处理 npz）不入 git，获取与预处理命令见各项目 `data/README.md`；checkpoints 与权重 npz 按体积区分，小于 10 MB 的直接入库（主线四个容量档的权重都在 160 KB 到 755 KB 之间），不小于 10 MB 的写下载或重建说明。`_migration/` 只记录迁移过程，不入 git。
 

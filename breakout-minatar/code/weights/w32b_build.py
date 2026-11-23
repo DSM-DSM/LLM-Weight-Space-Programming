@@ -61,7 +61,8 @@ W6C_MD5 = "d9515aefe259f9c31c3c736f1d5eee40"
 OUT_FINAL = ROOT / "w32b_dsh.npz"
 ROUND_W = ROOT / "w32b_round_weights"
 ROUND_B = ROOT / "w32b_round_data"
-DIAG = ROOT / "w32b_diag"
+PROJ = ROOT.parent.parent                                # code/weights → code → breakout-minatar
+DIAG = PROJ / "results" / "weights" / "w32b_diag"        # 诊断 JSON 已随 results 重组并入 results/weights/
 
 N_ROW, N_COL, N_CH = 10, 10, 6
 D_IN, H1, H2, D_OUT = 600, 32, 32, 6

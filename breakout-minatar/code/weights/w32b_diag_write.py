@@ -11,7 +11,8 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DIAG = ROOT / "w32b_diag"
+PROJ = ROOT.parent.parent                                # code/weights → code → breakout-minatar
+DIAG = PROJ / "results" / "weights" / "w32b_diag"        # 诊断 JSON 已随 results 重组并入 results/weights/
 
 DIAG_TABLE = {
     0: dict(
