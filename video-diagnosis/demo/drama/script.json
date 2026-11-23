@@ -1,0 +1,12 @@
+{
+  "title": "术后短剧：归途",
+  "note": "每个场景 = 4 帧真实种子 + 模型外推 8 帧 = 12 帧；场景之间硬切，避免长链自回归漂移",
+  "scenes": [
+    { "caption": "第一幕·启程", "motion": "walk", "character": "hero", "bg": 1, "seed": 3, "frames": 12 },
+    { "caption": "第二幕·追逐", "motion": "run", "character": "hero", "bg": 2, "seed": 7, "frames": 12 },
+    { "caption": "第三幕·跃起", "motion": "jump", "character": "hero", "bg": 3, "seed": 11, "frames": 12 },
+    { "caption": "第四幕·停顿", "motion": "pause", "character": "hero", "bg": 0, "seed": 5, "frames": 12 },
+    { "caption": "第五幕·瞬移", "motion": "teleport", "character": "hero", "bg": 1, "seed": 13, "frames": 12 },
+    { "caption": "尾声·远去", "motion": "walk", "character": "hero", "bg": 2, "seed": 17, "frames": 12 }
+  ]
+}

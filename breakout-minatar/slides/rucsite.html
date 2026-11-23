@@ -1,0 +1,1603 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>ai-agent4research-isbd-ruc · AI Agent 技能 × 学术网页模板</title>
+    <meta content="以 AI Agent 技能为核心、HTML 模板为补充：论文精读与知识图谱、组会周报站、AI 技能汇报等真实成品，配五类科研汇报模板与 77 套主题，人大红官方视觉，纯静态零构建。"
+          name="description">
+    <link href="ruc-mark.svg" rel="icon" type="image/svg+xml">
+    <style>
+        :root {
+            --bg: #f7f5f2;
+            --card: #fffdfb;
+            --ink: #27211e;
+            --ink-2: #6d625b;
+            --line: #e8e1d8;
+            --line-strong: #d9cfc3;
+            --red: #971f30;
+            --red-hover: #7a1826;
+            --lift: 0 12px 32px rgba(151, 31, 48, .10), 0 3px 8px rgba(39, 33, 30, .06);
+            --serif: Georgia, "Times New Roman", "Songti SC", "STZhongsong", "SimSun", serif;
+            --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+            "Microsoft YaHei", "Segoe UI", sans-serif;
+        }
+
+        html[data-mode="dark"] {
+            --bg: #171112;
+                --card: #221b1c;
+                --ink: rgba(255, 255, 255, .88);
+                --ink-2: rgba(255, 255, 255, .66);
+                --line: #3a3032;
+                --line-strong: #4c4042;
+                --red: #e2738a;
+                --red-hover: #efa0b0;
+            --lift: 0 12px 32px rgba(0, 0, 0, .45), 0 3px 8px rgba(0, 0, 0, .30);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--ink);
+            min-height: 100vh;
+            line-height: 1.65;
+        }
+
+        /* 右下角校徽水印(仅亮色;素材为官方底纹的加深版) */
+        body::after {
+            content: "";
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            width: min(24vw, 280px);
+            aspect-ratio: 848 / 1248;
+            background: url(background-1.png) center / contain no-repeat;
+            z-index: -1;
+            pointer-events: none;
+            mix-blend-mode: multiply;
+        }
+
+        html[data-mode="dark"] body::after {
+            display: none;
+        }
+
+        ::selection {
+            background: var(--red);
+            color: #fff;
+        }
+
+        html[data-mode="dark"] ::selection {
+            color: #1c0b10;
+        }
+
+        ::-webkit-scrollbar {
+            width: 11px;
+            height: 11px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--line-strong);
+            border: 3px solid var(--bg);
+            border-radius: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--red);
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--red);
+            outline-offset: 3px;
+        }
+
+        /* 顶部校徽红规线:整页唯一的入场动效 */
+        .topline {
+            height: 3px;
+            background: var(--red);
+            transform-origin: left center;
+            animation: grow .9s cubic-bezier(.16, 1, .3, 1) both;
+        }
+
+        @keyframes grow {
+            from {
+                transform: scaleX(0);
+            }
+        }
+
+        .page {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 0 30px 60px;
+        }
+
+        .masthead {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 26px 0 0;
+            animation: rise .55s .10s cubic-bezier(.16, 1, .3, 1) both;
+        }
+
+        .seal {
+            position: relative;
+            flex: none;
+            width: 54px;
+            height: 54px;
+            border-radius: 3px;
+            background: var(--red);
+            color: #fff;
+            font-family: var(--serif);
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-indent: .12em;
+            display: grid;
+            place-items: center;
+        }
+
+        .seal::after {
+            content: "";
+            position: absolute;
+            inset: 3px;
+            border: 1px solid rgba(255, 255, 255, .45);
+            border-radius: 2px;
+        }
+
+        h1 {
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: clamp(26px, 4vw, 34px);
+            letter-spacing: .04em;
+            line-height: 1.3;
+        }
+
+        .sub {
+            color: var(--ink-2);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .stats {
+            margin-top: 30px;
+            padding-top: 14px;
+            border-top: 1px solid var(--line-strong);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 26px;
+            font-size: 13px;
+            color: var(--ink-2);
+            font-variant-numeric: tabular-nums;
+            animation: rise .55s .16s cubic-bezier(.16, 1, .3, 1) both;
+        }
+
+        .stats b {
+            color: var(--red);
+            font-weight: 600;
+        }
+
+        h1 .h1-suffix {
+            font-size: .58em;
+            color: var(--ink-2);
+            letter-spacing: .02em;
+        }
+
+        /* —— 分区标题（技能 / 模板） —— */
+        .sec-head {
+            margin-top: 46px;
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+            animation: rise .55s .20s cubic-bezier(.16, 1, .3, 1) both;
+        }
+
+        .sec-kicker {
+            font-family: var(--serif);
+            color: var(--red);
+            font-size: 12px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+
+        .sec-title {
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: 21px;
+            letter-spacing: .04em;
+        }
+
+        .sec-sub {
+            width: 100%;
+            font-size: 13px;
+            color: var(--ink-2);
+            margin-top: 2px;
+        }
+
+        .tpl-head {
+            animation-delay: .34s;
+        }
+
+        /* 技能板块与模板板块之间的衔接句（.sec-head 是 flex，本段 width:100% 独占一行） */
+        .bridge {
+            width: 100%;
+            margin-top: 22px;
+            padding: 11px 16px;
+            border-left: 3px solid var(--red);
+            background: var(--bg);
+            border-radius: 0 8px 8px 0;
+            font-size: 13.5px;
+            color: var(--ink-2);
+            line-height: 1.75;
+            animation: rise .55s .38s cubic-bezier(.16, 1, .3, 1) both;
+        }
+
+        .grid-repos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        /* —— AI Agent 技能板块 —— */
+        .skill-grid {
+            display: grid;
+            gap: 18px;
+            margin-top: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+        }
+
+        .skill {
+            display: flex;
+            flex-direction: column;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-top: 2px solid var(--red);
+            border-radius: 10px;
+            padding: 22px 22px 18px;
+            transition: transform .16s ease-out, border-color .16s ease-out, box-shadow .16s ease-out;
+            animation: rise .55s cubic-bezier(.16, 1, .3, 1) both;
+        }
+
+        .skill:nth-child(1) {
+            animation-delay: .26s;
+        }
+
+        .skill:nth-child(2) {
+            animation-delay: .31s;
+        }
+
+        /* 左右两卡条目水平对齐：卡内 5 个区块声明为 subgrid 行，同排两卡共享行高
+           （每行取两卡中较高者，输入/输出/作者/链接等条目基线一致）；不支持时回落 flex 现状 */
+        @supports (grid-template-rows: subgrid) {
+            .skill {
+                display: grid;
+                grid-row: span 5;
+                grid-template-rows: subgrid;
+            }
+        }
+
+        .skill:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--lift);
+        }
+
+        .skill:hover h2 {
+            color: var(--red-hover);
+        }
+
+        .sk-tagline {
+            font-size: 13.5px;
+            color: var(--ink-2);
+            margin-top: 9px;
+        }
+
+        .sk-example {
+            margin-top: 10px;
+            padding: 9px 12px;
+            border-left: 3px solid var(--red);
+            background: var(--bg);
+            border-radius: 0 8px 8px 0;
+            font-size: 12.5px;
+            color: var(--ink-2);
+            line-height: 1.7;
+        }
+
+        .sk-example .ex-tag {
+            display: block;
+            font-weight: 600;
+            color: var(--red);
+            font-size: 11.5px;
+            letter-spacing: .08em;
+            margin-bottom: 2px;
+        }
+
+        .sk-facts {
+            margin-top: 12px;
+            border-top: 1px dashed var(--line-strong);
+        }
+
+        .sk-facts > div {
+            display: flex;
+            gap: 12px;
+            padding: 9px 0;
+            border-bottom: 1px dashed var(--line);
+        }
+
+        .sk-facts dt {
+            flex: none;
+            width: 64px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--red);
+            letter-spacing: .06em;
+            padding-top: 1px;
+        }
+
+        .sk-facts dd {
+            flex: 1;
+            font-size: 13px;
+            color: var(--ink-2);
+            line-height: 1.6;
+        }
+
+        .sk-links {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .sk-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sk-label {
+            font-size: 12px;
+            color: var(--ink-2);
+            margin-right: 2px;
+        }
+
+        .sk-links a {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--red);
+            text-decoration: none;
+            border: 1px solid var(--line-strong);
+            border-radius: 8px;
+            padding: 6px 13px;
+            background: var(--bg);
+            transition: border-color .16s ease-out, background .16s ease-out;
+        }
+
+        .sk-links a:hover, .sk-links a:focus-visible {
+            border-color: var(--red);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* 链接 pill 内访问量/点击量（sk-links 与 repo 方块通用；无数据保持隐藏） */
+        .lk-visits {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            margin-left: 7px;
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--ink-2);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .lk-visits[hidden] { display: none; }
+
+        /* 内嵌于上游 GitHub 链接内的需翻墙小徽章 */
+        .lk-flag {
+            display: inline-flex;
+            align-items: center;
+            margin-left: 6px;
+            font-size: 10px;
+            line-height: 1.4;
+            color: var(--ink-2);
+            border: 1px dashed var(--line-strong);
+            border-radius: 999px;
+            padding: 1px 6px;
+            white-space: nowrap;
+            vertical-align: 1px;
+        }
+
+        .lk-visits svg {
+            width: 10px;
+            height: 10px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .skill-note {
+            margin-top: 14px;
+            font-size: 12.5px;
+            color: var(--ink-2);
+            opacity: .85;
+            animation: rise .55s .36s cubic-bezier(.16, 1, .3, 1) both;
+        }
+
+        .grid {
+            display: grid;
+            gap: 18px;
+            margin-top: 34px;
+            grid-template-columns: repeat(auto-fill, minmax(292px, 1fr));
+        }
+
+        .card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 22px 22px 18px;
+            text-decoration: none;
+            color: inherit;
+            transition: transform .16s ease-out, border-color .16s ease-out, box-shadow .16s ease-out;
+            animation: rise .55s cubic-bezier(.16, 1, .3, 1) both;
+        }
+
+        .card:nth-child(1) {
+            animation-delay: .22s;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: .27s;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: .32s;
+        }
+
+        .card:nth-child(4) {
+            animation-delay: .37s;
+        }
+
+        .card:nth-child(5) {
+            animation-delay: .42s;
+        }
+
+        .card:hover, .card:focus-visible {
+            transform: translateY(-3px);
+            border-color: var(--red);
+            box-shadow: var(--lift);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .card h2 {
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: .01em;
+        }
+
+        .card:hover h2 {
+            color: var(--red-hover);
+        }
+
+        .en {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: 12.5px;
+            color: var(--ink-2);
+            margin-left: 8px;
+            letter-spacing: .02em;
+        }
+
+        .no {
+            font-family: var(--serif);
+            font-size: 26px;
+            line-height: 1;
+            color: var(--red);
+            opacity: .7;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .card p {
+            font-size: 13.5px;
+            color: var(--ink-2);
+            margin-top: 9px;
+            flex: 1;
+        }
+
+        .meta {
+            margin-top: 14px;
+            font-size: 12px;
+            color: var(--ink-2);
+            font-variant-numeric: tabular-nums;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        /* 子站访问量：卡右下角；hover 淡出给箭头让位 */
+        .meta .visits {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11.5px;
+            opacity: .85;
+            transition: opacity .16s ease-out;
+        }
+
+        .meta .visits[hidden] { display: none; }
+
+        .meta .visits svg {
+            width: 12px;
+            height: 12px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .card:hover .visits, .card:focus-visible .visits { opacity: 0; }
+
+        .arw {
+            position: absolute;
+            right: 18px;
+            bottom: 15px;
+            width: 13px;
+            height: 13px;
+            color: var(--red);
+            opacity: 0;
+            transform: translateX(-4px);
+            transition: opacity .16s ease-out, transform .16s ease-out;
+        }
+
+        .card:hover .arw, .card:focus-visible .arw {
+            opacity: 1;
+            transform: none;
+        }
+
+        .arw path {
+            stroke: currentColor;
+            stroke-width: 1.6;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .road {
+            margin-top: 42px;
+            padding-top: 20px;
+            border-top: 1px solid var(--line-strong);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            animation: rise .55s .48s cubic-bezier(.16, 1, .3, 1) both;
+        }
+
+        .road-label {
+            font-family: var(--serif);
+            color: var(--red);
+            font-size: 13px;
+            letter-spacing: .08em;
+            margin-right: 4px;
+        }
+
+        .chip {
+            font-size: 12.5px;
+            color: var(--ink-2);
+            border: 1px dashed var(--line-strong);
+            border-radius: 999px;
+            padding: 5px 14px;
+        }
+
+        .road-note {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--ink-2);
+            opacity: .85;
+        }
+
+        /* —— 入口二维码：扫码进站 / 打印分享 —— */
+        .qrshare {
+            margin-top: 42px;
+            padding-top: 20px;
+            border-top: 1px solid var(--line-strong);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 26px 44px;
+            animation: rise .55s .50s cubic-bezier(.16, 1, .3, 1) both;
+        }
+
+        /* 二维码永远白底：暗色模式下同样可扫 */
+        .qr-card {
+            flex: none;
+            width: 176px;
+            padding: 12px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            box-shadow: var(--lift);
+        }
+
+        .qr-card svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .qr-side {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .qr-url {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+            max-width: 480px;
+        }
+
+        .qr-url input {
+            flex: 1;
+            min-width: 0;
+            font: inherit;
+            font-size: 13px;
+            color: var(--ink);
+            background: var(--card);
+            border: 1px solid var(--line-strong);
+            border-radius: 8px;
+            padding: 7px 12px;
+        }
+
+        .qr-url input:focus-visible {
+            outline: 2px solid var(--red);
+            outline-offset: 1px;
+        }
+
+        .qr-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .qr-btn {
+            font: inherit;
+            font-size: 13px;
+            color: var(--red);
+            background: transparent;
+            border: 1px solid var(--red);
+            border-radius: 8px;
+            padding: 7px 16px;
+            cursor: pointer;
+            transition: background .16s ease-out, color .16s ease-out;
+        }
+
+        .qr-btn:hover {
+            background: var(--red);
+            color: #fff;
+        }
+
+        html[data-mode="dark"] .qr-btn:hover {
+            color: #1c0b10;
+        }
+
+        footer {
+            margin-top: 56px;
+            padding-top: 26px;
+            border-top: 1px solid var(--line-strong);
+            animation: rise .55s .54s cubic-bezier(.16, 1, .3, 1) both;
+        }
+
+        .repos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .repo {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+            color: var(--ink);
+            text-decoration: none;
+            padding: 7px 14px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--card);
+            transition: border-color .16s ease-out, color .16s ease-out;
+        }
+
+        .repo:hover {
+            border-color: var(--red);
+            color: var(--red-hover);
+        }
+
+        .repo svg {
+            width: 11px;
+            height: 11px;
+            flex: none;
+        }
+
+        .repo svg path {
+            stroke: currentColor;
+            stroke-width: 1.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .legal {
+            margin-top: 26px;
+            font-size: 12px;
+            color: var(--ink-2);
+            line-height: 1.8;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .masthead {
+                padding-top: 18px;
+            }
+
+            .nav-brand .brand-suffix { display: none; }
+
+            .topnav-inner { padding: 7px 20px; }
+
+            #pref-share [data-zh], #pref-share [data-en] { display: none; }
+
+            .grid-repos {
+                justify-content: flex-start;
+            }
+
+            .road-note {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+
+        /* —— 吸顶导航栏：品牌字标 + 偏好控件，常驻顶部不遮挡内容 —— */
+        .topnav {
+            position: sticky;
+            top: 0;
+            z-index: 1200;
+            background: var(--bg);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .topnav-inner {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 7px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .nav-brand {
+            font-family: var(--serif);
+            font-size: 13.5px;
+            letter-spacing: .02em;
+            color: var(--ink-2);
+            text-decoration: none;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: color .16s ease-out;
+        }
+
+        .nav-brand:hover { color: var(--red-hover); }
+
+        .nav-brand b { font-weight: 600; color: var(--ink); }
+
+        /* —— 全站偏好：语言显隐 + 导航栏切换钮 —— */
+        html[data-lang="en"] [data-zh] { display: none !important; }
+        html[data-lang="zh"] [data-en] { display: none !important; }
+
+        .pref-bar {
+            display: flex;
+            flex: none;
+            gap: 8px;
+        }
+
+        .pref-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 34px;
+            padding: 0 13px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--ink-2);
+            font: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color .16s ease-out, color .16s ease-out;
+        }
+
+        .pref-btn:hover {
+            border-color: var(--red);
+            color: var(--red-hover);
+        }
+
+        .pref-btn svg {
+            width: 14px;
+            height: 14px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        html[data-mode="dark"] .pref-btn .ic-sun { display: none; }
+        html:not([data-mode="dark"]) .pref-btn .ic-moon { display: none; }
+
+        /* —— 总访问量徽章（NAS cron 统计 visit_counts.json；file:// 无数据保持隐藏） —— */
+        .pref-visits {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 34px;
+            padding: 0 13px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--ink-2);
+            font-size: 12.5px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .pref-visits[hidden] { display: none; }
+
+        .pref-visits svg {
+            width: 14px;
+            height: 14px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* —— 导航栏分享：按钮 + 弹出面板（扫码 / 复制链接） —— */
+        .share-wrap {
+            position: relative;
+            display: inline-flex;
+        }
+
+        .share-pop {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            z-index: 1300;
+            width: 236px;
+            padding: 14px 14px 12px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            box-shadow: var(--lift);
+        }
+
+        .share-pop[hidden] { display: none; }
+
+        .share-qr {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+        }
+
+        /* 二维码永远白底：暗色模式同样可扫 */
+        .share-qr-img {
+            width: 148px;
+            padding: 9px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+        }
+
+        .share-qr-img svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .share-qr-cap {
+            font-size: 11.5px;
+            color: var(--ink-2);
+        }
+
+        .share-qr-dl {
+            font: inherit;
+            font-size: 12px;
+            color: var(--red);
+            background: none;
+            border: none;
+            padding: 2px 6px;
+            cursor: pointer;
+            text-decoration: underline dotted;
+            text-underline-offset: 3px;
+        }
+
+        .share-qr-dl:hover { color: var(--red-hover); }
+
+        .share-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            margin-top: 10px;
+            padding: 9px 12px;
+            font: inherit;
+            font-size: 13px;
+            color: var(--ink);
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            transition: border-color .16s ease-out, color .16s ease-out;
+        }
+
+        .share-row:hover {
+            border-color: var(--red);
+            color: var(--red-hover);
+        }
+
+        .share-ic {
+            flex: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .share-ic.link { background: var(--red); }
+
+        .share-ic.link svg {
+            width: 12px;
+            height: 12px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        @media (max-width: 560px) {
+            .share-pop { width: min(236px, calc(100vw - 44px)); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .topline, .masthead, .stats, .sec-head, .skill, .skill-note, .card, .road, footer {
+                animation: none;
+            }
+
+            .card, .card:hover {
+                transform: none;
+            }
+        }
+    </style>
+<script>
+(function () {
+  try {
+    var m = localStorage.getItem('a4r-mode') || 'light', l = localStorage.getItem('a4r-lang') || 'zh';
+    var d = document.documentElement;
+    d.setAttribute('data-mode', m); d.setAttribute('data-lang', l);
+    d.setAttribute('lang', l === 'en' ? 'en' : 'zh-CN');
+    window.__A4R_TITLES = {
+      zh: 'ai-agent4research-isbd-ruc · AI Agent 技能 × 学术网页模板',
+      en: 'ai-agent4research-isbd-ruc · AI Agent Skills × Academic Web Templates'
+    };
+    document.title = window.__A4R_TITLES[l];
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<header class="topnav">
+    <div aria-hidden="true" class="topline"></div>
+    <div class="topnav-inner">
+        <a class="nav-brand" href="#" title="回到顶部 / Back to top"><b>ai-agent4research</b><span class="brand-suffix">-isbd-ruc</span></a>
+        <div class="pref-bar">
+    <div class="pref-visits" id="prefVisits" title="总访问量 / Total visits">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+        <span id="visitTotal">—</span>
+    </div>
+    <div class="share-wrap">
+        <button class="pref-btn" id="pref-share" type="button" aria-label="分享本站 / Share this site" aria-expanded="false" aria-haspopup="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.6l7.4-3.7M8.3 13.4l7.4 3.7"/></svg>
+            <span data-zh>分享</span><span data-en>Share</span>
+        </button>
+        <div class="share-pop" id="sharePop" hidden>
+            <div class="share-qr">
+                <div class="share-qr-img" id="shareQrImg"></div>
+                <p class="share-qr-cap"><span data-zh>扫码打开本站</span><span data-en>Scan to open</span></p>
+                <button class="share-qr-dl" id="shareQrDl" type="button"><span data-zh>下载二维码 PNG</span><span data-en>Download QR PNG</span></button>
+            </div>
+            <button class="share-row" id="shareCopy" type="button">
+                <span class="share-ic link" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg></span>
+                <span data-zh>复制链接</span><span data-en>Copy link</span>
+            </button>
+        </div>
+    </div>
+    <button class="pref-btn" id="pref-lang" type="button" aria-label="切换语言 / Switch language"><span data-zh>EN</span><span data-en>中文</span></button>
+    <button class="pref-btn" id="pref-mode" type="button" aria-label="切换明暗 / Toggle light & dark">
+        <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg>
+    </button>
+        </div>
+    </div>
+</header>
+<div class="page">
+
+    <header class="masthead">
+        <div aria-hidden="true" class="seal">人大</div>
+        <div>
+            <h1>ai-agent4research<span class="h1-suffix">-isbd-ruc</span></h1>
+            <p class="sub"><span data-zh>AI Agent 科研技能 × 学术网页模板 · 中国人民大学统计与大数据研究院（ISBD）</span><span data-en>AI Agent research skills × academic web templates · Institute of Statistics and Big Data (ISBD), Renmin University of China</span></p>
+        </div>
+    </header>
+
+    <div class="stats">
+        <span><b>6</b><span data-zh> 项 AI Agent 技能</span><span data-en> AI Agent skills</span></span>
+        <span><b>3</b><span data-zh> 组真实成品</span><span data-en> real-world showcases</span></span>
+        <span><b>5</b><span data-zh> 套模板</span><span data-en> templates</span></span>
+        <span><b>77</b><span data-zh> 套主题</span><span data-en> themes</span></span>
+        <span><span data-zh>人大红官方视觉</span><span data-en>Official RUC-red identity</span></span>
+    </div>
+
+    <section aria-label="AI Agent 技能" class="skills">
+        <div class="sec-head">
+            <span class="sec-kicker">Skills</span>
+            <h2 class="sec-title"><span data-zh>AI Agent 技能</span><span data-en>AI Agent Skills</span></h2>
+            <p class="sec-sub"><span data-zh>AI Agent 就是能替你动手干活的 AI 助手；下面每一项「技能」，是教会它的一种新本事。技能皆可一键安装，两项附能直接打开的真实成品。</span><span data-en>An AI agent is an assistant that does hands-on work for you; each skill below teaches it a new trick. One-line install; two ship demos you can open right now.</span></p>
+        </div>
+        <div class="skill-grid">
+            <article class="skill">
+                <div class="card-top">
+                    <h2><span data-zh>论文精读引擎</span><span data-en>Paper Reading Engine</span><span class="en">paper-explainer</span></h2>
+                    <span aria-hidden="true" class="no">01</span>
+                </div>
+                <p class="sk-tagline"><span data-zh>刚进一个陌生领域，论文 PDF 读不懂也读不完？把 PDF 都丢给它——每篇变成一篇像老师带着读的中文讲解网页，读完全部还会画出一张知识点关系图。</span><span data-en>New to a field, staring at a pile of PDFs? Drop them all in — each becomes an annotated page that walks you through the paper, and a knowledge graph ties everything together at the end.</span></p>
+                <p class="sk-example"><span class="ex-tag"><span data-zh>举个例子</span><span data-en>For example</span></span><span data-zh>你刚接触「孟德尔随机化」，手头有 10 篇核心论文。交给它之后，先看阅读路径知道该先读哪篇；每篇的重点公式都有大白话解释；最后一张知识图谱告诉你哪几篇的方法是相通的——一周的入门功课，两三天过完。</span><span data-en>You're starting on Mendelian randomization with ten core papers. It hands you a reading path, explains every key formula in plain words, and maps which papers share methods — a week of onboarding done in two or three days.</span></p>
+                <dl class="sk-facts">
+                    <div><dt><span data-zh>输入</span><span data-en>Input</span></dt><dd><span data-zh>一个装着论文 PDF 的文件夹</span><span data-en>a folder of paper PDFs</span></dd></div>
+                    <div><dt><span data-zh>输出</span><span data-en>Output</span></dt><dd><span data-zh>一套互链的精读网页系统：每篇一份详解，外加阅读路径、背景词典和知识图谱</span><span data-en>a linked reading site: one annotated page per paper, plus reading path, glossary and knowledge graph</span></dd></div>
+                    <div><dt><span data-zh>作者</span><span data-en>Author</span></dt><dd><span data-zh>俞锦越</span><span data-en>Jinyue Yu</span></dd></div>
+                </dl>
+                <div class="sk-links">
+                    <div class="sk-row">
+                        <span class="sk-label"><span data-zh>真实成品</span><span data-en>Live demos</span></span>
+                        <a href="showcase/paper-reading/nav/reading_path.html"><span data-zh>阅读路径页</span><span data-en>Reading Path</span><span class="lk-visits" hidden data-key="reading-path"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></a>
+                        <a href="showcase/paper-reading/knowledge_graph.html"><span data-zh>知识图谱</span><span data-en>Knowledge Graph</span><span class="lk-visits" hidden data-key="knowledge-graph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></a>
+                    </div>
+                    <div class="sk-row">
+                        <span class="sk-label"><span data-zh>获取技能</span><span data-en>Get skill</span></span>
+                        <a class="lk-track" data-key="paper-explainer-gitee" href="https://gitee.com/AiALi7-9-22/ai-agent4research-isbd-ruc#quick-install"><span data-zh>一键安装 · 免翻墙</span><span data-en>Install · no VPN</span><span class="lk-visits" hidden data-key="paper-explainer-gitee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></a>
+                        <a class="lk-track" data-key="paper-explainer-github" href="https://github.com/DSM-DSM/ai-agent4research-isbd-ruc#quick-install"><span data-zh>一键安装 · 需翻墙</span><span data-en>Install · VPN needed</span><span class="lk-visits" hidden data-key="paper-explainer-github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></a>
+                    </div>
+                </div>
+            </article>
+<article class="skill">
+                <div class="card-top">
+                    <h2><span data-zh>提示词优化</span><span data-en>Prompt Enhancer</span><span class="en">prompt-enhancer</span></h2>
+                    <span aria-hidden="true" class="no">02</span>
+                </div>
+                <p class="sk-tagline"><span data-zh>跟 AI 说话总说不到点子上、它答非所问？用大白话把你想干嘛告诉它，它帮你翻译成 AI 能听懂、条理清楚的要求，还会告诉你改了哪里——用久了，你自然就学会怎么向 AI 提要求。</span><span data-en>AI keeps misunderstanding what you asked? Say it in plain words — this skill rewrites your request into one the AI can act on, and tells you what it changed. Use it long enough and you learn to brief AI yourself.</span></p>
+                <p class="sk-example"><span class="ex-tag"><span data-zh>举个例子</span><span data-en>For example</span></span><span data-zh>你只丢一句「帮我改改这段代码」，AI 只能瞎猜你想要什么。它会把这句话扩成「目标是什么、输入输出是什么、有什么限制」，AI 拿到就能一次改对。</span><span data-en>"Fix this code" tells the AI nothing about the goal. It expands that into target, inputs, outputs and constraints — and the fix lands in one shot.</span></p>
+                <dl class="sk-facts">
+                    <div><dt><span data-zh>输入</span><span data-en>Input</span></dt><dd><span data-zh>一句模糊的想法</span><span data-en>a vague one-line idea</span></dd></div>
+                    <div><dt><span data-zh>输出</span><span data-en>Output</span></dt><dd><span data-zh>一份拆好步骤、拿来就能用的提示词 markdown</span><span data-en>a step-by-step markdown prompt, ready to run</span></dd></div>
+                    <div><dt><span data-zh>来源</span><span data-en>Origin</span></dt><dd><span data-zh>整合两个上游项目，结合科研提示词场景自研路由与质检</span><span data-en>Fuses two upstream projects; routing and QA self-built for research workflows</span></dd></div>
+                    <div><dt><span data-zh>作者</span><span data-en>Author</span></dt><dd><span data-zh>俞锦越</span><span data-en>Jinyue Yu</span></dd></div>
+                </dl>
+                <div class="sk-links">
+                    <div class="sk-row">
+                        <span class="sk-label"><span data-zh>获取技能</span><span data-en>Get skill</span></span>
+                        <a class="lk-track" data-key="prompt-enhancer-gitee" href="https://gitee.com/AiALi7-9-22/ai-agent4research-isbd-ruc#quick-install"><span data-zh>一键安装 · 免翻墙</span><span data-en>Install · no VPN</span><span class="lk-visits" hidden data-key="prompt-enhancer-gitee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></a>
+                        <a class="lk-track" data-key="prompt-enhancer-github" href="https://github.com/DSM-DSM/ai-agent4research-isbd-ruc#quick-install"><span data-zh>一键安装 · 需翻墙</span><span data-en>Install · VPN needed</span><span class="lk-visits" hidden data-key="prompt-enhancer-github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></a>
+                    </div>
+                    <div class="sk-row">
+                        <span class="sk-label"><span data-zh>上游项目</span><span data-en>Upstream</span></span>
+                        <a href="https://github.com/getsentry/skills">getsentry/skills<span class="lk-flag"><span data-zh>需翻墙</span><span data-en>VPN needed</span></span></a>
+                        <a href="https://github.com/PhAlves23/prompt-engineering-skill">prompt-engineering-skill<span class="lk-flag"><span data-zh>需翻墙</span><span data-en>VPN needed</span></span></a>
+                    </div>
+                </div>
+            </article>
+<article class="skill">
+                <div class="card-top">
+                    <h2><span data-zh>会话接力棒</span><span data-en>Session Baton</span><span class="en">baton</span></h2>
+                    <span aria-hidden="true" class="no">03</span>
+                </div>
+                <p class="sk-tagline"><span data-zh>AI 的聊天窗口有「记忆上限」：聊久了它会忘掉前面说过的话，换个窗口更是全部重来。这个技能让 AI 收工前把「做到哪了、踩过什么坑、下一步干嘛」写成一页备忘，下次新开窗口把备忘交给它，接着干。</span><span data-en>AI chat windows forget: past the context limit, earlier talk is gone — and a new window starts from zero. This skill has the AI write down "where we are, what failed, what's next" into a one-page baton the next session picks up.</span></p>
+                <p class="sk-example"><span class="ex-tag"><span data-zh>举个例子</span><span data-en>For example</span></span><span data-zh>改论文的任务聊到一半窗口满了，存一页接力棒。第二天新开对话，AI 读完接力棒直接从上次断的地方继续，不用你从头解释一遍论文背景和已经试过的改法。</span><span data-en>A paper-editing task hits the context limit mid-way — drop a baton. Next day, a fresh session reads it and continues exactly where you left off, no re-explaining the background or the fixes you already tried.</span></p>
+                <dl class="sk-facts">
+                    <div><dt><span data-zh>输入</span><span data-en>Input</span></dt><dd><span data-zh>聊到一半的会话上下文</span><span data-en>the in-progress chat</span></dd></div>
+                    <div><dt><span data-zh>输出</span><span data-en>Output</span></dt><dd><span data-zh>一页 markdown 接力棒，交给下一个会话接着干</span><span data-en>a one-page markdown baton for the next session</span></dd></div>
+                    <div><dt><span data-zh>来源</span><span data-en>Origin</span></dt><dd><span data-zh>整合上游项目，按科研工作流深度定制（落棒前 git 核实的铁律等）</span><span data-en>Upstream project, deeply customized for research workflows (git-verify-before-drop iron rule, etc.)</span></dd></div>
+                    <div><dt><span data-zh>作者</span><span data-en>Author</span></dt><dd><span data-zh>俞锦越</span><span data-en>Jinyue Yu</span></dd></div>
+                </dl>
+                <div class="sk-links">
+                    <div class="sk-row">
+                        <span class="sk-label"><span data-zh>获取技能</span><span data-en>Get skill</span></span>
+                        <a class="lk-track" data-key="baton-gitee" href="https://gitee.com/AiALi7-9-22/ai-agent4research-isbd-ruc#quick-install"><span data-zh>一键安装 · 免翻墙</span><span data-en>Install · no VPN</span><span class="lk-visits" hidden data-key="baton-gitee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></a>
+                        <a class="lk-track" data-key="baton-github" href="https://github.com/DSM-DSM/ai-agent4research-isbd-ruc#quick-install"><span data-zh>一键安装 · 需翻墙</span><span data-en>Install · VPN needed</span><span class="lk-visits" hidden data-key="baton-github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></a>
+                    </div>
+                </div>
+            </article>
+<article class="skill">
+                <div class="card-top">
+                    <h2><span data-zh>实时搜索引擎</span><span data-en>AnySearch</span><span class="en">anysearch</span></h2>
+                    <span aria-hidden="true" class="no">04</span>
+                </div>
+                <p class="sk-tagline"><span data-zh>AI 懂的东西像一本几年前印好的百科全书，书出版之后的事它一页都没有。这个技能等于把一个搜索框放到它手边：网页、新闻当场查，股票、学术论文这些专门渠道也搜得到，几个问题还能一起查。</span><span data-en>An AI's knowledge is an encyclopedia printed years ago — nothing after the print date is in there. This skill puts a search box at its side: web and news on the spot, stock and academic channels too, several queries at once.</span></p>
+                <p class="sk-example"><span class="ex-tag"><span data-zh>举个例子</span><span data-en>For example</span></span><span data-zh>你问 AI「某个模型上周更新了什么」，它答不上来——书里没这一页。装上它再问一遍，它当场去搜新闻和官网，把更新日期、更新内容、原文链接一起端回来。</span><span data-en>Ask an AI what a model shipped last week and it draws a blank — that page isn't in its book. With this skill it searches news and release notes on the spot, and returns the date, the changes and the source link.</span></p>
+                <dl class="sk-facts">
+                    <div><dt><span data-zh>来源</span><span data-en>Origin</span></dt><dd><span data-zh>社区项目搬运（仓库内保留原样，便于一键安装）</span><span data-en>Community project, shipped as-is for one-line install</span></dd></div>
+                    <div><dt><span data-zh>作者</span><span data-en>Author</span></dt><dd><span data-zh>俞锦越</span><span data-en>Jinyue Yu</span></dd></div>
+                </dl>
+                <div class="sk-links">
+                    <div class="sk-row">
+                        <span class="sk-label"><span data-zh>获取技能</span><span data-en>Get skill</span></span>
+                        <a class="lk-track" data-key="anysearch-gitee" href="https://gitee.com/AiALi7-9-22/ai-agent4research-isbd-ruc#quick-install"><span data-zh>一键安装 · 免翻墙</span><span data-en>Install · no VPN</span><span class="lk-visits" hidden data-key="anysearch-gitee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></a>
+                        <a class="lk-track" data-key="anysearch-github" href="https://github.com/DSM-DSM/ai-agent4research-isbd-ruc#quick-install"><span data-zh>一键安装 · 需翻墙</span><span data-en>Install · VPN needed</span><span class="lk-visits" hidden data-key="anysearch-github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></a>
+                    </div>
+                    <div class="sk-row">
+                        <span class="sk-label"><span data-zh>上游项目</span><span data-en>Upstream</span></span>
+                        <a href="https://github.com/anysearch-ai/anysearch-skill">anysearch-ai/anysearch-skill<span class="lk-flag"><span data-zh>需翻墙</span><span data-en>VPN needed</span></span></a>
+                    </div>
+                </div>
+            </article>
+<article class="skill">
+                <div class="card-top">
+                    <h2><span data-zh>社媒搜索引擎</span><span data-en>Social Media Search</span><span class="en">agent-reach</span></h2>
+                    <span aria-hidden="true" class="no">05</span>
+                </div>
+                <p class="sk-tagline"><span data-zh>百度、谷歌搜不到小红书、微博、B 站里的帖子——这些内容锁在 App 里，搜索引擎进不去。这个技能相当于把你平时刷手机的账号借给 AI：它替你走进这些 App，把帖子和评论翻出来读给你。</span><span data-en>Posts on Xiaohongshu, Weibo and Bilibili never show up in regular search — they live inside the apps. This skill lends the AI your logged-in accounts: it walks into those apps for you and reads out the posts and comments.</span></p>
+                <p class="sk-example"><span class="ex-tag"><span data-zh>举个例子</span><span data-en>For example</span></span><span data-zh>想知道「读研到底苦不苦」，用百度只能搜到官方介绍。它替你翻小红书上研究生们发的吐槽帖，把几十条评论里反复出现的压力、宿舍、导师话题整理成一段总结——这些话只有 App 里才有。</span><span data-en>Wondering what grad school is really like? Regular search returns official blurbs. This skill browses Xiaohongshu posts by grad students and boils dozens of comments down to the recurring themes — stress, dorms, advisors — words that only exist inside the app.</span></p>
+                <dl class="sk-facts">
+                    <div><dt><span data-zh>来源</span><span data-en>Origin</span></dt><dd><span data-zh>社区项目搬运（仓库内保留原样，便于一键安装）</span><span data-en>Community project, shipped as-is for one-line install</span></dd></div>
+                    <div><dt><span data-zh>作者</span><span data-en>Author</span></dt><dd><span data-zh>俞锦越</span><span data-en>Jinyue Yu</span></dd></div>
+                </dl>
+                <div class="sk-links">
+                    <div class="sk-row">
+                        <span class="sk-label"><span data-zh>获取技能</span><span data-en>Get skill</span></span>
+                        <a class="lk-track" data-key="agent-reach-gitee" href="https://gitee.com/AiALi7-9-22/ai-agent4research-isbd-ruc#quick-install"><span data-zh>一键安装 · 免翻墙</span><span data-en>Install · no VPN</span><span class="lk-visits" hidden data-key="agent-reach-gitee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></a>
+                        <a class="lk-track" data-key="agent-reach-github" href="https://github.com/DSM-DSM/ai-agent4research-isbd-ruc#quick-install"><span data-zh>一键安装 · 需翻墙</span><span data-en>Install · VPN needed</span><span class="lk-visits" hidden data-key="agent-reach-github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></a>
+                    </div>
+                    <div class="sk-row">
+                        <span class="sk-label"><span data-zh>上游项目</span><span data-en>Upstream</span></span>
+                        <a href="https://github.com/Panniantong/Agent-Reach">Panniantong/Agent-Reach<span class="lk-flag"><span data-zh>需翻墙</span><span data-en>VPN needed</span></span></a>
+                    </div>
+                </div>
+            </article>
+<article class="skill">
+                <div class="card-top">
+                    <h2><span data-zh>网页设计引擎</span><span data-en>Web Design Engine</span><span class="en">html-beautify</span></h2>
+                    <span aria-hidden="true" class="no">06</span>
+                </div>
+                <p class="sk-tagline"><span data-zh>不会写网页，又想要一个不套模板、拿得出手的学术页面？把需求说给它，它自己找设计参考、直接产出能用的网页——你现在看到的这个网站就是它做的。</span><span data-en>Want a polished academic page without writing code? Tell it what you need; it picks a design direction and ships a working page — this very site is its work.</span></p>
+                <p class="sk-example"><span class="ex-tag"><span data-zh>举个例子</span><span data-en>For example</span></span><span data-zh>组会前想给老师看一页「实验进展看板」，自己又不会前端。跟它说清楚要展示什么，它先挑一个合适的设计风格，再生成带图表、能换主题的页面——半天之内就能把链接发出去。</span><span data-en>Before a lab meeting you want a progress dashboard for your advisor, but you don't do frontend. Describe what to show, and it returns a themed page with charts — a shareable link within half a day.</span></p>
+                <dl class="sk-facts">
+                    <div><dt><span data-zh>输入</span><span data-en>Input</span></dt><dd><span data-zh>想要的风格和展示方式，用大白话说就行</span><span data-en>the style and layout you want, in plain words</span></dd></div>
+                    <div><dt><span data-zh>输出</span><span data-en>Output</span></dt><dd><span data-zh>一个能直接打开使用的网页</span><span data-en>a working page, ready to open</span></dd></div>
+                    <div><dt><span data-zh>作者</span><span data-en>Author</span></dt><dd><span data-zh>俞锦越</span><span data-en>Jinyue Yu</span></dd></div>
+                </dl>
+                <div class="sk-links">
+                    <div class="sk-row">
+                        <span class="sk-label"><span data-zh>真实成品</span><span data-en>Live demos</span></span>
+                        <a href="showcase/weekly-report/index.html"><span data-zh>组会周报站</span><span data-en>Weekly Lab Report</span><span class="lk-visits" hidden data-key="weekly-report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></a>
+                        <a href="showcase/skills-briefing/index.html"><span data-zh>AI 技能汇报页</span><span data-en>Skills Briefing</span><span class="lk-visits" hidden data-key="skills-briefing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></a>
+                    </div>
+                    <div class="sk-row">
+                        <span class="sk-label"><span data-zh>获取技能</span><span data-en>Get skill</span></span>
+                        <a class="lk-track" data-key="html-beautify-gitee" href="https://gitee.com/AiALi7-9-22/ai-agent4research-isbd-ruc#quick-install"><span data-zh>一键安装 · 免翻墙</span><span data-en>Install · no VPN</span><span class="lk-visits" hidden data-key="html-beautify-gitee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></a>
+                        <a class="lk-track" data-key="html-beautify-github" href="https://github.com/DSM-DSM/ai-agent4research-isbd-ruc#quick-install"><span data-zh>一键安装 · 需翻墙</span><span data-en>Install · VPN needed</span><span class="lk-visits" hidden data-key="html-beautify-github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></a>
+                    </div>
+                </div>
+            </article>
+        </div>
+        <p class="skill-note"><span data-zh>技能持续蒸馏沉淀 · 预留合作者扩展位——欢迎带着你的场景来共建下一个技能</span><span data-en>Skills keep distilling · contributor slots reserved — bring your scenario and co-build the next one</span></p>
+        <div class="grid-repos">
+            <a class="repo lk-track" data-key="gitee" href="https://gitee.com/AiALi7-9-22/ai-agent4research-isbd-ruc">
+                Gitee
+                <svg aria-hidden="true" viewBox="0 0 12 12">
+                    <path d="M3 9 9 3M4.5 3H9v4.5"/>
+                </svg>
+                <span class="lk-visits" hidden data-key="gitee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span>
+            </a>
+            <a class="repo lk-track" data-key="github" href="https://github.com/DSM-DSM/ai-agent4research-isbd-ruc">
+                GitHub
+                <svg aria-hidden="true" viewBox="0 0 12 12">
+                    <path d="M3 9 9 3M4.5 3H9v4.5"/>
+                </svg>
+                <span class="lk-visits" hidden data-key="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span>
+            </a>
+        </div>
+    </section>
+
+    <div class="sec-head tpl-head">
+        <span class="sec-kicker">Templates</span>
+        <h2 class="sec-title"><span data-zh>HTML 模板库</span><span data-en>HTML Template Library</span></h2>
+        <p class="sec-sub"><span data-zh>五类科研汇报场景 · 主题一键切换 · 双击即用</span><span data-en>Five research-presentation scenarios · one-click theming · works straight from a double-click</span></p>
+        <p class="bridge"><span data-zh>上面那些技能做出来的，就是下面这五套模板。它们是已经跑通的成品：套用的时候只改文字和图片就能用，想换成自己的样子则交给「网页设计引擎」。</span><span data-en>What those skills produce is what you see below. All five templates are working sites: to use one, just swap in your own text and images; to restyle one, hand it to the Web Design Engine.</span></p>
+    </div>
+
+    <main class="grid">
+        <a class="card" href="lecture/slide_deck_template.html">
+            <div class="card-top">
+                <h2><span data-zh>讲演幻灯</span><span data-en>Lecture Slides</span><span class="en">Lecture Slides</span></h2>
+                <span aria-hidden="true" class="no">01</span>
+            </div>
+            <p><span data-zh>给一节课或一场组会准备的幻灯片。它是一张从头滚到尾的长页，不是一页页翻的那种；左边目录跟着滚动自动生成，公式能正常渲染，讲完还能导出 PDF 发给别人。</span><span data-en>Slides for a class or a lab meeting. It's one long page you scroll through rather than flip; the sidebar TOC builds itself as you scroll, formulas render, and you can export a PDF to hand around afterwards.</span></p>
+            <span class="meta"><span data-zh>17 套主题 · 双击即用</span><span data-en>17 themes · double-click ready</span><span class="visits" hidden data-key="lecture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></span>
+            <svg aria-hidden="true" class="arw" viewBox="0 0 12 12">
+                <path d="M2 6h7M6 2.5 9.5 6 6 9.5"/>
+            </svg>
+        </a>
+        <a class="card" href="lab-meeting/index.html">
+            <div class="card-top">
+                <h2><span data-zh>组会汇报</span><span data-en>Lab Meeting</span><span class="en">Lab Meeting</span></h2>
+                <span aria-hidden="true" class="no">02</span>
+            </div>
+            <p><span data-zh>给长期项目记进度用的站点。每周开完组会，往数据文件里添几行记录，网站自己就会更新；总览页有方法转盘和进度时间线，点进去是每周的详情页。</span><span data-en>A site for tracking a long-running project. Add a few lines to the data file after each weekly meeting and it updates itself; the overview has a method carousel and a progress timeline, and each week links to its own detail page.</span></p>
+            <span class="meta"><span data-zh>11 套主题 · 需本地服务器</span><span data-en>11 themes · needs a local server</span><span class="visits" hidden data-key="lab-meeting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></span>
+            <svg aria-hidden="true" class="arw" viewBox="0 0 12 12">
+                <path d="M2 6h7M6 2.5 9.5 6 6 9.5"/>
+            </svg>
+        </a>
+        <a class="card" href="commerical-lecture/index.html">
+            <div class="card-top">
+                <h2><span data-zh>商业演示</span><span data-en>Commercial Lecture</span><span class="en">Commercial Lecture</span></h2>
+                <span aria-hidden="true" class="no">03</span>
+            </div>
+            <p><span data-zh>拿去给合作方和客户看的能力展示页，讲的是你能做什么。开场顺着往下滚，到了正题就能一页页翻，滚轮、键盘和翻页笔都认。</span><span data-en>A capability page for partners and clients. It opens as a scroll, then switches to page-by-page flipping once you reach the content; the wheel, the keyboard and a presentation clicker all work.</span></p>
+            <span class="meta"><span data-zh>7 套主题 · 需本地服务器</span><span data-en>7 themes · needs a local server</span><span class="visits" hidden data-key="commerical-lecture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></span>
+            <svg aria-hidden="true" class="arw" viewBox="0 0 12 12">
+                <path d="M2 6h7M6 2.5 9.5 6 6 9.5"/>
+            </svg>
+        </a>
+        <a class="card" href="paper-explainer/nav/reading_path_template.html">
+            <div class="card-top">
+                <h2><span data-zh>论文精读</span><span data-en>Paper Explainer</span><span class="en">Paper Explainer</span></h2>
+                <span aria-hidden="true" class="no">04</span>
+            </div>
+            <p><span data-zh>把一个研究方向的论文攒成一座精读库。读者从阅读路径进，知道先读哪篇；进去后逐章看详解，遇到不懂的名词查背景词典，最后在知识图谱上看这些论文之间有什么联系。</span><span data-en>Turns the papers in one research direction into a reading library. Readers start from the reading path to see which paper to open first, read chapter-by-chapter walkthroughs, look up unfamiliar terms in the glossary, and see how the papers connect on the knowledge graph.</span></p>
+            <span class="meta"><span data-zh>8 套主题 · 双击即用</span><span data-en>8 themes · double-click ready</span><span class="visits" hidden data-key="paper-explainer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></span>
+            <svg aria-hidden="true" class="arw" viewBox="0 0 12 12">
+                <path d="M2 6h7M6 2.5 9.5 6 6 9.5"/>
+            </svg>
+        </a>
+        <a class="card" href="personal-homepage/index.html">
+            <div class="card-top">
+                <h2><span data-zh>学术主页</span><span data-en>Personal Homepage</span><span class="en">Personal Homepage</span></h2>
+                <span aria-hidden="true" class="no">05</span>
+            </div>
+            <p><span data-zh>老师和研究生放个人信息的学术主页。填上简介、论文和联系方式就能发出去；不好写的地方照着同学科的示例改，中英文可以一键切换。</span><span data-en>A homepage for faculty and grad students to put their details online. Fill in your bio, papers and contact address and it's ready to publish; where you're unsure what to write, edit the sample from your own discipline. Bilingual in one click.</span></p>
+            <span class="meta"><span data-zh>34 套主题 · 双击即用</span><span data-en>34 themes · double-click ready</span><span class="visits" hidden data-key="personal-homepage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span></span>
+            <svg aria-hidden="true" class="arw" viewBox="0 0 12 12">
+                <path d="M2 6h7M6 2.5 9.5 6 6 9.5"/>
+            </svg>
+        </a>
+    </main>
+
+    <div class="grid-repos">
+        <a class="repo lk-track" data-key="gitee" href="https://gitee.com/AiALi7-9-22/ai-agent4research-isbd-ruc">
+            Gitee
+            <svg aria-hidden="true" viewBox="0 0 12 12">
+                <path d="M3 9 9 3M4.5 3H9v4.5"/>
+            </svg>
+            <span class="lk-visits" hidden data-key="gitee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span>
+        </a>
+        <a class="repo lk-track" data-key="github" href="https://github.com/DSM-DSM/ai-agent4research-isbd-ruc">
+            GitHub
+            <svg aria-hidden="true" viewBox="0 0 12 12">
+                <path d="M3 9 9 3M4.5 3H9v4.5"/>
+            </svg>
+            <span class="lk-visits" hidden data-key="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="n"></span></span>
+        </a>
+    </div>
+
+    <section aria-label="规划中的模板" class="road">
+        <span class="road-label"><span data-zh>规划中</span><span data-en>Planned</span></span>
+        <span class="chip"><span data-zh>课程课件</span><span data-en>Courseware</span></span>
+        <span class="chip"><span data-zh>学术海报</span><span data-en>Academic Poster</span></span>
+        <span class="chip"><span data-zh>更多场景 · 按需扩展</span><span data-en>More scenarios · on demand</span></span>
+        <span class="road-note"><span data-zh>新模板将陆续加入本页</span><span data-en>New templates will land here</span></span>
+    </section>
+
+    <section aria-label="入口二维码" class="qrshare" id="qrShare" hidden>
+        <div class="qr-card" id="qrCard"></div>
+        <div class="qr-side">
+            <span class="sec-kicker">Share</span>
+            <h2 class="sec-title"><span data-zh>扫码进入本站</span><span data-en>Scan to visit</span></h2>
+            <p class="sec-sub"><span data-zh>手机相机扫码即可打开。二维码编码的是公网入口，任何网络都能扫；要给站内某个模板生成码，把它的链接粘进来就会重画。</span><span data-en>Point a phone camera at the code to open this site. It encodes the public address, so it scans from any network; paste a template link below and the code redraws for that page.</span></p>
+            <div class="qr-url">
+                <input id="qrUrl" type="url" spellcheck="false" aria-label="二维码链接 / QR target URL">
+                <button class="qr-btn" id="qrCopy" type="button"><span data-zh>复制链接</span><span data-en>Copy link</span></button>
+            </div>
+            <div class="qr-actions">
+                <button class="qr-btn" id="qrDown" type="button"><span data-zh>下载二维码 PNG（720×720 白底，可打印）</span><span data-en>Download QR PNG (720×720, print-ready)</span></button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p class="legal">
+            <span data-zh>© 2026 ai-agent4research-isbd-ruc · 采用非商业署名许可：课程作业、学术汇报等非商业场景可免费使用，请署名并标注出处</span><span data-en>© 2026 ai-agent4research-isbd-ruc · Non-commercial attribution license: free for coursework and academic reporting with attribution</span>
+        </p>
+        <p class="legal">
+            <span data-zh>人大红 #971f30，复刻自学校官方 Beamer 模板 · 原生 HTML / CSS / JS，无任何构建依赖</span><span data-en>RUC red #971f30, after the official Beamer template · vanilla HTML / CSS / JS, zero build dependencies</span>
+        </p>
+    </footer>
+
+</div>
+<script>
+(function () {
+  var d = document.documentElement;
+  var brand = document.querySelector('.nav-brand');
+  if (brand) brand.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  function syncTitle() { try { document.title = window.__A4R_TITLES[d.getAttribute('data-lang') === 'en' ? 'en' : 'zh']; } catch (e) {} }
+  var bl = document.getElementById('pref-lang');
+  if (bl) bl.addEventListener('click', function () {
+    var l = d.getAttribute('data-lang') === 'en' ? 'zh' : 'en';
+    d.setAttribute('data-lang', l); d.setAttribute('lang', l === 'en' ? 'en' : 'zh-CN');
+    try { localStorage.setItem('a4r-lang', l); } catch (e) {}
+    syncTitle();
+  });
+  var bm = document.getElementById('pref-mode');
+  if (bm) bm.addEventListener('click', function () {
+    var m = d.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+    d.setAttribute('data-mode', m);
+    try { localStorage.setItem('a4r-mode', m); } catch (e) {}
+  });
+})();
+/* 访问量：徽章随首帧立即渲染（占位 "—"），数字待 NAS cron 统计的 visit_counts.json
+   返回后原地填充——不再等请求回来才弹出，导航栏不会晚出现一拍；
+   file:// 双击或本地无数据时 fetch 失败 → 届时再藏起徽章，不打扰页面 */
+(function () {
+  fetch('visit_counts.json', { cache: 'no-store' }).then(function (r) {
+    return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status));
+  }).then(function (d) {
+    if (!d) return;
+    if (typeof d.total === 'number') {
+      var t = document.getElementById('visitTotal');
+      if (t) t.textContent = d.total.toLocaleString();
+    }
+    var m = d.pages || {};
+    if (d.clicks) Object.keys(d.clicks).forEach(function (k) { m[k] = d.clicks[k]; });
+    if (m) {
+      document.querySelectorAll('.meta .visits[data-key], .lk-visits[data-key]').forEach(function (v) {
+        var n = m[v.getAttribute('data-key')];
+        var el = v.querySelector('.n');
+        if (typeof n === 'number' && el) { el.textContent = n.toLocaleString(); v.hidden = false; }
+      });
+    }
+  }).catch(function () { /* 无数据（file:// 等）：藏起徽章占位 */ var pv = document.getElementById('prefVisits'); if (pv) pv.hidden = true; });
+  /* 点击计数 beacon：点「一键安装」等获取链接时发一个站内 404 请求落 nginx 日志，
+     统计脚本把 /vk/<key> 计为一次点击（零后端）；keepalive 保证跳转时仍发出 */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a.lk-track') : null;
+    if (a && a.dataset.key) {
+      try { fetch('vk/' + a.dataset.key, { mode: 'no-cors', keepalive: true }).catch(function () {}); } catch (err) {}
+    }
+  });
+})();
+</script>
+<script src="qrcode.js"></script>
+<script>
+/* 入口二维码：qrcode-generator@1.4.4（MIT，随站自带 qrcode.js，零外网依赖）。
+   默认编码公网入口 https://ruc-yjy.site —— 任何网络可扫、可打印；
+   在本站域名下打开时自动改用当前地址。库缺失时整块保持隐藏，不影响页面。 */
+(function () {
+  var PUB = 'https://ruc-yjy.site';
+  var sec = document.getElementById('qrShare');
+  if (!sec || typeof window.qrcode !== 'function') return;
+  var box = document.getElementById('qrCard');
+  var input = document.getElementById('qrUrl');
+  var lastSvg = '';
+
+  function target() {
+    return location.hostname === 'ruc-yjy.site' ? location.origin : PUB;
+  }
+
+  function render() {
+    var url = (input.value || '').trim() || target();
+    try {
+      var qr = window.qrcode(0, 'M');
+      qr.addData(url);
+      qr.make();
+      lastSvg = qr.createSvgTag(6, 4);
+      box.innerHTML = lastSvg;
+      sec.hidden = false;
+    } catch (e) { sec.hidden = true; }
+  }
+
+  input.value = target();
+  input.addEventListener('change', render);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') input.blur();
+  });
+
+  document.getElementById('qrCopy').addEventListener('click', function () {
+    var url = (input.value || '').trim() || target();
+    var fallback = function () {
+      var t = document.createElement('textarea');
+      t.value = url;
+      document.body.appendChild(t);
+      t.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).catch(fallback);
+    } else { fallback(); }
+  });
+
+  /* 打印图：SVG → data URL → 720×720 白底 canvas → PNG 下载 */
+  document.getElementById('qrDown').addEventListener('click', function () {
+    if (!lastSvg) return;
+    var svg = lastSvg.indexOf('xmlns') < 0
+      ? lastSvg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ') : lastSvg;
+    var img = new Image();
+    img.onload = function () {
+      var c = document.createElement('canvas');
+      c.width = c.height = 720;
+      var x = c.getContext('2d');
+      x.fillStyle = '#fff';
+      x.fillRect(0, 0, 720, 720);
+      x.drawImage(img, 0, 0, 720, 720);
+      try {
+        var host = (input.value || target()).replace(/^[a-z]+:\/\//i, '').split('/')[0];
+        var a = document.createElement('a');
+        a.href = c.toDataURL('image/png');
+        a.download = (host.replace(/[^a-z0-9.-]/gi, '-') || 'qrcode') + '-qrcode.png';
+        a.click();
+      } catch (e) {}
+    };
+    img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
+  });
+
+  render();
+})();
+</script>
+<script>
+/* 导航栏分享：面板内二维码（复用 qrcode.js，扫码打开本站）+ 复制链接。
+   面板随按钮开合，点面板外 / Esc 关闭；qrcode.js 缺失时二维码区隐藏，其余功能照常。 */
+(function () {
+  var PUB = 'https://ruc-yjy.site';
+  var btn = document.getElementById('pref-share');
+  var pop = document.getElementById('sharePop');
+  if (!btn || !pop) return;
+  var qrImg = document.getElementById('shareQrImg');
+  var dlBtn = document.getElementById('shareQrDl');
+
+  function target() {
+    return (location.hostname === 'ruc-yjy.site' ? location.origin : PUB) + '/';
+  }
+  var svg = '';
+  function drawQr() {
+    if (svg || typeof window.qrcode !== 'function') return;
+    try {
+      var q = window.qrcode(0, 'M');
+      q.addData(target());
+      q.make();
+      svg = q.createSvgTag(5, 4);
+      qrImg.innerHTML = svg;
+    } catch (e) { svg = ''; }
+  }
+  if (typeof window.qrcode !== 'function') {
+    var qa = qrImg.closest('.share-qr');
+    if (qa) qa.style.display = 'none';
+  }
+
+  function openPop(open) {
+    pop.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) drawQr();
+  }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    openPop(pop.hidden);
+  });
+  document.addEventListener('click', function (e) {
+    if (!pop.hidden && !pop.contains(e.target) && e.target !== btn) openPop(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !pop.hidden) { openPop(false); btn.focus(); }
+  });
+
+  /* 复制链接：剪贴板 API + execCommand 降级，按钮短暂显示"已复制" */
+  var copyBtn = document.getElementById('shareCopy');
+  var zh = copyBtn.querySelector('[data-zh]'), en = copyBtn.querySelector('[data-en]');
+  var zhTxt = zh.textContent, enTxt = en.textContent, tId = null;
+  copyBtn.addEventListener('click', function () {
+    var url = target();
+    var feedback = function () {
+      zh.textContent = '已复制 ✓';
+      en.textContent = 'Copied ✓';
+      clearTimeout(tId);
+      tId = setTimeout(function () { zh.textContent = zhTxt; en.textContent = enTxt; }, 1600);
+    };
+    var fallback = function () {
+      var t = document.createElement('textarea');
+      t.value = url;
+      document.body.appendChild(t);
+      t.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t);
+      feedback();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(feedback, fallback);
+    } else { fallback(); }
+  });
+
+  /* 下载二维码 PNG：与页底二维码区同规格（720×720 白底） */
+  dlBtn.addEventListener('click', function () {
+    if (!svg) return;
+    var s = svg.indexOf('xmlns') < 0
+      ? svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ') : svg;
+    var img = new Image();
+    img.onload = function () {
+      var c = document.createElement('canvas');
+      c.width = c.height = 720;
+      var x = c.getContext('2d');
+      x.fillStyle = '#fff';
+      x.fillRect(0, 0, 720, 720);
+      x.drawImage(img, 0, 0, 720, 720);
+      try {
+        var a = document.createElement('a');
+        a.href = c.toDataURL('image/png');
+        a.download = 'ruc-yjy-site-qrcode.png';
+        a.click();
+      } catch (e) {}
+    };
+    img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(s)));
+  });
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4c5536bc4f8d4dc4875257aec2d32936","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+
