@@ -83,21 +83,21 @@ API 原始记录：HTTP 200 共 6 行，非 200 共 0 行；逐次重试和 toke
 
 | 缺陷 | 对照 | 本机报告相对链接 | 帧数 |
 |:---:|:---:|:---:|:---:|
-| lowrank | before | [lowrank_before.gif](demo/lowrank_before.gif) | 8 |
-| lowrank | after_llm | [lowrank_after_llm.gif](demo/lowrank_after_llm.gif) | 8 |
-| lowrank | after_llm_deepseek | [lowrank_after_llm_deepseek.gif](demo/lowrank_after_llm_deepseek.gif) | 8 |
-| lowrank | after_random | [lowrank_after_random.gif](demo/lowrank_after_random.gif) | 8 |
-| lowrank | after_oracle | [lowrank_after_oracle.gif](demo/lowrank_after_oracle.gif) | 8 |
-| prune | before | [prune_before.gif](demo/prune_before.gif) | 8 |
-| prune | after_llm | [prune_after_llm.gif](demo/prune_after_llm.gif) | 8 |
-| prune | after_llm_deepseek | [prune_after_llm_deepseek.gif](demo/prune_after_llm_deepseek.gif) | 8 |
-| prune | after_random | [prune_after_random.gif](demo/prune_after_random.gif) | 8 |
-| prune | after_oracle | [prune_after_oracle.gif](demo/prune_after_oracle.gif) | 8 |
-| gn_scale | before | [gn_scale_before.gif](demo/gn_scale_before.gif) | 8 |
-| gn_scale | after_llm | [gn_scale_after_llm.gif](demo/gn_scale_after_llm.gif) | 8 |
-| gn_scale | after_llm_deepseek | [gn_scale_after_llm_deepseek.gif](demo/gn_scale_after_llm_deepseek.gif) | 8 |
-| gn_scale | after_random | [gn_scale_after_random.gif](demo/gn_scale_after_random.gif) | 8 |
-| gn_scale | after_oracle | [gn_scale_after_oracle.gif](demo/gn_scale_after_oracle.gif) | 8 |
+| lowrank | before | [lowrank_before.gif](../demo/lowrank_before.gif) | 8 |
+| lowrank | after_llm | [lowrank_after_llm.gif](../demo/lowrank_after_llm.gif) | 8 |
+| lowrank | after_llm_deepseek | [lowrank_after_llm_deepseek.gif](../demo/lowrank_after_llm_deepseek.gif) | 8 |
+| lowrank | after_random | [lowrank_after_random.gif](../demo/lowrank_after_random.gif) | 8 |
+| lowrank | after_oracle | [lowrank_after_oracle.gif](../demo/lowrank_after_oracle.gif) | 8 |
+| prune | before | [prune_before.gif](../demo/prune_before.gif) | 8 |
+| prune | after_llm | [prune_after_llm.gif](../demo/prune_after_llm.gif) | 8 |
+| prune | after_llm_deepseek | [prune_after_llm_deepseek.gif](../demo/prune_after_llm_deepseek.gif) | 8 |
+| prune | after_random | [prune_after_random.gif](../demo/prune_after_random.gif) | 8 |
+| prune | after_oracle | [prune_after_oracle.gif](../demo/prune_after_oracle.gif) | 8 |
+| gn_scale | before | [gn_scale_before.gif](../demo/gn_scale_before.gif) | 8 |
+| gn_scale | after_llm | [gn_scale_after_llm.gif](../demo/gn_scale_after_llm.gif) | 8 |
+| gn_scale | after_llm_deepseek | [gn_scale_after_llm_deepseek.gif](../demo/gn_scale_after_llm_deepseek.gif) | 8 |
+| gn_scale | after_random | [gn_scale_after_random.gif](../demo/gn_scale_after_random.gif) | 8 |
+| gn_scale | after_oracle | [gn_scale_after_oracle.gif](../demo/gn_scale_after_oracle.gif) | 8 |
 
 四动作固定条件种子：walk=3、run=7、jump=11、teleport=13；每个模型状态看到完全相同的四帧输入。逐文件路径见 `demo/video_manifest.csv`。
 

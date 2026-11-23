@@ -690,7 +690,7 @@
         <tr><td>强化学习训练五亿步</td><td>5 亿步</td><td>25.3</td></tr>
         <tr class="row-pos"><td>语言模型直接写权重</td><td><strong>0</strong></td><td><strong>517.4</strong></td></tr>
     </table>
-    <div class="fig-block"><a class="fig-zoom" href="figs/exp5_minatar.png" target="_blank" title="点击查看原图（exp5_minatar.png）"><img src="figs/exp5_minatar.png" alt="原报告 Experiment 5 的页面截图：同一套提示词让模型从零写出三个游戏的权重，Breakout 拿到 517.4 分，而同尺寸的强化学习基线是 15.8 与 25.3。" style="max-width:760px;"></a><div class="fig-cap">图 1　原报告 Experiment 5 的页面截图：同一套提示词让模型从零写出三个游戏的权重，Breakout 拿到 517.4 分，而同尺寸的强化学习基线是 15.8 与 25.3。</div></div>
+    <div class="fig-block"><a class="fig-zoom" href="../figs/exp5_minatar.png" target="_blank" title="点击查看原图（exp5_minatar.png）"><img src="../figs/exp5_minatar.png" alt="原报告 Experiment 5 的页面截图：同一套提示词让模型从零写出三个游戏的权重，Breakout 拿到 517.4 分，而同尺寸的强化学习基线是 15.8 与 25.3。" style="max-width:760px;"></a><div class="fig-cap">图 1　原报告 Experiment 5 的页面截图：同一套提示词让模型从零写出三个游戏的权重，Breakout 拿到 517.4 分，而同尺寸的强化学习基线是 15.8 与 25.3。</div></div>
     <ul class="pts">
         <li>写权重时，模型只看得到网络结构和游戏源码，看不到任何一局结果，也没有梯度。</li>
         <li>网络很小：600 维输入、两个 32 单元隐层、6 个输出，共 20,486 个参数。</li>
@@ -722,7 +722,7 @@
         <tr><td>前向预算</td><td>允许先跑若干局再改权重</td><td>跑 50 次时能打赢同尺寸、训了两千万步的基线</td></tr>
         <tr><td>权重分析</td><td>把微调前后的权重差交给模型读</td><td>读出了与任务相关的结构</td></tr>
     </table>
-    <div class="fig-block"><a class="fig-zoom" href="figs/exp1_games.png" target="_blank" title="点击查看原图（exp1_games.png）"><img src="figs/exp1_games.png" alt="原报告 Experiment 1 的三栏截图：同一个权重空间接口既能用来读（判断网络是在哪个游戏上训的）、也能用来修（贿赂一次成功率从 0 到 100%）、还能用来改（数学正确率从 7.9% 到 48.1%）。" style="max-width:760px;"></a><div class="fig-cap">图 2　原报告 Experiment 1 的三栏截图：同一个权重空间接口既能用来读（判断网络是在哪个游戏上训的）、也能用来修（贿赂一次成功率从 0 到 100%）、还能用来改（数学正确率从 7.9% 到 48.1%）。</div></div>
+    <div class="fig-block"><a class="fig-zoom" href="../figs/exp1_games.png" target="_blank" title="点击查看原图（exp1_games.png）"><img src="../figs/exp1_games.png" alt="原报告 Experiment 1 的三栏截图：同一个权重空间接口既能用来读（判断网络是在哪个游戏上训的）、也能用来修（贿赂一次成功率从 0 到 100%）、还能用来改（数学正确率从 7.9% 到 48.1%）。" style="max-width:760px;"></a><div class="fig-cap">图 2　原报告 Experiment 1 的三栏截图：同一个权重空间接口既能用来读（判断网络是在哪个游戏上训的）、也能用来修（贿赂一次成功率从 0 到 100%）、还能用来改（数学正确率从 7.9% 到 48.1%）。</div></div>
     <ul class="pts">
         <li><strong>同一种能力，在不同任务上差别极大</strong>。关键不在「会不会写数字」，而在任务本身的结构。</li>
         <li>那份报告公开后一个多月内出现了上百个复现，但没有一条明确复现出 517.4。</li>
@@ -870,7 +870,7 @@
 <div class="slide">
     <h3><b>3.5</b>　整个过程压成一张图<span class="q">50 轮的脉络能不能一眼看清？</span></h3>
     <div class="fig-block">
-        <img src="figs/fig_wsp_map_nature.png" alt="50 轮思路脉络图（紧凑版）">
+        <img src="../figs/fig_wsp_map_nature.png" alt="50 轮思路脉络图（紧凑版）">
         <div class="fig-cap">图 3　50 次前向预算下的权重生成脉络（紧凑版）。上排是主链，分数为该轮 200 局读数；中排是同一容量下的逐项消融；下排是三条结论。</div>
     </div>
     <ul class="pts">
@@ -980,8 +980,8 @@
         <tr class="row-neg"><td>真实图像</td><td>—</td><td>—</td><td>胜率 2/10</td><td>—</td><td>基本失败</td></tr>
         <tr class="row-pos"><td>视频生成</td><td>0.0403</td><td>0.0403</td><td><strong>0.00758</strong></td><td>0.00758</td><td>完全修好</td></tr>
     </table>
-    <div class="fig-block fig-tall"><a class="fig-zoom" href="figs/fig_video_contact.png" target="_blank" title="点击查看原图（fig_video_contact.png）"><img src="figs/fig_video_contact.png" alt="视频生成模型修复前后的逐帧对比，2 行 6 列：walk / run / jump / teleport 四个动作各占三格一组——左为原始模型，中为把某层缩放系数改小十倍之后，右为把权重交给模型诊断再改回来。中格整片发灰是图像生成崩坏的典型形态，右格与左格肉眼已难以区分。"></a><div class="fig-cap">图 5　视频生成模型修复前后的逐帧对比，2 行 6 列：walk / run / jump / teleport 四个动作各占三格一组——左为原始模型，中为把某层缩放系数改小十倍之后，右为把权重交给模型诊断再改回来。中格整片发灰是图像生成崩坏的典型形态，右格与左格肉眼已难以区分。</div></div>
-    <div class="fig-block"><a class="fig-zoom" href="figs/fig_gauss_boundary.png" target="_blank" title="点击查看原图（fig_gauss_boundary.png）"><img src="figs/fig_gauss_boundary.png" alt="四格横排（ρ = 0.30，seed 43，边界现场重算）：①干净训练；②污染训练——狗整团被划进「猫」（dog_fp 0.4600 → 0.9920，acc_hard 0.8845 → 0.7500）；③LLM 手术——dog_fp 只拉回 0.8080，只补回这处伤害的 34.6%（(0.9920 − 0.8080)/(0.9920 − 0.4600)）；④oracle——权重精确还原（‖ΔW‖ = 0.000000），边界与①重合。A5 权重未留档：③底色为实算 A1、红虚线为实算 A0，而③面板下方横带里的 acc_hard 0.7970 / dog_fp 0.8080 才是 A5 的实测值。"></a><div class="fig-cap">图 6　四格横排（ρ = 0.30，seed 43，边界现场重算）：①<strong>干净训练</strong>；②<strong>污染训练</strong>——狗整团被划进「猫」（dog_fp 0.4600 → 0.9920，acc_hard 0.8845 → 0.7500）；③<strong>LLM 手术</strong>——dog_fp 只拉回 0.8080，<strong>只补回这处伤害的 34.6%</strong>（(0.9920 − 0.8080)/(0.9920 − 0.4600)）；④<strong>oracle</strong>——权重精确还原（‖ΔW‖ = 0.000000），边界与①重合。A5 权重未留档：③底色为实算 A1、红虚线为实算 A0，而<strong>③面板下方横带里的 acc_hard 0.7970 / dog_fp 0.8080 才是 A5 的实测值</strong>。</div></div>
+    <div class="fig-block fig-tall"><a class="fig-zoom" href="../figs/fig_video_contact.png" target="_blank" title="点击查看原图（fig_video_contact.png）"><img src="../figs/fig_video_contact.png" alt="视频生成模型修复前后的逐帧对比，2 行 6 列：walk / run / jump / teleport 四个动作各占三格一组——左为原始模型，中为把某层缩放系数改小十倍之后，右为把权重交给模型诊断再改回来。中格整片发灰是图像生成崩坏的典型形态，右格与左格肉眼已难以区分。"></a><div class="fig-cap">图 5　视频生成模型修复前后的逐帧对比，2 行 6 列：walk / run / jump / teleport 四个动作各占三格一组——左为原始模型，中为把某层缩放系数改小十倍之后，右为把权重交给模型诊断再改回来。中格整片发灰是图像生成崩坏的典型形态，右格与左格肉眼已难以区分。</div></div>
+    <div class="fig-block"><a class="fig-zoom" href="../figs/fig_gauss_boundary.png" target="_blank" title="点击查看原图（fig_gauss_boundary.png）"><img src="../figs/fig_gauss_boundary.png" alt="四格横排（ρ = 0.30，seed 43，边界现场重算）：①干净训练；②污染训练——狗整团被划进「猫」（dog_fp 0.4600 → 0.9920，acc_hard 0.8845 → 0.7500）；③LLM 手术——dog_fp 只拉回 0.8080，只补回这处伤害的 34.6%（(0.9920 − 0.8080)/(0.9920 − 0.4600)）；④oracle——权重精确还原（‖ΔW‖ = 0.000000），边界与①重合。A5 权重未留档：③底色为实算 A1、红虚线为实算 A0，而③面板下方横带里的 acc_hard 0.7970 / dog_fp 0.8080 才是 A5 的实测值。"></a><div class="fig-cap">图 6　四格横排（ρ = 0.30，seed 43，边界现场重算）：①<strong>干净训练</strong>；②<strong>污染训练</strong>——狗整团被划进「猫」（dog_fp 0.4600 → 0.9920，acc_hard 0.8845 → 0.7500）；③<strong>LLM 手术</strong>——dog_fp 只拉回 0.8080，<strong>只补回这处伤害的 34.6%</strong>（(0.9920 − 0.8080)/(0.9920 − 0.4600)）；④<strong>oracle</strong>——权重精确还原（‖ΔW‖ = 0.000000），边界与①重合。A5 权重未留档：③底色为实算 A1、红虚线为实算 A0，而<strong>③面板下方横带里的 acc_hard 0.7970 / dog_fp 0.8080 才是 A5 的实测值</strong>。</div></div>
     <ul class="pts">
         <li><strong>视频那一格最干净</strong>：损坏时误差 0.0403，什么都不做还是 0.0403，随机改也是 0.0403，而模型诊断后改到 0.00758——与「知道答案」的结果完全相同。</li>
         <li><strong>二维那一格暴露了本质</strong>：模型确实找对了症状，压掉了一条响应，分数动了一点；但它改的方向与真正需要减掉的方向<strong>几乎不相关</strong>，有一次还用力过猛把模型打坏了。</li>
@@ -993,9 +993,9 @@
 <div class="slide">
     <h3><b>4.3</b>　三张图看清三次诊断<span class="q">一次成功、两次失败，差别究竟落在哪一步？</span></h3>
     <div class="fig-lead">MNIST：方向对了，准确率还是随机</div>
-    <div class="fig-block"><a class="fig-zoom" href="figs/fig_mnist_pairs.png" target="_blank" title="点击查看原图（fig_mnist_pairs.png）"><img src="figs/fig_mnist_pairs.png" alt="MNIST 三对数字（0v1 / 3v8 / 6v9，各 6 行现算）的 LLM 均值 0.4949 / 0.6802 / 0.6206，随机线 0.4949 / 0.5066 / 0.4893：0v1 与随机重合，另两对高于随机但仍低于监督基线（最近类均值 0.9864 / 0.8810 / 0.9668，逻辑回归 0.9965 / 0.9524 / 0.9913）。下排十类：方向余弦 0.8792，准确率仅 0.4989。"></a><div class="fig-cap">图 7　MNIST 三对数字（0v1 / 3v8 / 6v9，各 6 行现算）的 LLM 均值 0.4949 / 0.6802 / 0.6206，随机线 0.4949 / 0.5066 / 0.4893：<strong>0v1 与随机重合</strong>，另两对<strong>高于随机但仍低于监督基线</strong>（最近类均值 0.9864 / 0.8810 / 0.9668，逻辑回归 0.9965 / 0.9524 / 0.9913）。下排十类：方向余弦 0.8792，准确率仅 0.4989。</div></div>
+    <div class="fig-block"><a class="fig-zoom" href="../figs/fig_mnist_pairs.png" target="_blank" title="点击查看原图（fig_mnist_pairs.png）"><img src="../figs/fig_mnist_pairs.png" alt="MNIST 三对数字（0v1 / 3v8 / 6v9，各 6 行现算）的 LLM 均值 0.4949 / 0.6802 / 0.6206，随机线 0.4949 / 0.5066 / 0.4893：0v1 与随机重合，另两对高于随机但仍低于监督基线（最近类均值 0.9864 / 0.8810 / 0.9668，逻辑回归 0.9965 / 0.9524 / 0.9913）。下排十类：方向余弦 0.8792，准确率仅 0.4989。"></a><div class="fig-cap">图 7　MNIST 三对数字（0v1 / 3v8 / 6v9，各 6 行现算）的 LLM 均值 0.4949 / 0.6802 / 0.6206，随机线 0.4949 / 0.5066 / 0.4893：<strong>0v1 与随机重合</strong>，另两对<strong>高于随机但仍低于监督基线</strong>（最近类均值 0.9864 / 0.8810 / 0.9668，逻辑回归 0.9965 / 0.9524 / 0.9913）。下排十类：方向余弦 0.8792，准确率仅 0.4989。</div></div>
     <div class="fig-lead">视频生成：坏得干净，也修得干净</div>
-    <div class="fig-block"><a class="fig-zoom" href="figs/fig_video_repair.png" target="_blank" title="点击查看原图（fig_video_repair.png）"><img src="figs/fig_video_repair.png" alt="视频生成（GN 增益 × 0.1）的 MSE：clean 0.007581 / damaged 0.040315 / 随机 0.040325 / LLM 0.007581 / oracle 0.007581；SSIM 0.9229 / 0.2515 / 0.2515 / 0.9229 / 0.9229。LLM 修后与 clean 只差 4e-10。"></a><div class="fig-cap">图 8　视频生成（GN 增益 × 0.1）的 MSE：clean 0.007581 / damaged 0.040315 / 随机 0.040325 / <strong>LLM 0.007581</strong> / oracle 0.007581；SSIM 0.9229 / 0.2515 / 0.2515 / 0.9229 / 0.9229。<strong>LLM 修后与 clean 只差 4e-10</strong>。</div></div>
+    <div class="fig-block"><a class="fig-zoom" href="../figs/fig_video_repair.png" target="_blank" title="点击查看原图（fig_video_repair.png）"><img src="../figs/fig_video_repair.png" alt="视频生成（GN 增益 × 0.1）的 MSE：clean 0.007581 / damaged 0.040315 / 随机 0.040325 / LLM 0.007581 / oracle 0.007581；SSIM 0.9229 / 0.2515 / 0.2515 / 0.9229 / 0.9229。LLM 修后与 clean 只差 4e-10。"></a><div class="fig-cap">图 8　视频生成（GN 增益 × 0.1）的 MSE：clean 0.007581 / damaged 0.040315 / 随机 0.040325 / <strong>LLM 0.007581</strong> / oracle 0.007581；SSIM 0.9229 / 0.2515 / 0.2515 / 0.9229 / 0.9229。<strong>LLM 修后与 clean 只差 4e-10</strong>。</div></div>
 </div>
 
 <div class="slide">
