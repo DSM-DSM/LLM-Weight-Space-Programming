@@ -640,6 +640,35 @@
         pointer-events: none;
         z-index: 0;
     }
+    /* ===== 2026-11-24 第二轮改动②：3.1 的八条信息改成小组件卡片 =====
+       4 列 × 2 行的自适应网格；每卡 = 加粗小标签 + 一句短语（数字照抄会话初始任务书原文）。
+       浅底 + 细边框 + 圆角 + 小内边距，文字垂直居中；窄屏（<900px）自动降成 2 列。
+       纯 CSS，不引外部样式表、图标库或 CDN，风格与 key-box / warn-box / success-box 一致。 */
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px 10px;
+        margin: 10px 0 6px;
+    }
+    .info-card {
+        background: #fdf6f7;
+        border: 1px solid #e8d8da;
+        border-radius: 6px;
+        padding: 6px 9px;
+        font-size: 0.9em;
+        line-height: 1.45;
+        color: #3f3335;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .info-card b { display: block; color: #971f30; font-size: 0.98em; margin-bottom: 2px; }
+    /* 3.4 的三个小块并排时用 3 列 */
+    .info-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 900px) {
+        .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .info-grid.cols-3 { grid-template-columns: minmax(0, 1fr); }
+    }
 </style>
 </head>
 <body data-default-theme="14" data-asset-prefix="">
@@ -698,23 +727,8 @@
     <div class="success-box"><strong>这就是本报告要复现的对象：</strong>不是「模型能不能写出像权重的数字」，而是「写出来的权重能不能真的把游戏打好」。</div>
 </div>
 
-<div class="slide" id="s1b">
-    <h3><b>1.2</b>　计算问题与开销<span class="q">这件事到底要花多少算力，钱和时间花在哪三处？</span></h3>
-    <div class="key-box"><strong>一句话问题：</strong>在前向预算之内（允许模型先跑若干局、看统计结果再改权重），用大语言模型直接构造网络权重，替代一亿步梯度训练。</div>
-    <table>
-        <tr><th>开销项</th><th>规模</th><th>说明</th></tr>
-        <tr><td>评测开销</td><td>每次读数 200 局；终评 1,000 局</td><td>1,000 局终评在 CPU 上约 60–350 秒</td></tr>
-        <tr><td>模型前向轮次</td><td>50 轮 × 200 局 = 10,000 局经验</td><td>对照 PPO 每臂一亿步，经验量差四个数量级</td></tr>
-        <tr><td>PPO 基线训练</td><td>每臂一亿步</td><td>rollout 推理搬 CPU 后 1,341 → 5,460 步/秒 = 4.07 倍</td></tr>
-    </table>
-    <ul class="pts">
-        <li>整个流程<strong>没有反向传播、没有梯度累积、没有优化器状态</strong>；算力主要花在「跑对局读数」和「模型读写权重」两件事上。</li>
-        <li>最该记住的对比是经验量：一万局 对 一亿步。分数却更高，这是这条路线反常识的地方。</li>
-    </ul>
-</div>
-
 <div class="slide" id="s2">
-    <h3><b>1.3</b>　那篇报告还试了哪些事<span class="q">这只是个单点结论，还是一类通用方法？</span></h3>
+    <h3><b>1.2</b>　那篇报告还试了哪些事<span class="q">这只是个单点结论，还是一类通用方法？</span></h3>
     <div class="key-box"><strong>核心信息：</strong>它并不是只做了一局游戏，而是把「直接读写权重」当成通用手段，在好几个完全不同的任务上各试了一遍，结论很不一致——有的漂亮，有的干脆失败。</div>
     <table>
         <tr><th>实验</th><th>做了什么</th><th>结果</th></tr>
@@ -731,7 +745,7 @@
 </div>
 
 <div class="slide" id="s3">
-    <h3><b>1.4</b>　这件事有什么用<span class="q">就算能写出小网络权重，它对实际工作有什么价值？</span></h3>
+    <h3><b>1.3</b>　这件事有什么用<span class="q">就算能写出小网络权重，它对实际工作有什么价值？</span></h3>
     <div class="key-box"><strong>核心信息：</strong>这项技术的落点不在「替代训练」，而在<strong>把权重当成可读可写的数据</strong>。一旦权重能被读懂，很多原本只能靠重训解决的问题就有了新解法。</div>
     <table>
         <tr><th>方向</th><th>要解决的问题</th><th>为什么可行</th></tr>
@@ -790,28 +804,27 @@
 
 <div class="slide" id="s6">
     <h3><b>3.1</b>　会话的起点：初始给了模型什么<span class="q">模型动手改权重之前，任务书里先写死了什么？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>这一章是一个真实会话，起点是一份<strong>一次性给全的任务书</strong>：任务定位、网络与输入、评测口径、起点、构造自由度、每轮必写的六项、七项反馈、硬纪律。<strong>唯独没有给任何一局的分数</strong>——分数只能靠它自己跑出来。</div>
-    <ul class="pts">
-        <li><strong>任务定位：</strong>这是一次<strong>预算消融</strong>，不是容量实验——同样的 32 单元结构，前向预算从 10 次扩到 50 次（每次 200 局），问的是能不能突破已有的 <strong>7.918</strong>。</li>
-        <li><strong>网络与输入：</strong>600→32→32→6，隐层 tanh，<strong>20,486 个参数</strong>（任务书要求脚本打印实测值核对）；输入是 code/encode6.py 的 encode()，600 维语义输入。</li>
-        <li><strong>评测口径：</strong>50 次前向、每次 200 局；env.seed(1000+k)、sticky 0.1、单局上限 10,000 步、动作从 softmax 采样。</li>
-        <li><strong>起点：</strong>从 w6c 的最优配置出发（K=1.0、无对冲），不重新发明；32 单元装不下上升相四族（需 75 个），所以<strong>不要求</strong>做上升相，只把下降相与挡板控制做到最好。</li>
-        <li><strong>构造自由度：</strong>允许构造乘积项——u = 方向 + 帧数、v = 方向 − 帧数，32 单元做差平方是可行的；自证要求 h2 对落点列的线性 R² &gt; 0.5。</li>
-        <li><strong>每轮必写的六项：</strong>before、after、noise_band、diagnosis、change、separable（改动幅度是否超过噪声带一半）。</li>
-        <li><strong>每轮七项反馈：</strong>平均得分与 sd、步数分布、六动作频率、球在挡板左 / 对齐 / 右时的动作分布、掉球列分布、挡板列停留占比、落点误差五档。</li>
-        <li><strong>硬纪律：</strong>不训练、不梯度、不随机搜索；不改 encode6.py 与既有 npz；前向严格 ≤ 50 次且逐次留痕；若 50 轮后仍未突破 7.918，必须如实报告。</li>
-    </ul>
-    <div class="lead-in">初始任务书（会话初始提示词）全文见仓库 breakout-minatar\results\w32b_initial_task.md。</div>
-    <div class="success-box"><strong>拿到这份任务书之后：</strong>模型按它执行，R0 只读载入 w6c 权重，基线 200 局读 <strong>7.70 分</strong>（低于手工控制律 11.04），此后逐轮修改权重。</div>
+    <div class="key-box"><strong>核心信息：</strong>这一章的会话主角是 <strong>600→128→128→6（94,214 参数）</strong>，起点是一份一次性给全的任务书：八条信息写死了做什么、怎么量、怎么记，<strong>唯独没给任何一局的分数</strong>。</div>
+    <div class="info-grid">
+        <div class="info-card"><b>① 任务定位</b>补全 w128 缺的三处构造（相位例外、方向墙修正、回弹族接线），看 128 单元能否超过 96 单元的 287.894</div>
+        <div class="info-card"><b>② 诊断起点</b>w128 只有 58.593，三条原因都是构造缺失不是容量：缺相位例外 −183.445、缺方向墙修正 −214.900、回弹族建了没接进输出层</div>
+        <div class="info-card"><b>③ 网络与输入</b>600→128→128→6，94,214 参数</div>
+        <div class="info-card"><b>④ 评测口径</b>50 次前向 × 每次 200 局，seed 1000+k，sticky 0.1，上限 10,000 步，噪声带按当轮分数现场估计</div>
+        <div class="info-card"><b>⑤ 逐轮记录</b>六项 before / after / noise_band / diagnosis / change / separable，另加第八项触顶统计</div>
+        <div class="info-card"><b>⑥ 自证四项</b>落点 R² &gt; 0.5、回弹 R² &gt; 0.4、w3 回弹 L1 &gt; 0、一致率 &gt; 0.9</div>
+        <div class="info-card"><b>⑦ 单元分配建议</b>下降相 40 + 挡板 9 + 方向 2 + 相位 1 + 上升相 24 + 回弹 12 + 判别 9 + 常数 1</div>
+        <div class="info-card"><b>⑧ 硬纪律</b>不训练不梯度不搜索、不改既有 npz 与 encode6.py、前向 ≤ 50 次留痕、没超过 287.894 如实报</div>
+    </div>
+    <div class="lead-in">八条逐字取自该会话的初始任务书（results\w128b_initial_task.md 原文）。</div>
 </div>
 
 <div class="slide">
     <h3><b>3.2</b>　50 轮完整轨迹<span class="q">50 轮前向，分数是一步步涨上去的吗？</span></h3>
-    <div class="fig-block"><a class="fig-zoom" href="../figs/fig_w32b_50rounds.png" target="_blank" title="点击查看原图（fig_w32b_50rounds.png）"><img src="../figs/fig_w32b_50rounds.png" alt="50 轮前向的得分轨迹。横轴 = 前向轮次（0–49），纵轴 = 该轮 200 局平均得分，标注 = 该轮的主要修改；虚线为末段 16 次重复读数的均值 119.6。数据读自 results/w32b_rounds.json，图由 code/make_fig_line_chart.py 生成（同数据重跑字节级一致）。"></a><div class="fig-cap">图 3　50 轮前向的得分轨迹。横轴 = 前向轮次（0–49），纵轴 = 该轮 200 局平均得分，标注 = 该轮的主要修改；虚线为末段 16 次重复读数的均值 119.6。数据读自 results/w32b_rounds.json，图由 code/make_fig_line_chart.py 生成（同数据重跑字节级一致）。</div></div>
+    <div class="fig-block"><a class="fig-zoom" href="../figs/fig_w128b_50rounds.png" target="_blank" title="点击查看原图（fig_w128b_50rounds.png）"><img src="../figs/fig_w128b_50rounds.png" alt="w128b（600→128→128→6，94,214 参数）50 轮前向的得分轨迹。横轴 = 前向轮次（第 0 轮 = 补全版初建，第 49 轮 = 定案），纵轴 = 该轮 200 局平均得分，带引线的标注 = 该轮的主要修改；蓝色虚线为严格同配置 PPO（600→128→128→6、94,214 参数、1 亿步、3 个训练 seed 取最优）的 1,000 局评测均值 20.120；灰色虚线为末段候选 A 的 10 次重复读数均值 346.9，这些端点读数落在 309.9~379.3 之间，标准 1,000 局终评 349.288（大表口径）；黑色三角 = 三处对照消融轮（关掉一项构造看掉多少分）。数据读自 results/weights/w128b_rounds.json 与 results/baseline/ppo_600_wide.json，图由 code/make_fig_line_chart.py 生成（同数据重跑字节级一致）。"></a><div class="fig-cap">图 3　w128b（600→128→128→6，94,214 参数）50 轮前向的得分轨迹。横轴 = 前向轮次（第 0 轮 = 补全版初建，第 49 轮 = 定案），纵轴 = 该轮 200 局平均得分，带引线的标注 = 该轮的主要修改；蓝色虚线为<strong>严格同配置 PPO</strong>（600→128→128→6、94,214 参数、1 亿步、3 个训练 seed 取最优）的 1,000 局评测均值 20.120；灰色虚线为末段候选 A 的 10 次重复读数均值 346.9，这些端点读数落在 309.9~379.3 之间，标准 1,000 局终评 349.288（大表口径）；黑色三角 = 三处对照消融轮（关掉一项构造看掉多少分）。数据读自 results/weights/w128b_rounds.json 与 results/baseline/ppo_600_wide.json，图由 code/make_fig_line_chart.py 生成（同数据重跑字节级一致）。</div></div>
     <ul class="pts">
-        <li><strong>全部增益来自三次跃迁</strong>：第 1 轮 7.70 → 38.27（四情形分段整体上线）、第 8 轮 → 64.17（压死区 + 判向力度）、第 17 轮 → 116.83（提前 2 帧）。其余轮次加起来没有超过这三次的任何一次。</li>
-        <li><strong>两次明显的弯路都是模型自己识别并退回的</strong>：第 5–6 轮把瞄准点提前 4、6 帧（34.88 / 32.51，越低越退），第 11 轮把瞄准点挪到最底行（跌到 27.07，200 局里 124 局跑满一万步却几乎不得分）。</li>
-        <li><strong>第 18 轮起转向逐项消融与噪声测量</strong>：关上升相分段塌到 3.3、关撞墙修正 25.3、关折返族 61.6，说明每一项都真的在扛分；末段不再改权重，只重复读数，16 次读数均值 <strong>119.62</strong>（同权重 23 次读数池化 119.515，1,000 局终评 119.176）。</li>
+        <li><strong>只有一次大跃迁</strong>：第 1 轮把合取从软改硬（K_c 1.0 → 6、K_off 40 → 150），11.940 → <strong>325.935</strong>。诊断出第 0 轮 <strong>94.5% 的掉球只差一列</strong>、88% 掉在 0 列——软合取在折返边界只饱和到 −0.95，读数偏 0.36 列，正好被死区吞掉。此后 49 轮都在这个台阶上精修。</li>
+        <li><strong>一次弯路，模型自己撤回</strong>：第 2 轮瞄准领先 0.25 列直接崩到 33.060（200 局全部掉球、98 次掉在 0 列），第 3 轮撤回后回到 351.805。高分区同一份权重的重复读数本身就会差二三十到五十分，而当轮噪声带就有 ±32 到 ±40——所以这张图上「差三十多分」不能当改进读。</li>
+        <li><strong>消融三连证明每项构造都在扛分</strong>：关相位例外 256.130 → 119.540、再关方向墙修正 → 64.330、关上升相四族 328.460 → 3.320，每一项都塌。末段不再改结构，只重复读数，定版候选 A 的 10 次读数均值 <strong>346.9</strong>，1,000 局终评 <strong>349.288</strong>。</li>
     </ul>
 </div>
 
@@ -834,55 +847,52 @@
     </ul>
 </div>
 
+<div class="slide" id="s9a2">
+    <h3><b>3.4</b>　关键几轮：模型在想什么<span class="q">分数为什么会跳、为什么会塌，每一轮它到底依据什么下的手？</span></h3>
+    <div class="lead-in">三块文字全部转写自该轮的 diagnosis 记录（docs/forward_log/w128b_forward_log.md 与 results/weights/w128b_rounds.json），不是事后给模型补的内心独白。</div>
+    <div class="info-grid cols-3">
+        <div class="info-card">
+            <b>第 1 轮：软合取改硬合取（11.940 → 325.935）</b>
+            它看到：第 0 轮 200 局只有 11.940，200 局全部掉球，其中 176 次掉在 0 列（88%）。<br>
+            它怎么判断：94.5% 的掉球都是「差 1 列没动」，而落点读数在折返边界上偏了 +0.36 列——0.36 加死区半宽 0.75 已经超过 1 列，正确的「差 1 列」修正正好被死区吃掉；偏的源头是合取太软（沿用 w128 的 1.0，折返边界只饱和到 −0.95，24 个单元累积出这 0.36）。<br>
+            它改了什么：合取尺度 1.0 → 6.0、选通 40 → 150，同一批折返帧的读数偏差降到 0.00 列，读数 11.940 → 325.935。
+        </div>
+        <div class="info-card">
+            <b>第 2–3 轮：瞄准领先 0.25 列，加了又撤（351.805 → 33.060 → 351.805）</b>
+            它看到：掉球归因里「挡板已经在接球集合内、却因最后一帧的动作走开」占 34.8%，而最后一帧粘性生效占 47.2%。<br>
+            它怎么判断：决策裕度太薄——10% 的粘性重复就能把已经到位的那一帧踢出接球集合，于是想让瞄准点按方向偏 0.25 列，给粘性留余量。<br>
+            它改了什么：偏 0.25 之后直接崩到 33.060（200 局全部掉球、98 次掉在 0 列）；下一轮的诊断给出原因——这个旋钮只抬一侧、只压另一侧，等于整体偏右，左墙附近的左移修正被抑制。第 3 轮撤回，读数回到 351.805。
+        </div>
+        <div class="info-card">
+            <b>第 9 / 10 / 25 轮：三处对照消融（119.540 / 64.330 / 3.320）</b>
+            它看到：分数已经到 250–350 一带，但每个 200 局读数自带 ±32 到 ±40 的分辨极限，「涨了三十分」根本不算涨。<br>
+            它怎么判断：与其追着噪声调参数，不如把已经补上的构造一件件关掉——真在扛分的，关掉就该塌；关掉不塌，说明那一项是白接的。<br>
+            它改了什么：关相位例外 256.130 → 119.540，再关方向墙修正 → 64.330，关上升相四族（48 个单元读数归零、参数仍是 94,214）328.460 → 3.320。
+        </div>
+    </div>
+</div>
+
 <div class="slide" id="s9b">
-    <h3><b>3.4</b>　四格表与置信区间<span class="q">四个容量放在同一把尺子上，谁真的比谁强？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>四个容量档在同一口径（1,000 局 = 5 个种子 × 200 局）下的终评均值与 95% 置信区间。区间重叠的两档，<strong>不能宣称谁更强</strong>。</div>
+    <h3><b>3.5</b>　汇总：一亿步 PPO vs LLM 直写<span class="q">同一把尺子上，梯度训练与直接写权重各值多少分、各花多少时间？</span></h3>
+    <div class="key-box"><strong>核心信息：</strong>十行读数同一口径并排：一亿步 PPO 三档宽度都没到 50 分；LLM 直写在前向预算内随宽度爬升，128 宽拿到 <strong>349.288</strong>——同配置 PPO 只有 20.120。</div>
     <table>
-        <tr><th>隐层宽度</th><th>参数量</th><th>1,000 局均值</th><th>95% 置信区间</th></tr>
-        <tr class="row-pos"><td>32</td><td>20,486</td><td>119.176</td><td>[110.716, 127.636]</td></tr>
-        <tr><td>64</td><td>43,014</td><td>38.374</td><td>[35.896, 40.852]</td></tr>
-        <tr class="row-pos"><td>96</td><td>67,590</td><td>323.166</td><td>[307.315, 339.017]</td></tr>
-        <tr class="row-pos"><td>128</td><td>94,214</td><td>349.288</td><td>[332.448, 366.128]</td></tr>
+        <tr><th>方法</th><th>宽度</th><th>经验量</th><th>1,000 局平均得分</th><th>耗时</th></tr>
+        <tr><td>随机策略</td><td>—</td><td>0</td><td>0.512</td><td>分钟级（一次千局评测）</td></tr>
+        <tr><td>LLM 零前向</td><td>32</td><td>0</td><td>2.030</td><td>分钟级（一次千局评测）</td></tr>
+        <tr><td>PPO 1 亿步</td><td>32</td><td>1 亿步</td><td>无（未训练）</td><td>—</td></tr>
+        <tr><td>PPO 1 亿步</td><td>64</td><td>1 亿步</td><td>25.883</td><td>每臂约 5.24 小时（3 臂并发）</td></tr>
+        <tr><td>PPO 1 亿步</td><td>96</td><td>1 亿步</td><td>47.420</td><td>每臂约 5.24 小时（3 臂并发）</td></tr>
+        <tr><td>PPO 1 亿步</td><td>128</td><td>1 亿步</td><td>20.120</td><td>每臂约 5.24 小时（3 臂并发）</td></tr>
+        <tr><td>LLM 前向直写</td><td>32</td><td>50 轮 × 200 局 = 1 万局</td><td>119.176</td><td rowspan="4">四档并发墙钟约 44.1 分钟</td></tr>
+        <tr><td>LLM 前向直写</td><td>64</td><td>50 轮 × 200 局 = 1 万局</td><td>38.374</td></tr>
+        <tr class="row-pos"><td>LLM 前向直写</td><td>96</td><td>50 轮 × 200 局 = 1 万局</td><td>323.166</td></tr>
+        <tr class="row-pos"><td>LLM 前向直写</td><td>128</td><td>50 轮 × 200 局 = 1 万局</td><td><strong>349.288</strong></td></tr>
     </table>
-    <div class="warn-box"><strong>口径红线，必须写在页面上：</strong>博客的 517.4 是<strong>零前向</strong>口径（不看任何一局结果，一次写完）；本项目零前向最好成绩是 2.030，只有它的 0.39%。上表四格<strong>全部带前向预算</strong>，与 517.4 不是同一件事，<strong>不得混比</strong>。</div>
+    <div class="warn-box"><strong>统计口径：</strong>1,000 局 = 5 个 seed × 200 局，env.reset(seed=1000+k)、softmax 采样、sticky 0.1、单局上限 10,000 步；PPO 为 1 亿步训练后按同口径评测、每档 3 个训练 seed 取最优；LLM 直写为 50 轮前向（每轮 200 局）后的终评；随机与零前向不跑任何对局。<strong>博客 517.4 属零前向口径，与前向预算结果不得混比。</strong></div>
     <ul class="pts">
-        <li>96 与 128 的区间大段重叠。把 5 个种子当独立重复单位（按 t 分布）时，两者的种子级区间仍然重叠，所以<strong>不能说 128 更强</strong>——只能说它们在同一水平带上。</li>
-        <li>32 与 64 不是单调关系：32 的 119.176 明显高于 64 的 38.374。决定分数的不是容量大小，而是权重里装了哪种构造。</li>
-    </ul>
-</div>
-
-<div class="slide" id="s9c">
-    <h3><b>3.5</b>　噪声带与触顶贡献<span class="q">分数越高读数越不可靠，那这些分数里又有多少来自触顶？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>两件必须量出来的事：200 局读数的<strong>噪声带随分数放大</strong>；高分权重又有相当比例的局<strong>打满 10,000 步上限</strong>。不把这两条摆出来，任何「这一轮涨了多少」都会被读大。</div>
-    <table>
-        <tr><th>分数水平</th><th>200 局读数的 95% 噪声带</th><th>怎么读</th></tr>
-        <tr><td>7.9 分</td><td>±1.17</td><td>低分区能分辨一分多的差别</td></tr>
-        <tr><td>320 分</td><td>±36.5</td><td>高分区差三十多分仍可能只是噪声</td></tr>
-    </table>
-    <table>
-        <tr><th>版本</th><th>触顶局占比</th><th>触顶局均分</th><th>非触顶局均分</th><th>全 1,000 局均值</th><th>触顶局占全部分数</th></tr>
-        <tr><td>96 单元</td><td>10.5%</td><td>817.124</td><td>265.216</td><td>323.166</td><td>26.55%</td></tr>
-        <tr><td>128 单元</td><td>13.1%</td><td>818.275</td><td>278.589</td><td>349.288</td><td>30.69%</td></tr>
-    </table>
-    <ul class="pts">
-        <li>加权恒等式核对（96 单元）：323.166 = 0.8950 × 265.216 + 0.1050 × 817.124。触顶局只占一成，却贡献了约 26.55% 的总分。</li>
-        <li>触顶不是空转，是「打得太好被上限截断」；但它的占比也说明策略在部分状态下会长时间维持对局，和「快速得分」的形态不同。</li>
-    </ul>
-</div>
-
-<div class="slide" id="s9d">
-    <h3><b>3.6</b>　同一容量内的消融<span class="q">128 单元的分数里，每一项构造各扛多少？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>参数完全不变（94,214 个），只逐个关掉各构造，看分数掉多少。前三项是<strong>正面证据</strong>：关掉就塌。最后一项是<strong>负结果</strong>，且落在噪声内不可分辨。</div>
-    <table>
-        <tr><th>关掉什么</th><th>同容量消融变化</th><th>判定</th></tr>
-        <tr class="row-neg"><td>上升相四族</td><td>−341.045</td><td>正面证据，扛分最多</td></tr>
-        <tr class="row-neg"><td>方向墙修正</td><td>−239.320</td><td>正面证据，撞墙后落点镜像必须修</td></tr>
-        <tr class="row-neg"><td>相位例外</td><td>−184.110</td><td>正面证据，接球帧行差为零需单独判</td></tr>
-        <tr><td>回弹族接线</td><td>+15.895</td><td>负结果，正号且在噪声内不可分辨</td></tr>
-    </table>
-    <ul class="pts">
-        <li>变化量 = 关掉后读数 − 参照读数。三族的关掉方式与参照读数并不相同，所以<strong>只能看「关掉就塌」这一件事，不能按数值大小排重要性</strong>。</li>
-        <li>回弹族不换分是有原因的：固定回弹深度时，它和落点族仿射等价，接不接线都读同一个量。要让回弹深度真正换分，得按砖块缺口逐格选深度，这已经超出当前容量。</li>
+        <li>耗时列口径：PPO 每臂约 5.24 小时（3 臂并发）与 LLM 四档并发墙钟约 44.1 分钟（台账 15:04→15:48）取自实验台账，没有对应的 JSON 字段；随机与零前向各是一次 1,000 局评测，分钟级。</li>
+        <li>算式（从表里两行直接做）：349.288 ÷ 20.120 = 17.4 倍；323.166 ÷ 47.420 = 6.8 倍。经验量却是 1 万局 对 1 亿步——差四个数量级。</li>
+        <li>宽度不是单调的：LLM 直写 32 宽 119.176 明显高于 64 宽 38.374；PPO 96 宽 47.420 反而高于 128 宽 20.120。决定分数的不是容量大小，而是权重里装了哪种构造。</li>
     </ul>
 </div>
 
