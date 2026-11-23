@@ -1,0 +1,38 @@
+[
+  {
+    "n": 200,
+    "maxtok": 4096,
+    "elapsed": 10.9,
+    "finish": "length",
+    "chars": 4915,
+    "numbers": 819,
+    "error": ""
+  },
+  {
+    "n": 1000,
+    "maxtok": 4096,
+    "elapsed": 10.6,
+    "finish": "length",
+    "chars": 4915,
+    "numbers": 819,
+    "error": ""
+  },
+  {
+    "n": 4000,
+    "maxtok": 8192,
+    "elapsed": 20.9,
+    "finish": "length",
+    "chars": 9830,
+    "numbers": 1639,
+    "error": ""
+  },
+  {
+    "n": 8000,
+    "maxtok": 8192,
+    "elapsed": 21.1,
+    "finish": "length",
+    "chars": 9830,
+    "numbers": 1639,
+    "error": ""
+  }
+]
