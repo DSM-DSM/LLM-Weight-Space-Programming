@@ -1018,7 +1018,7 @@
 
 <div class="slide" id="s12a">
     <h3><b>4.5</b>　复现入口<span class="q">想自己跑一遍，从哪个目录进、先跑哪条命令？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>仓库按项目分目录，每个项目内部统一模式：<strong>code / scripts / data / results / slides / figs</strong>。README 链接：（今晚仓库建好后回填）。</div>
+    <div class="key-box"><strong>核心信息：</strong>仓库按项目分目录，每个项目内部统一模式：<strong>code / scripts / data / results / slides / figs</strong>。README 链接：仓库 LLM-Weight-Space-Programming（本地 D:\LLM-Weight-Space-Programming 已就绪 14 提交，GitHub 链接推送后生效）。</div>
     <table>
         <tr><th>项目目录</th><th>内容</th><th>内部模式</th></tr>
         <tr><td>breakout-minatar</td><td>MinAtar 上的权重构造、前向与评测</td><td>code / scripts / data / results / slides / figs</td></tr>
@@ -1045,24 +1045,48 @@
     </ul>
 </div>
 
+<div class="slide" id="s12atari">
+    <h3><b>4.6</b>　Atari 结果<span class="q">不给人写的解析构造，模型从零迭代 50 轮能走到哪一步？</span></h3>
+    <div class="key-box"><strong>核心信息：</strong>两组 Atari 实验把「构造由人设计、模型只调参」这句话量化了：<strong>不提供任何解析构造、让模型从零迭代 50 轮</strong>，1,000 局只到 <strong>29.2930</strong> 分；同一套评测口径下，<strong>人设计的解析构造是 69.6450 分</strong>。</div>
+    <table>
+        <tr><th>策略</th><th>sticky 0.10（1,000 局）</th><th>sticky 0.25（1,000 局）</th><th>说明</th></tr>
+        <tr><td>随机基线</td><td>1.1500</td><td>1.2890</td><td>动作均匀采样，同口径 1,000 局</td></tr>
+        <tr class="row-pos"><td><strong>B1 从零</strong>（无解析构造，50 轮）</td><td><strong>29.2930</strong></td><td>26.5030</td><td>模型自己发现「跟列 + 1 步延迟补偿」；1,000 局标准差 17.82，95% 置信区间 [28.19, 30.40]</td></tr>
+        <tr><td>A+ 解析构造（人设计）</td><td>69.6450</td><td>41.4770</td><td>瞄准实验的防守锚点</td></tr>
+    </table>
+    <ul class="pts">
+        <li>算式一（对随机基线）：29.2930 ÷ 1.1500 = <strong>25.47 倍</strong>。</li>
+        <li>算式二（对 A+ 防守）：29.2930 ÷ 69.6450 = <strong>42.1%</strong>——从零迭代 50 轮，只走到人设计构造的四成。</li>
+        <li>B1 自己找到的三处真实增益：修发球 <strong>+3.7</strong>（第 1→2 轮 21.25→24.90）、0.05·vx 的 1 步延迟补偿 <strong>+4.0</strong>（第 2→6 轮）、列差单元做硬 <strong>+5.7</strong>（第 6→13 轮 28.85→34.55）。</li>
+        <li>但它同时「极度脆」：球列单元斜率 0.178 / 0.22 / 0.26 / 0.30 分别给出 9.95 / 28.85 / 10.95 / 8.85 分，参数偏 20–30% 就掉掉三分之二的分数。</li>
+    </ul>
+    <table>
+        <tr><th>瞄准实验（在 A+ 防守上加偏心瞄准）</th><th>实测</th><th>怎么读</th></tr>
+        <tr><td>前向调优轮次</td><td><strong>50 轮 0 接受</strong></td><td>每轮都越不过噪声带，最终权重仍是「瞄准关」的构造</td></tr>
+        <tr><td>终评 sticky 0.10</td><td>69.6450，与锚点差 0.0000</td><td>噪声带 ±2.2980，差值不显著 ⇒ 没有突破 69.6450</td></tr>
+        <tr><td>为什么推不动</td><td>1 列 = 14.4 px &gt; 挡板半宽 8 px</td><td>容差一半的 |δ| ≤ 0.3 列，在 10 列编码器上不可实现</td></tr>
+    </table>
+    <div class="success-box"><strong>一句话定位：</strong>从零 29.29 对解析构造 69.65——模型能把权重调好、也能自己摸到跟列结构，但构造本身仍由人设计。这一页就是「构造由人设计、模型只调参」的实测依据。</div>
+</div>
+
 <div class="slide" id="s12b">
-    <h3><b>4.6</b>　局限<span class="q">这套结果在什么条件下成立，出了这个条件还剩下什么？</span></h3>
+    <h3><b>4.7</b>　局限<span class="q">这套结果在什么条件下成立，出了这个条件还剩下什么？</span></h3>
     <div class="key-box"><strong>核心信息：</strong>四条必须先说的边界。任何一条被读者忽略，结论都会被读大一圈。</div>
     <table>
         <tr><th>局限</th><th>事实</th><th>影响</th></tr>
         <tr><td>前向预算口径</td><td>高分全部来自「给了前向预算」的设定；零前向最好只有 2.030</td><td>零前向仍差两个数量级，不能用 349.288 论证零前向能力</td></tr>
         <tr><td>600 维编码器</td><td>六通道语义布局是人工设计的，由本项目实现</td><td>不是原版布局，与 517.4 只能读作「布局相似条件下的复刻」</td></tr>
-        <tr><td>Atari 感知增强</td><td>v2 编码器方向可观测率 99.3%，分数未超 v1；跟列防守在约 70 分处饱和</td><td>换更好的感知不等于换到更高的分数</td></tr>
-        <tr><td>构造由人设计</td><td>模型只负责按反馈调参；无解析构造实验（B1）正在跑，读数待出</td><td>「模型自己发现结构」这一步尚未单独验证</td></tr>
+        <tr><td>Atari 感知增强</td><td>v2 编码器方向可观测率 99.3%，分数未超 v1；跟列防守在约 70 分处饱和，瞄准实验 50 轮 0 接受、未突破 69.6450</td><td>换更好的感知、再给瞄准旋钮，都换不到更高的分数</td></tr>
+        <tr><td>构造由人设计</td><td>模型只负责按反馈调参；不给解析构造、从零迭代 50 轮（B1）实测 29.2930 分，同口径 A+ 解析构造 69.6450 分，只有后者的 42.1%</td><td>从零能自己摸出跟列控制器，但离人设计的解析构造差一半以上——构造仍由人设计</td></tr>
     </table>
     <ul class="pts">
         <li>第一条是根：517.4 与本项目的高分不在同一口径上。把两者并排读，会得出完全相反的结论。</li>
-        <li>第三、第四条指向同一个方向——瓶颈已经从「容量」挪到「感知与构造的自动化」。这两件事都还没有收口。</li>
+        <li>第三、第四条现在都有实测答案：换更好的感知、让模型从零自发现结构，都没能把分数推过 69.6450。瓶颈不在容量，在「构造」本身仍要由人设计。</li>
     </ul>
 </div>
 
 <div class="slide" id="s12c">
-    <h3><b>4.7</b>　AI 使用声明<span class="q">这份工作里，哪些是 AI 做的，又是怎么核验的？</span></h3>
+    <h3><b>4.8</b>　AI 使用声明<span class="q">这份工作里，哪些是 AI 做的，又是怎么核验的？</span></h3>
     <div class="key-box"><strong>核心信息：</strong>工具是 DeepSeek Harness 平台加 GLM / DeepSeek 系模型；用途集中在权重构造迭代与诊断、手术方案生成、实验脚本与页面工程；每一条结论都有可重跑的核验手段。</div>
     <table>
         <tr><th>项目</th><th>说明</th></tr>

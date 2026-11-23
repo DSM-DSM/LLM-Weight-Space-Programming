@@ -4,6 +4,7 @@
 精简版：全中文，去掉所有英文对照；每页只保留一个核心信息、一张小表、两三条要点。
 """
 import io
+import json
 import os
 import re
 
@@ -261,25 +262,86 @@ def number_figs(html):
     return "".join(out)
 
 
-def b1_reading():
-    """B1（无解析构造）实验的读数：JSON 已落盘就引用实测均值，未落盘写「待出」。
+# ===================== Atari 结果读数（只读 JSON 原文，构建时核对） =====================
+# 2026-11-23 回填：B1（无解析构造、从零 50 轮）与瞄准（在 A+ 防守上加偏心瞄准）两组实验的
+# 读数已由实验工单落盘。页面上不再有「待出」占位——下列数字全部在构建时从同目录 JSON 原文
+# 读出，只做格式化（不改精度、不做二次运算），实验文件一律只读，绝不修改。
+#
+# 预期值（工单给定，仅用于核对；不符时以 JSON 为准，构建输出告警并记入回执）：
+#   B1 sticky 0.10 = 29.2930（atari_B1_w128_eval_sticky010.json → mean）
+#   B1 sticky 0.25 = 26.5030（atari_B1_w128_eval_sticky025.json → mean）
+#   A+ 解析构造锚点 = 69.6450 / 41.4770（atari_aim_numbers.json → anchor010 / anchor025）
+#   瞄准 50 轮、0 轮被接受（atari_aim_numbers.json → n_rounds / n_accepted）
+#   随机基线 1.1500 / 1.2890（atari_encoder.json → random_baseline.sticky_0.1 / sticky_0.25）
+ATARI_EXPECT = {
+    "B1_MEAN010": 29.293,
+    "B1_MEAN025": 26.503,
+    "B1_STD010": 17.82,
+    "AIM_ANCHOR010": 69.645,
+    "AIM_ANCHOR025": 41.477,
+    "AIM_ROUNDS": 50,
+    "AIM_ACCEPTED": 0,
+    "RAND010": 1.15,
+    "RAND025": 1.289,
+}
 
-    该目录今晚还有两个实验工单在跑，会写 atari_B1_w128_eval_sticky*.json；
-    这里只读，绝不修改、删除或重命名。文件可能正被别的进程写入，读失败一律当未落盘。
-    """
-    import glob
-    import json
-    here = os.path.dirname(os.path.abspath(__file__))
-    for path in sorted(glob.glob(os.path.join(here, "atari_B1_w128_eval_sticky*.json"))):
-        try:
-            with io.open(path, encoding="utf-8") as fh:
-                data = json.load(fh)
-        except Exception:
-            continue
-        mean = data.get("mean")
-        if isinstance(mean, (int, float)):
-            return "已落盘：1,000 局均值 %.3f 分（%s）" % (mean, os.path.basename(path))
-    return "待出"
+
+def _atari_json(name):
+    """读同目录的 Atari 实验 JSON（只读）。缺文件直接报错：页面不允许再出现「待出」。"""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), name)
+    if not os.path.isfile(path):
+        raise SystemExit("缺实验 JSON，无法回填 Atari 结果页: " + name)
+    with io.open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def atari_numbers():
+    """把 B1 与瞄准两组实验的读数格式化成页面文字，并返回页面用不到的两个算式。"""
+    b1a = _atari_json("atari_B1_w128_eval_sticky010.json")
+    b1b = _atari_json("atari_B1_w128_eval_sticky025.json")
+    aim = _atari_json("atari_aim_numbers.json")
+    rand = _atari_json("atari_encoder.json")["random_baseline"]
+    rand010 = rand["sticky_0.1"]["mean"]
+    rand025 = rand["sticky_0.25"]["mean"]
+    m010 = b1a["mean"]
+    m025 = b1b["mean"]
+    anchor010 = aim["anchor010"]
+    anchor025 = aim["anchor025"]
+    nums = {
+        "B1_MEAN010": "%.4f" % m010,
+        "B1_MEAN025": "%.4f" % m025,
+        "B1_STD010": "%.2f" % b1a["std"],
+        "B1_CI010": "[%.2f, %.2f]" % (b1a["ci95"][0], b1a["ci95"][1]),
+        "B1_CI025": "[%.2f, %.2f]" % (b1b["ci95"][0], b1b["ci95"][1]),
+        "B1_EPISODES": "{0:,}".format(int(b1a["episodes"])),
+        "AIM_ANCHOR010": "%.4f" % anchor010,
+        "AIM_ANCHOR025": "%.4f" % anchor025,
+        "AIM_ROUNDS": "%d" % int(aim["n_rounds"]),
+        "AIM_ACCEPTED": "%d" % int(aim["n_accepted"]),
+        "AIM_D010": "%.4f" % aim["d010"],
+        "AIM_BAND010": "%.4f" % aim["band010"],
+        "RAND010": "%.4f" % rand010,
+        "RAND025": "%.4f" % rand025,
+        "RATIO_RAND": "%.2f" % (m010 / rand010),
+        "RATIO_AIM": "%.1f%%" % (100.0 * m010 / anchor010),
+    }
+    for key, expect in ATARI_EXPECT.items():
+        got = float(nums[key].rstrip("%"))
+        if abs(got - expect) > 1e-4 * max(1.0, abs(expect)):
+            print("!! 告警：%s 的 JSON 原文 %s 与工单预期 %s 不符，页面以 JSON 为准" %
+                  (key, nums[key], expect))
+    return nums
+
+
+def fill_numbers(body):
+    """把 {B1_MEAN010} 这类读数占位换成 JSON 读出的值；有没填的占位一律报错。"""
+    nums = atari_numbers()
+    for key, val in nums.items():
+        body = body.replace("{" + key + "}", val)
+    left = re.findall(r"\{[A-Z][A-Z0-9_]*\}", body)
+    if left:
+        raise SystemExit("BODY 里还有没替换的读数占位: " + ", ".join(sorted(set(left))))
+    return body, nums
 
 
 # ===================== 两级章节号 =====================
@@ -316,6 +378,7 @@ OUTLINE = [
         "三张图看清三次诊断",
         "这些结论靠什么工具支撑",
         "复现入口",
+        "Atari 结果",
         "局限",
         "AI 使用声明",
     ]),
@@ -733,7 +796,7 @@ BODY = r"""
 
 <div class="slide" id="s12a">
     <h3>复现入口<span class="q">想自己跑一遍，从哪个目录进、先跑哪条命令？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>仓库按项目分目录，每个项目内部统一模式：<strong>code / scripts / data / results / slides / figs</strong>。README 链接：（今晚仓库建好后回填）。</div>
+    <div class="key-box"><strong>核心信息：</strong>仓库按项目分目录，每个项目内部统一模式：<strong>code / scripts / data / results / slides / figs</strong>。README 链接：仓库 LLM-Weight-Space-Programming（本地 D:\LLM-Weight-Space-Programming 已就绪 14 提交，GitHub 链接推送后生效）。</div>
     <table>
         <tr><th>项目目录</th><th>内容</th><th>内部模式</th></tr>
         <tr><td>breakout-minatar</td><td>MinAtar 上的权重构造、前向与评测</td><td>code / scripts / data / results / slides / figs</td></tr>
@@ -760,6 +823,30 @@ BODY = r"""
     </ul>
 </div>
 
+<div class="slide" id="s12atari">
+    <h3>Atari 结果<span class="q">不给人写的解析构造，模型从零迭代 50 轮能走到哪一步？</span></h3>
+    <div class="key-box"><strong>核心信息：</strong>两组 Atari 实验把「构造由人设计、模型只调参」这句话量化了：<strong>不提供任何解析构造、让模型从零迭代 50 轮</strong>，1,000 局只到 <strong>{B1_MEAN010}</strong> 分；同一套评测口径下，<strong>人设计的解析构造是 {AIM_ANCHOR010} 分</strong>。</div>
+    <table>
+        <tr><th>策略</th><th>sticky 0.10（{B1_EPISODES} 局）</th><th>sticky 0.25（{B1_EPISODES} 局）</th><th>说明</th></tr>
+        <tr><td>随机基线</td><td>{RAND010}</td><td>{RAND025}</td><td>动作均匀采样，同口径 {B1_EPISODES} 局</td></tr>
+        <tr class="row-pos"><td><strong>B1 从零</strong>（无解析构造，50 轮）</td><td><strong>{B1_MEAN010}</strong></td><td>{B1_MEAN025}</td><td>模型自己发现「跟列 + 1 步延迟补偿」；1,000 局标准差 {B1_STD010}，95% 置信区间 {B1_CI010}</td></tr>
+        <tr><td>A+ 解析构造（人设计）</td><td>{AIM_ANCHOR010}</td><td>{AIM_ANCHOR025}</td><td>瞄准实验的防守锚点</td></tr>
+    </table>
+    <ul class="pts">
+        <li>算式一（对随机基线）：{B1_MEAN010} ÷ {RAND010} = <strong>{RATIO_RAND} 倍</strong>。</li>
+        <li>算式二（对 A+ 防守）：{B1_MEAN010} ÷ {AIM_ANCHOR010} = <strong>{RATIO_AIM}</strong>——从零迭代 50 轮，只走到人设计构造的四成。</li>
+        <li>B1 自己找到的三处真实增益：修发球 <strong>+3.7</strong>（第 1→2 轮 21.25→24.90）、0.05·vx 的 1 步延迟补偿 <strong>+4.0</strong>（第 2→6 轮）、列差单元做硬 <strong>+5.7</strong>（第 6→13 轮 28.85→34.55）。</li>
+        <li>但它同时「极度脆」：球列单元斜率 0.178 / 0.22 / 0.26 / 0.30 分别给出 9.95 / 28.85 / 10.95 / 8.85 分，参数偏 20–30% 就掉掉三分之二的分数。</li>
+    </ul>
+    <table>
+        <tr><th>瞄准实验（在 A+ 防守上加偏心瞄准）</th><th>实测</th><th>怎么读</th></tr>
+        <tr><td>前向调优轮次</td><td><strong>{AIM_ROUNDS} 轮 {AIM_ACCEPTED} 接受</strong></td><td>每轮都越不过噪声带，最终权重仍是「瞄准关」的构造</td></tr>
+        <tr><td>终评 sticky 0.10</td><td>{AIM_ANCHOR010}，与锚点差 {AIM_D010}</td><td>噪声带 ±{AIM_BAND010}，差值不显著 ⇒ 没有突破 {AIM_ANCHOR010}</td></tr>
+        <tr><td>为什么推不动</td><td>1 列 = 14.4 px &gt; 挡板半宽 8 px</td><td>容差一半的 |δ| ≤ 0.3 列，在 10 列编码器上不可实现</td></tr>
+    </table>
+    <div class="success-box"><strong>一句话定位：</strong>从零 29.29 对解析构造 69.65——模型能把权重调好、也能自己摸到跟列结构，但构造本身仍由人设计。这一页就是「构造由人设计、模型只调参」的实测依据。</div>
+</div>
+
 <div class="slide" id="s12b">
     <h3>局限<span class="q">这套结果在什么条件下成立，出了这个条件还剩下什么？</span></h3>
     <div class="key-box"><strong>核心信息：</strong>四条必须先说的边界。任何一条被读者忽略，结论都会被读大一圈。</div>
@@ -767,12 +854,12 @@ BODY = r"""
         <tr><th>局限</th><th>事实</th><th>影响</th></tr>
         <tr><td>前向预算口径</td><td>高分全部来自「给了前向预算」的设定；零前向最好只有 2.030</td><td>零前向仍差两个数量级，不能用 349.288 论证零前向能力</td></tr>
         <tr><td>600 维编码器</td><td>六通道语义布局是人工设计的，由本项目实现</td><td>不是原版布局，与 517.4 只能读作「布局相似条件下的复刻」</td></tr>
-        <tr><td>Atari 感知增强</td><td>v2 编码器方向可观测率 99.3%，分数未超 v1；跟列防守在约 70 分处饱和</td><td>换更好的感知不等于换到更高的分数</td></tr>
-        <tr><td>构造由人设计</td><td>模型只负责按反馈调参；无解析构造实验（B1）正在跑，读数{B1_READING}</td><td>「模型自己发现结构」这一步尚未单独验证</td></tr>
+        <tr><td>Atari 感知增强</td><td>v2 编码器方向可观测率 99.3%，分数未超 v1；跟列防守在约 70 分处饱和，瞄准实验 {AIM_ROUNDS} 轮 {AIM_ACCEPTED} 接受、未突破 {AIM_ANCHOR010}</td><td>换更好的感知、再给瞄准旋钮，都换不到更高的分数</td></tr>
+        <tr><td>构造由人设计</td><td>模型只负责按反馈调参；不给解析构造、从零迭代 50 轮（B1）实测 {B1_MEAN010} 分，同口径 A+ 解析构造 {AIM_ANCHOR010} 分，只有后者的 {RATIO_AIM}</td><td>从零能自己摸出跟列控制器，但离人设计的解析构造差一半以上——构造仍由人设计</td></tr>
     </table>
     <ul class="pts">
         <li>第一条是根：517.4 与本项目的高分不在同一口径上。把两者并排读，会得出完全相反的结论。</li>
-        <li>第三、第四条指向同一个方向——瓶颈已经从「容量」挪到「感知与构造的自动化」。这两件事都还没有收口。</li>
+        <li>第三、第四条现在都有实测答案：换更好的感知、让模型从零自发现结构，都没能把分数推过 {AIM_ANCHOR010}。瓶颈不在容量，在「构造」本身仍要由人设计。</li>
     </ul>
 </div>
 
@@ -804,7 +891,8 @@ FOOTER = """
 </footer>
 """
 
-body = number_sections(stitch_figs(BODY.replace("{B1_READING}", b1_reading())))
+body_src, ATARI = fill_numbers(BODY)
+body = number_sections(stitch_figs(body_src))
 n_sections = check_numbering(body)
 
 out = head_part + body + FOOTER + tail_part
@@ -884,4 +972,10 @@ print("表格居中：表头与单元格居中 %s / 表格块水平居中 %s"
 _vh = [float(x) for x in re.findall(r"max-height:\s*([\d.]+)vh", out)]
 print("图高上限：%d 条 max-height 规则，最大 %svh（须 ≤62vh）"
       % (len(_vh), max(_vh) if _vh else "无"))
-print("待出占位：%d 处（只在 B1 读数未落盘时出现）" % out.count("待出"))
+print("待出占位：%d 处（应为 0：B1 与瞄准读数均已落盘）" % out.count("待出"))
+print("Atari 结果页读数（读自 JSON 原文）：B1 %s（95%% CI %s）/ %s；A+ 锚点 %s；瞄准 %s 轮 %s 接受；随机 %s"
+      % (ATARI["B1_MEAN010"], ATARI["B1_CI010"], ATARI["B1_MEAN025"],
+         ATARI["AIM_ANCHOR010"], ATARI["AIM_ROUNDS"], ATARI["AIM_ACCEPTED"], ATARI["RAND010"]))
+print("两算式：%s ÷ %s = %s 倍 / %s ÷ %s = %s"
+      % (ATARI["B1_MEAN010"], ATARI["RAND010"], ATARI["RATIO_RAND"],
+         ATARI["B1_MEAN010"], ATARI["AIM_ANCHOR010"], ATARI["RATIO_AIM"]))
