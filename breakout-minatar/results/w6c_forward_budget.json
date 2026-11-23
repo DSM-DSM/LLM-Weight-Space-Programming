@@ -1,0 +1,96 @@
+{
+  "max_forward": 10,
+  "used": [
+    {
+      "round": 0,
+      "kind": "forward",
+      "seed": 100,
+      "episodes": 100,
+      "score_mean": 2.08,
+      "weights_md5": "2d9600cbb277696c5d324e1ff976f803",
+      "at": "2026-11-21 21:48:35"
+    },
+    {
+      "round": 1,
+      "kind": "forward",
+      "seed": 101,
+      "episodes": 100,
+      "score_mean": 7.05,
+      "weights_md5": "d1fbaecbaca4781955509d843bb1db1d",
+      "at": "2026-11-21 21:50:45"
+    },
+    {
+      "round": 2,
+      "kind": "forward",
+      "seed": 102,
+      "episodes": 100,
+      "score_mean": 7.73,
+      "weights_md5": "d9515aefe259f9c31c3c736f1d5eee40",
+      "at": "2026-11-21 21:55:46"
+    },
+    {
+      "round": 3,
+      "kind": "forward",
+      "seed": 103,
+      "episodes": 100,
+      "score_mean": 7.41,
+      "weights_md5": "d9515aefe259f9c31c3c736f1d5eee40",
+      "at": "2026-11-21 21:59:45"
+    },
+    {
+      "round": 4,
+      "kind": "forward",
+      "seed": 104,
+      "episodes": 100,
+      "score_mean": 7.67,
+      "weights_md5": "d9515aefe259f9c31c3c736f1d5eee40",
+      "at": "2026-11-21 22:00:09"
+    },
+    {
+      "round": 5,
+      "kind": "forward",
+      "seed": 105,
+      "episodes": 100,
+      "score_mean": 4.1,
+      "weights_md5": "36174f11596a02ebf7efa01fb3a516ac",
+      "at": "2026-11-21 22:00:33"
+    },
+    {
+      "round": 6,
+      "kind": "forward",
+      "seed": 106,
+      "episodes": 100,
+      "score_mean": 0.0,
+      "weights_md5": "99df44a751ca59f380db608824bc652d",
+      "at": "2026-11-21 22:01:16"
+    },
+    {
+      "round": 7,
+      "kind": "forward",
+      "seed": 107,
+      "episodes": 100,
+      "score_mean": 5.6,
+      "weights_md5": "919e6320573794ba97ff192816938a92",
+      "at": "2026-11-21 22:02:57"
+    },
+    {
+      "round": 8,
+      "kind": "forward",
+      "seed": 108,
+      "episodes": 100,
+      "score_mean": 7.14,
+      "weights_md5": "1fe1c3dc7833ac67a59bd5dd8f7d3c0b",
+      "at": "2026-11-21 22:03:21"
+    },
+    {
+      "round": 9,
+      "kind": "forward",
+      "seed": 109,
+      "episodes": 100,
+      "score_mean": 7.49,
+      "weights_md5": "d9515aefe259f9c31c3c736f1d5eee40",
+      "at": "2026-11-21 22:03:42"
+    }
+  ],
+  "note": "w6c 前向预算台账：每跑一次 100 局记一条"
+}

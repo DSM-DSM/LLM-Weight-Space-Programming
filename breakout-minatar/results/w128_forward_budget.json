@@ -1,0 +1,406 @@
+{
+  "max_forward": 50,
+  "used": [
+    {
+      "round": 0,
+      "seed": 1000,
+      "episodes": 200,
+      "score_mean": 28.79,
+      "weights_md5": "2027b3ad1a3d86fb008b420fcd5f4c14",
+      "at": "2026-11-21 23:14:54"
+    },
+    {
+      "round": 1,
+      "seed": 1001,
+      "episodes": 200,
+      "score_mean": 40.885,
+      "weights_md5": "6fe968d881c2b71d4d451c1100803a70",
+      "at": "2026-11-21 23:16:23"
+    },
+    {
+      "round": 2,
+      "seed": 1002,
+      "episodes": 200,
+      "score_mean": 41.905,
+      "weights_md5": "2790f657f5fc48dfdf75147eb7c1b70f",
+      "at": "2026-11-21 23:19:53"
+    },
+    {
+      "round": 3,
+      "seed": 1003,
+      "episodes": 200,
+      "score_mean": 42.835,
+      "weights_md5": "2790f657f5fc48dfdf75147eb7c1b70f",
+      "at": "2026-11-21 23:22:22"
+    },
+    {
+      "round": 4,
+      "seed": 1004,
+      "episodes": 200,
+      "score_mean": 36.77,
+      "weights_md5": "60c8d5871b7923416b4a49368a63dc25",
+      "at": "2026-11-21 23:23:53"
+    },
+    {
+      "round": 5,
+      "seed": 1005,
+      "episodes": 200,
+      "score_mean": 47.175,
+      "weights_md5": "2790f657f5fc48dfdf75147eb7c1b70f",
+      "at": "2026-11-21 23:25:39"
+    },
+    {
+      "round": 6,
+      "seed": 1006,
+      "episodes": 200,
+      "score_mean": 39.33,
+      "weights_md5": "cd87a43f112c265a845bc942b1e2b6b3",
+      "at": "2026-11-21 23:26:14"
+    },
+    {
+      "round": 7,
+      "seed": 1007,
+      "episodes": 200,
+      "score_mean": 46.16,
+      "weights_md5": "2790f657f5fc48dfdf75147eb7c1b70f",
+      "at": "2026-11-21 23:27:57"
+    },
+    {
+      "round": 8,
+      "seed": 1008,
+      "episodes": 200,
+      "score_mean": 63.34,
+      "weights_md5": "dcb3d67cdfff51feaa13e44a29584f1a",
+      "at": "2026-11-21 23:28:40"
+    },
+    {
+      "round": 9,
+      "seed": 1009,
+      "episodes": 200,
+      "score_mean": 55.625,
+      "weights_md5": "dcb3d67cdfff51feaa13e44a29584f1a",
+      "at": "2026-11-21 23:31:16"
+    },
+    {
+      "round": 10,
+      "seed": 1010,
+      "episodes": 200,
+      "score_mean": 60.63,
+      "weights_md5": "ca775186ee9ebd5b8c2859acacd0d6cd",
+      "at": "2026-11-21 23:32:23"
+    },
+    {
+      "round": 11,
+      "seed": 1011,
+      "episodes": 200,
+      "score_mean": 59.425,
+      "weights_md5": "dcb3d67cdfff51feaa13e44a29584f1a",
+      "at": "2026-11-21 23:32:59"
+    },
+    {
+      "round": 12,
+      "seed": 1012,
+      "episodes": 200,
+      "score_mean": 51.18,
+      "weights_md5": "6f45dfe25774bc41fb71642d4c71069c",
+      "at": "2026-11-21 23:33:32"
+    },
+    {
+      "round": 13,
+      "seed": 1013,
+      "episodes": 200,
+      "score_mean": 57.77,
+      "weights_md5": "662d2504b01488ccbe1bbc923b00d2ff",
+      "at": "2026-11-21 23:34:01"
+    },
+    {
+      "round": 14,
+      "seed": 1014,
+      "episodes": 200,
+      "score_mean": 52.17,
+      "weights_md5": "625c79a5018a0f7b0dcc5432648e62b0",
+      "at": "2026-11-21 23:34:31"
+    },
+    {
+      "round": 15,
+      "seed": 1015,
+      "episodes": 200,
+      "score_mean": 63.87,
+      "weights_md5": "5c60fafbdebf7c0d48d03a5831bb073c",
+      "at": "2026-11-21 23:35:07"
+    },
+    {
+      "round": 16,
+      "seed": 1016,
+      "episodes": 200,
+      "score_mean": 57.195,
+      "weights_md5": "59287d3af4a908a43042828f3a9f5e61",
+      "at": "2026-11-21 23:35:41"
+    },
+    {
+      "round": 17,
+      "seed": 1017,
+      "episodes": 200,
+      "score_mean": 11.145,
+      "weights_md5": "ce6cb72e9ed25b953cc826aecc44a16b",
+      "at": "2026-11-21 23:36:03"
+    },
+    {
+      "round": 18,
+      "seed": 1018,
+      "episodes": 200,
+      "score_mean": 54.93,
+      "weights_md5": "59287d3af4a908a43042828f3a9f5e61",
+      "at": "2026-11-21 23:37:08"
+    },
+    {
+      "round": 19,
+      "seed": 1019,
+      "episodes": 200,
+      "score_mean": 57.875,
+      "weights_md5": "5c60fafbdebf7c0d48d03a5831bb073c",
+      "at": "2026-11-21 23:37:46"
+    },
+    {
+      "round": 20,
+      "seed": 1020,
+      "episodes": 200,
+      "score_mean": 58.86,
+      "weights_md5": "5c60fafbdebf7c0d48d03a5831bb073c",
+      "at": "2026-11-21 23:38:02"
+    },
+    {
+      "round": 21,
+      "seed": 1021,
+      "episodes": 200,
+      "score_mean": 55.045,
+      "weights_md5": "5c60fafbdebf7c0d48d03a5831bb073c",
+      "at": "2026-11-21 23:38:17"
+    },
+    {
+      "round": 22,
+      "seed": 1022,
+      "episodes": 200,
+      "score_mean": 51.55,
+      "weights_md5": "5c60fafbdebf7c0d48d03a5831bb073c",
+      "at": "2026-11-21 23:38:31"
+    },
+    {
+      "round": 23,
+      "seed": 1023,
+      "episodes": 200,
+      "score_mean": 49.885,
+      "weights_md5": "5c60fafbdebf7c0d48d03a5831bb073c",
+      "at": "2026-11-21 23:38:45"
+    },
+    {
+      "round": 24,
+      "seed": 1024,
+      "episodes": 200,
+      "score_mean": 61.42,
+      "weights_md5": "5c60fafbdebf7c0d48d03a5831bb073c",
+      "at": "2026-11-21 23:39:03"
+    },
+    {
+      "round": 25,
+      "seed": 1025,
+      "episodes": 200,
+      "score_mean": 62.7,
+      "weights_md5": "5c60fafbdebf7c0d48d03a5831bb073c",
+      "at": "2026-11-21 23:39:21"
+    },
+    {
+      "round": 26,
+      "seed": 1026,
+      "episodes": 200,
+      "score_mean": 48.65,
+      "weights_md5": "5c60fafbdebf7c0d48d03a5831bb073c",
+      "at": "2026-11-21 23:39:34"
+    },
+    {
+      "round": 27,
+      "seed": 1027,
+      "episodes": 200,
+      "score_mean": 56.18,
+      "weights_md5": "5c60fafbdebf7c0d48d03a5831bb073c",
+      "at": "2026-11-21 23:39:49"
+    },
+    {
+      "round": 28,
+      "seed": 1028,
+      "episodes": 200,
+      "score_mean": 63.835,
+      "weights_md5": "5c60fafbdebf7c0d48d03a5831bb073c",
+      "at": "2026-11-21 23:40:06"
+    },
+    {
+      "round": 29,
+      "seed": 1029,
+      "episodes": 200,
+      "score_mean": 63.765,
+      "weights_md5": "5c60fafbdebf7c0d48d03a5831bb073c",
+      "at": "2026-11-21 23:40:24"
+    },
+    {
+      "round": 30,
+      "seed": 1030,
+      "episodes": 200,
+      "score_mean": 60.31,
+      "weights_md5": "5c60fafbdebf7c0d48d03a5831bb073c",
+      "at": "2026-11-21 23:40:40"
+    },
+    {
+      "round": 31,
+      "seed": 1031,
+      "episodes": 200,
+      "score_mean": 58.105,
+      "weights_md5": "5c60fafbdebf7c0d48d03a5831bb073c",
+      "at": "2026-11-21 23:40:57"
+    },
+    {
+      "round": 32,
+      "seed": 1032,
+      "episodes": 200,
+      "score_mean": 62.6,
+      "weights_md5": "5c60fafbdebf7c0d48d03a5831bb073c",
+      "at": "2026-11-21 23:41:14"
+    },
+    {
+      "round": 33,
+      "seed": 1033,
+      "episodes": 200,
+      "score_mean": 56.065,
+      "weights_md5": "5c60fafbdebf7c0d48d03a5831bb073c",
+      "at": "2026-11-21 23:41:29"
+    },
+    {
+      "round": 34,
+      "seed": 1034,
+      "episodes": 200,
+      "score_mean": 54.985,
+      "weights_md5": "5c60fafbdebf7c0d48d03a5831bb073c",
+      "at": "2026-11-21 23:41:44"
+    },
+    {
+      "round": 35,
+      "seed": 1035,
+      "episodes": 200,
+      "score_mean": 64.43,
+      "weights_md5": "59287d3af4a908a43042828f3a9f5e61",
+      "at": "2026-11-21 23:42:07"
+    },
+    {
+      "round": 36,
+      "seed": 1036,
+      "episodes": 200,
+      "score_mean": 53.775,
+      "weights_md5": "59287d3af4a908a43042828f3a9f5e61",
+      "at": "2026-11-21 23:42:21"
+    },
+    {
+      "round": 37,
+      "seed": 1037,
+      "episodes": 200,
+      "score_mean": 58.35,
+      "weights_md5": "59287d3af4a908a43042828f3a9f5e61",
+      "at": "2026-11-21 23:42:37"
+    },
+    {
+      "round": 38,
+      "seed": 1038,
+      "episodes": 200,
+      "score_mean": 56.095,
+      "weights_md5": "59287d3af4a908a43042828f3a9f5e61",
+      "at": "2026-11-21 23:42:52"
+    },
+    {
+      "round": 39,
+      "seed": 1039,
+      "episodes": 200,
+      "score_mean": 54.305,
+      "weights_md5": "59287d3af4a908a43042828f3a9f5e61",
+      "at": "2026-11-21 23:43:07"
+    },
+    {
+      "round": 40,
+      "seed": 1040,
+      "episodes": 200,
+      "score_mean": 56.82,
+      "weights_md5": "59287d3af4a908a43042828f3a9f5e61",
+      "at": "2026-11-21 23:43:22"
+    },
+    {
+      "round": 41,
+      "seed": 1041,
+      "episodes": 200,
+      "score_mean": 59.985,
+      "weights_md5": "59287d3af4a908a43042828f3a9f5e61",
+      "at": "2026-11-21 23:43:39"
+    },
+    {
+      "round": 42,
+      "seed": 1042,
+      "episodes": 200,
+      "score_mean": 61.87,
+      "weights_md5": "59287d3af4a908a43042828f3a9f5e61",
+      "at": "2026-11-21 23:43:55"
+    },
+    {
+      "round": 43,
+      "seed": 1043,
+      "episodes": 200,
+      "score_mean": 63.045,
+      "weights_md5": "59287d3af4a908a43042828f3a9f5e61",
+      "at": "2026-11-21 23:44:12"
+    },
+    {
+      "round": 44,
+      "seed": 1044,
+      "episodes": 200,
+      "score_mean": 62.295,
+      "weights_md5": "59287d3af4a908a43042828f3a9f5e61",
+      "at": "2026-11-21 23:44:29"
+    },
+    {
+      "round": 45,
+      "seed": 1045,
+      "episodes": 200,
+      "score_mean": 58.91,
+      "weights_md5": "59287d3af4a908a43042828f3a9f5e61",
+      "at": "2026-11-21 23:44:45"
+    },
+    {
+      "round": 46,
+      "seed": 1046,
+      "episodes": 200,
+      "score_mean": 56.19,
+      "weights_md5": "59287d3af4a908a43042828f3a9f5e61",
+      "at": "2026-11-21 23:45:00"
+    },
+    {
+      "round": 47,
+      "seed": 1047,
+      "episodes": 200,
+      "score_mean": 59.4,
+      "weights_md5": "59287d3af4a908a43042828f3a9f5e61",
+      "at": "2026-11-21 23:45:16"
+    },
+    {
+      "round": 48,
+      "seed": 1048,
+      "episodes": 200,
+      "score_mean": 52.155,
+      "weights_md5": "59287d3af4a908a43042828f3a9f5e61",
+      "at": "2026-11-21 23:45:30"
+    },
+    {
+      "round": 49,
+      "seed": 1049,
+      "episodes": 200,
+      "score_mean": 66.33,
+      "weights_md5": "59287d3af4a908a43042828f3a9f5e61",
+      "at": "2026-11-21 23:45:48"
+    }
+  ],
+  "note": "w128 前向预算台账：每跑一次 200 局记一条"
+}

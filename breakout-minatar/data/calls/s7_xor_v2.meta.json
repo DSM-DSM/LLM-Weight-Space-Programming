@@ -1,0 +1,6 @@
+{
+  "run_id": "s7_xor_v2",
+  "purpose": "XOR v2：强制先逐点验算再给参数",
+  "created": "2026-11-19T00:06:44+08:00",
+  "format": "JSONL，一行一次调用；字段见 s7_archive.py 模块注释"
+}

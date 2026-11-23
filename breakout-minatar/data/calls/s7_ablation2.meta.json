@@ -1,0 +1,6 @@
+{
+  "run_id": "s7_ablation2",
+  "purpose": "六槽位三对照 + 稠密升级版（每格都给值）",
+  "created": "2026-11-18T23:51:56+08:00",
+  "format": "JSONL，一行一次调用；字段见 s7_archive.py 模块注释"
+}

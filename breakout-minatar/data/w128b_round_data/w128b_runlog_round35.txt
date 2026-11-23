@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "D:\AI-Company\AI-Company-s7_weightgen\_w128b_runner.py", line 27, in <module>
+    F.cmd_round(k, str(ROOT / ("w128b_diag/w128b_round%d_diag.json" % k)))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Company\AI-Company-s7_weightgen\w128b_forward.py", line 539, in cmd_round
+    net, prm, comps = build.make_net(enc, params, verbose=True)
+                      ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Company\AI-Company-s7_weightgen\w128b_build.py", line 614, in make_net
+    comps = solve_comps(enc, p)
+  File "D:\AI-Company\AI-Company-s7_weightgen\w128b_build.py", line 501, in solve_comps
+    net0 = build(p)
+  File "D:\AI-Company\AI-Company-s7_weightgen\w128b_build.py", line 292, in build
+    ladder(L["U_AUP2_S"], lambda r, c: (c + r) + off_up2, TU)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Company\AI-Company-s7_weightgen\w128b_build.py", line 267, in ladder
+    w1[u, idx(r, c, 3)] = p["k_s"] * f(r, c)
+    ~~^^^^^^^^^^^^^^^^^
+IndexError: index 128 is out of bounds for axis 0 with size 128

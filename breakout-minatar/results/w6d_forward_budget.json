@@ -1,0 +1,86 @@
+{
+  "max_forward": 10,
+  "used": [
+    {
+      "round": 0,
+      "seed": 100,
+      "episodes": 100,
+      "score_mean": 34.9,
+      "weights_md5": "e95c02183262a89ba0dafe6dbc5a94a2",
+      "at": "2026-11-21 22:33:26"
+    },
+    {
+      "round": 1,
+      "seed": 101,
+      "episodes": 100,
+      "score_mean": 20.07,
+      "weights_md5": "7b65ba5a054b75cbfda88043c1a547f9",
+      "at": "2026-11-21 22:38:21"
+    },
+    {
+      "round": 2,
+      "seed": 102,
+      "episodes": 100,
+      "score_mean": 30.69,
+      "weights_md5": "dbb5aed219c75180fe06774533aa0472",
+      "at": "2026-11-21 22:38:54"
+    },
+    {
+      "round": 3,
+      "seed": 103,
+      "episodes": 100,
+      "score_mean": 0.51,
+      "weights_md5": "b3edb422d628b87f845cf2b6c7409cf5",
+      "at": "2026-11-21 22:39:09"
+    },
+    {
+      "round": 4,
+      "seed": 104,
+      "episodes": 100,
+      "score_mean": 1.45,
+      "weights_md5": "f97716c6c6f5cdafdf7977a54b078dc4",
+      "at": "2026-11-21 22:40:51"
+    },
+    {
+      "round": 5,
+      "seed": 105,
+      "episodes": 100,
+      "score_mean": 3.29,
+      "weights_md5": "6997d11b479e8c04999f9ffcc2ab8965",
+      "at": "2026-11-21 22:41:27"
+    },
+    {
+      "round": 6,
+      "seed": 106,
+      "episodes": 100,
+      "score_mean": 44.55,
+      "weights_md5": "e95c02183262a89ba0dafe6dbc5a94a2",
+      "at": "2026-11-21 22:42:27"
+    },
+    {
+      "round": 7,
+      "seed": 107,
+      "episodes": 100,
+      "score_mean": 18.84,
+      "weights_md5": "b0d380afa88338b1ab0e5fbaeb725685",
+      "at": "2026-11-21 22:44:58"
+    },
+    {
+      "round": 8,
+      "seed": 108,
+      "episodes": 100,
+      "score_mean": 39.63,
+      "weights_md5": "6d17517f861e4a1236fa5ccbd8e75610",
+      "at": "2026-11-21 22:45:42"
+    },
+    {
+      "round": 9,
+      "seed": 109,
+      "episodes": 100,
+      "score_mean": 34.53,
+      "weights_md5": "e95c02183262a89ba0dafe6dbc5a94a2",
+      "at": "2026-11-21 22:45:58"
+    }
+  ],
+  "note": "w6d 前向预算台账：每跑一次 100 局记一条"
+}

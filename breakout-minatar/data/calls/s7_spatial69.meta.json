@@ -1,0 +1,6 @@
+{
+  "run_id": "s7_spatial69",
+  "purpose": "空间语义对照：0v1 / 3v8 / 6v9 三任务，四条件各 5 次",
+  "created": "2026-11-19T00:02:52+08:00",
+  "format": "JSONL，一行一次调用；字段见 s7_archive.py 模块注释"
+}

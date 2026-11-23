@@ -1,0 +1,6 @@
+{
+  "run_id": "s7_spatial",
+  "purpose": "空间语义对照：网格与数字部位对应关系（B 为基线）",
+  "created": "2026-11-18T23:57:02+08:00",
+  "format": "JSONL，一行一次调用；字段见 s7_archive.py 模块注释"
+}

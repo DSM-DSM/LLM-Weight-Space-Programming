@@ -1,0 +1,274 @@
+{
+  "params": {
+    "k_s": 0.6,
+    "K_e": 4.0,
+    "K_g": 6.0,
+    "K_dy": 12.0,
+    "K_c": 6.0,
+    "K_off": 150.0,
+    "K_p": 1.0,
+    "C_out": 8.0,
+    "dz": 1.5,
+    "calib": [
+      57.017808,
+      -10.000005,
+      -11.983084,
+      0.000887
+    ],
+    "n_dn": 10,
+    "tau_dn0": 0.5,
+    "tau_dn_step": 1.0,
+    "n_up": 6,
+    "tau_up0": 0.5,
+    "tau_up_step": 2.0,
+    "asc_w": 2.0,
+    "lead": 0.0,
+    "dwell": 0.0,
+    "hold_r8": 0,
+    "hold_M": 400.0,
+    "lead_dir": 0.0,
+    "phase_fix": true,
+    "dir_wall_fix": true,
+    "use_asc": true
+  },
+  "n_params": 67590,
+  "calib": {
+    "calib": [
+      57.017808,
+      -10.000005,
+      -11.983084,
+      0.000887
+    ],
+    "probe_resid": [
+      -0.0,
+      0.0001,
+      -0.0001,
+      0.0,
+      -31.8168,
+      31.6326,
+      0.1842
+    ],
+    "probes": [
+      {
+        "r": 6,
+        "c": 3,
+        "tr": 5,
+        "tc": 2,
+        "pad": 5,
+        "phase": 1
+      },
+      {
+        "r": 6,
+        "c": 6,
+        "tr": 5,
+        "tc": 7,
+        "pad": 4,
+        "phase": 1
+      },
+      {
+        "r": 4,
+        "c": 1,
+        "tr": 3,
+        "tc": 2,
+        "pad": 2,
+        "phase": 1
+      },
+      {
+        "r": 4,
+        "c": 2,
+        "tr": 5,
+        "tc": 1,
+        "pad": 8,
+        "phase": -1
+      },
+      {
+        "r": 5,
+        "c": 0,
+        "tr": 6,
+        "tc": 1,
+        "pad": 7,
+        "phase": -1
+      },
+      {
+        "r": 4,
+        "c": 7,
+        "tr": 5,
+        "tc": 8,
+        "pad": 1,
+        "phase": -1
+      },
+      {
+        "r": 6,
+        "c": 3,
+        "tr": 7,
+        "tc": 4,
+        "pad": 4,
+        "phase": -1
+      }
+    ]
+  },
+  "agree_dn": 1.0,
+  "agree_up": 0.9005555555555556,
+  "agree_up_r4": 0.901,
+  "n_up_r4": 1000,
+  "agree_all": 0.9473529411764706,
+  "n_states": 3400,
+  "aim_map": {
+    "desc": {
+      "n": 160,
+      "err_mean": 0.0,
+      "err_abs_mean": 0.0,
+      "err_abs_max": 0.0,
+      "err_abs_le_0p5": 1.0,
+      "err_abs_le_1p5": 1.0,
+      "err_abs_mean_even_landing": 0.0,
+      "err_abs_mean_odd_landing": 0.0,
+      "worst": [
+        {
+          "r": 1,
+          "c": 0,
+          "tr": 0,
+          "tc": 1,
+          "s": -1,
+          "land": 6,
+          "aim": 6.0,
+          "err": 0.0,
+          "live": true
+        },
+        {
+          "r": 1,
+          "c": 0,
+          "tr": 0,
+          "tc": 0,
+          "s": 1,
+          "land": 7,
+          "aim": 7.0,
+          "err": 0.0,
+          "live": true
+        },
+        {
+          "r": 1,
+          "c": 1,
+          "tr": 0,
+          "tc": 0,
+          "s": 1,
+          "land": 8,
+          "aim": 8.0,
+          "err": 0.0,
+          "live": true
+        },
+        {
+          "r": 1,
+          "c": 1,
+          "tr": 0,
+          "tc": 2,
+          "s": -1,
+          "land": 5,
+          "aim": 5.0,
+          "err": 0.0,
+          "live": true
+        },
+        {
+          "r": 1,
+          "c": 2,
+          "tr": 0,
+          "tc": 1,
+          "s": 1,
+          "land": 9,
+          "aim": 9.0,
+          "err": 0.0,
+          "live": true
+        },
+        {
+          "r": 1,
+          "c": 2,
+          "tr": 0,
+          "tc": 3,
+          "s": -1,
+          "land": 4,
+          "aim": 4.0,
+          "err": 0.0,
+          "live": true
+        }
+      ]
+    },
+    "asc": {
+      "n": 180,
+      "err_mean": 0.2556,
+      "err_abs_mean": 0.5444,
+      "err_abs_max": 9.0,
+      "err_abs_le_0p5": 0.5,
+      "err_abs_le_1p5": 0.9944,
+      "err_abs_mean_even_landing": 0.0,
+      "err_abs_mean_odd_landing": 1.0889,
+      "worst": [
+        {
+          "r": 8,
+          "c": 0,
+          "tr": 9,
+          "tc": 1,
+          "s": -1,
+          "land": 9,
+          "aim": 0.0,
+          "err": -9.0,
+          "live": true
+        },
+        {
+          "r": 0,
+          "c": 0,
+          "tr": 1,
+          "tc": 1,
+          "s": -1,
+          "land": 1,
+          "aim": 2.0,
+          "err": 1.0,
+          "live": true
+        },
+        {
+          "r": 0,
+          "c": 1,
+          "tr": 1,
+          "tc": 0,
+          "s": 1,
+          "land": 3,
+          "aim": 4.0,
+          "err": 1.0,
+          "live": true
+        },
+        {
+          "r": 0,
+          "c": 3,
+          "tr": 1,
+          "tc": 2,
+          "s": 1,
+          "land": 5,
+          "aim": 6.0,
+          "err": 1.0,
+          "live": true
+        },
+        {
+          "r": 0,
+          "c": 3,
+          "tr": 1,
+          "tc": 4,
+          "s": -1,
+          "land": 1,
+          "aim": 2.0,
+          "err": 1.0,
+          "live": true
+        },
+        {
+          "r": 0,
+          "c": 5,
+          "tr": 1,
+          "tc": 4,
+          "s": 1,
+          "land": 7,
+          "aim": 8.0,
+          "err": 1.0,
+          "live": true
+        }
+      ]
+    }
+  }
+}

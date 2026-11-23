@@ -1,0 +1,31 @@
+{
+ "delivered_from_round": 50,
+ "rule": "候选可分地更高才交付候选，否则交付基线",
+ "endpoint_comparison": {
+  "delta": 40.471,
+  "se_delta": 11.366,
+  "ci95_delta": [
+   18.195,
+   62.747
+  ],
+  "separable": true,
+  "verdict": "定版均值超出基线的 95% 带（Δ=+40.471，±22.276）",
+  "cap_share_delta": 0.025
+ },
+ "reason": "定版候选（R46-50）比基线块（R41-45）可分地更高：Δ=+40.471，95% 区间 [+18.195, +62.747]",
+ "delivered_npz": "w96b_dsh.npz",
+ "baseline_block": [
+  41,
+  42,
+  43,
+  44,
+  45
+ ],
+ "candidate_block": [
+  46,
+  47,
+  48,
+  49,
+  50
+ ]
+}

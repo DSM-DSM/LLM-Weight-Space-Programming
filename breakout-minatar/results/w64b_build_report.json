@@ -1,0 +1,503 @@
+{
+  "w6d_file": "D:\\博士课程\\数据科学中的计算机技能Ⅰ\\新方向\\s7_weightgen\\w6d_dsh.npz",
+  "w6d_md5": "e95c02183262a89ba0dafe6dbc5a94a2",
+  "w6d_array_md5": "d879b02e46c38068552e02e5e2108f95",
+  "n_params_ref": 43014,
+  "rebuild_max_abs_diff": 0.0,
+  "rebuild_max_abs_diff_detail": {
+    "w1": 0.0,
+    "b1": 0.0,
+    "w2": 0.0,
+    "b2": 0.0,
+    "w3": 0.0,
+    "b3": 0.0
+  },
+  "rebuild_array_md5": "d879b02e46c38068552e02e5e2108f95",
+  "recalib_beta": 21.089644,
+  "recalib_beta_equals_w6d": true,
+  "recalib_residual_p0": 0.486528,
+  "slope_per_column": 32.092667,
+  "deriv_beta_2C_out": 16.0,
+  "slope_note": "实测每列读数斜率；它与 ∂diff/∂β = 2·C_out = 16 不是同一个量，w6d 当年把 3 列的差分除以 6，留下了 ~0.63 度量残差（本单沿用不改）",
+  "rebuild_from_recalib_max_abs_diff": 0.0,
+  "bitwise_equal": true,
+  "n_params_built": 43014,
+  "plan": [
+    {
+      "round": 0,
+      "stage": "S1 起点",
+      "title": "w6d 权重逐位重建（anchor）",
+      "over": {},
+      "intent": "第 0 轮不写新东西：直接跑 w6d_dsh.npz 的权重，检验 200 局口径下能否复现 38.374 的 1,000 局终评（同 seed 1000 的 200 局读数是 36.91）。"
+    },
+    {
+      "round": 1,
+      "stage": "S1 帧数补偿",
+      "title": "t_off=1：线性形里多算 1 帧（先加后折）",
+      "over": {
+        "t_off": 1.0
+      },
+      "intent": "接球那 2~3 帧 t=8−球行≤0，落点估计退化成球列 ⇒ 死区判不动。把帧数 +1 后，球行 8 时估计变成 c+s，不再等于挡板当前位置。"
+    },
+    {
+      "round": 2,
+      "stage": "S1 帧数补偿",
+      "title": "t_off=2",
+      "over": {
+        "t_off": 2.0
+      },
+      "intent": "同上，补偿量加到 2 帧；用于看「补偿量 → 分数」是否单调。"
+    },
+    {
+      "round": 3,
+      "stage": "S1 帧数补偿",
+      "title": "t_off=3",
+      "over": {
+        "t_off": 3.0
+      },
+      "intent": "3 帧已经接近「球一个来回把落点推出去 9~10 列」所需的一半，看是否过冲。"
+    },
+    {
+      "round": 4,
+      "stage": "S1 死区",
+      "title": "dz=0.5（死区 ±0.25 列）",
+      "over": {
+        "dz": 0.5
+      },
+      "intent": "w6d 的死区是 ±0.5 列。收窄到 ±0.25 列，看对齐帧是否因为软台阶读数而开始动。"
+    },
+    {
+      "round": 5,
+      "stage": "S1 死区",
+      "title": "dz=0.25（死区 ±0.125 列）",
+      "over": {
+        "dz": 0.25
+      },
+      "intent": "再收窄一档，检查是否出现抖动（挡板在相邻列来回）。"
+    },
+    {
+      "round": 6,
+      "stage": "S1 死区",
+      "title": "dz=1.5（死区 ±0.75 列，加宽）",
+      "over": {
+        "dz": 1.5
+      },
+      "intent": "反向对照：加宽死区，若分数明显上升则说明抖动大于迟钝。"
+    },
+    {
+      "round": 7,
+      "stage": "S1 死区",
+      "title": "dz=2.0（死区 ±1.0 列）",
+      "over": {
+        "dz": 2.0
+      },
+      "intent": "继续加宽到「差 1 列不动」，直击 w6d 掉球明细里最常见的「挡板偏右 1 列」。"
+    },
+    {
+      "round": 8,
+      "stage": "S1 非对称死区",
+      "title": "dz_pos=2.0 / dz_neg=1.0",
+      "over": {
+        "dz_pos": 2.0,
+        "dz_neg": 1.0
+      },
+      "intent": "w6d 第 0 轮掉球明细：挡板偏右 1 列 66 次、偏左 1 列仅 7 次 ⇒ 只加宽「往右」的死区。"
+    },
+    {
+      "round": 9,
+      "stage": "S1 非对称死区",
+      "title": "dz_pos=1.0 / dz_neg=2.0",
+      "over": {
+        "dz_pos": 1.0,
+        "dz_neg": 2.0
+      },
+      "intent": "对称性对照：若两个方向都该加宽，这条应与上一条同向；若相反，说明是方向偏置问题。"
+    },
+    {
+      "round": 10,
+      "stage": "S2 前瞻",
+      "title": "lead=0.5（use_lead）",
+      "over": {
+        "use_lead": true,
+        "lead": 0.5
+      },
+      "intent": "w3 常数偏移版前瞻：读数整体减 2·lead。w6d 试过 lead=1 并判有害，这里从头扫小步。"
+    },
+    {
+      "round": 11,
+      "stage": "S2 前瞻",
+      "title": "lead=1.0",
+      "over": {
+        "use_lead": true,
+        "lead": 1.0
+      },
+      "intent": "复跑 w6d 判有害的那一档，在 200 局口径下确认它到底是真有害还是噪声。"
+    },
+    {
+      "round": 12,
+      "stage": "S2 前瞻",
+      "title": "lead=1.5",
+      "over": {
+        "use_lead": true,
+        "lead": 1.5
+      },
+      "intent": "超过 1 列后挡板会持续过冲，理论上应更差；用它给「前瞻的天花板」定界。"
+    },
+    {
+      "round": 13,
+      "stage": "S2 前瞻",
+      "title": "lead=2.0",
+      "over": {
+        "use_lead": true,
+        "lead": 2.0
+      },
+      "intent": "2 列前瞻 = 想把 sticky 掉的 0.1 列/帧也补上；检查是否反而来回抖。"
+    },
+    {
+      "round": 14,
+      "stage": "S2 前瞻",
+      "title": "lead=-0.5（反向对照）",
+      "over": {
+        "use_lead": true,
+        "lead": -0.5
+      },
+      "intent": "反向：瞄准点往球的来向后撤半列。若分数上升，说明 w6d 的落点估计其实**超前**。"
+    },
+    {
+      "round": 15,
+      "stage": "S2 前瞻",
+      "title": "lead=-1.0",
+      "over": {
+        "use_lead": true,
+        "lead": -1.0
+      },
+      "intent": "反向对照的下一档。"
+    },
+    {
+      "round": 16,
+      "stage": "S2 前瞻×补偿",
+      "title": "t_off=1 + lead=-0.5",
+      "over": {
+        "t_off": 1.0,
+        "use_lead": true,
+        "lead": -0.5
+      },
+      "intent": "折返前多算 1 帧、折返后撤回 0.5 列：检验「先加后折」与「读数偏移」能否互补。"
+    },
+    {
+      "round": 17,
+      "stage": "S2 前瞻×补偿",
+      "title": "t_off=1 + lead=0.5",
+      "over": {
+        "t_off": 1.0,
+        "use_lead": true,
+        "lead": 0.5
+      },
+      "intent": "同向叠加：补偿量合起来约 1.5 列。"
+    },
+    {
+      "round": 18,
+      "stage": "S2 前瞻×补偿",
+      "title": "t_off=-1",
+      "over": {
+        "t_off": -1.0
+      },
+      "intent": "帧数反向补偿：先加后折的 t_off 取 −1，等价于「比真落点早 1 帧」。"
+    },
+    {
+      "round": 19,
+      "stage": "S2 前瞻×补偿",
+      "title": "t_off=-2",
+      "over": {
+        "t_off": -2.0
+      },
+      "intent": "继续减；若两个方向都掉分，说明补偿项本身是中性的，瓶颈不在这里。"
+    },
+    {
+      "round": 20,
+      "stage": "S3 方向微推",
+      "title": "align_nudge=0.25",
+      "over": {
+        "align_nudge": 0.25
+      },
+      "intent": "让读数带 2·a·S⁺：对齐时也朝球的行进方向偏 0.25 列。"
+    },
+    {
+      "round": 21,
+      "stage": "S3 方向微推",
+      "title": "align_nudge=0.5",
+      "over": {
+        "align_nudge": 0.5
+      },
+      "intent": "0.5 列刚好把 ±0.5 列死区的一半顶掉，是「对齐帧开始动」的第一档。"
+    },
+    {
+      "round": 22,
+      "stage": "S3 方向微推",
+      "title": "align_nudge=0.75",
+      "over": {
+        "align_nudge": 0.75
+      },
+      "intent": "0.75 列：对齐帧稳定朝球动，差 1 列时仍按原方向。"
+    },
+    {
+      "round": 23,
+      "stage": "S3 方向微推",
+      "title": "align_nudge=1.0",
+      "over": {
+        "align_nudge": 1.0
+      },
+      "intent": "1 列：等价于朝球行方向瞄准 1 列（与 lead=1 的区别是它随方向变号）。"
+    },
+    {
+      "round": 24,
+      "stage": "S3 方向微推",
+      "title": "align_nudge=1.5",
+      "over": {
+        "align_nudge": 1.5
+      },
+      "intent": "1.5 列：开始出现「对齐帧过冲」，用于给微推的天花板定界。"
+    },
+    {
+      "round": 25,
+      "stage": "S3 方向微推",
+      "title": "align_nudge=2.0",
+      "over": {
+        "align_nudge": 2.0
+      },
+      "intent": "2 列：预期过冲明显。"
+    },
+    {
+      "round": 26,
+      "stage": "S3 方向微推",
+      "title": "align_nudge=-0.5（反号对照）",
+      "over": {
+        "align_nudge": -0.5
+      },
+      "intent": "反号：对齐帧朝球的**来向**偏。若与 +0.5 一样掉分，说明对齐帧动不动不是关键。"
+    },
+    {
+      "round": 27,
+      "stage": "S3 方向微推",
+      "title": "align_nudge=0.5 + dz=0.5",
+      "over": {
+        "align_nudge": 0.5,
+        "dz": 0.5
+      },
+      "intent": "微推与收窄死区同向叠加：两者都在「让对齐帧动起来」，需要确认不是重复作用。"
+    },
+    {
+      "round": 28,
+      "stage": "S3 方向微推",
+      "title": "align_nudge=0.5 + dz=1.5",
+      "over": {
+        "align_nudge": 0.5,
+        "dz": 1.5
+      },
+      "intent": "微推配加宽死区：只有球行靠近底部时读数才有 2a 的偏移，看这种组合是否更稳。"
+    },
+    {
+      "round": 29,
+      "stage": "S3 方向微推",
+      "title": "align_nudge=0.25 + t_off=1",
+      "over": {
+        "align_nudge": 0.25,
+        "t_off": 1.0
+      },
+      "intent": "M1 与 M3 的组合：一个改折返前的帧数，一个改读数的方向符号。"
+    },
+    {
+      "round": 30,
+      "stage": "S4 门控微推",
+      "title": "bottom_boost=0.5（球行≥7 才生效）",
+      "over": {
+        "bottom_boost": 0.5
+      },
+      "intent": "M4 第一档：只在球行 ≥ 7（t≤1，也就是接球那 1~2 帧）朝球的行进方向推 0.5 列。它就是 w6d 诊断里「接球帧行差为 0、落点估计等于挡板当前位置」的直接补丁。"
+    },
+    {
+      "round": 31,
+      "stage": "S4 门控微推",
+      "title": "bottom_boost=1.0",
+      "over": {
+        "bottom_boost": 1.0
+      },
+      "intent": "1 列：贴底帧完全越出死区（2·1=2 度量 > dz=1），等价于「贴底必朝球侧动」。"
+    },
+    {
+      "round": 32,
+      "stage": "S4 门控微推",
+      "title": "bottom_boost=1.5",
+      "over": {
+        "bottom_boost": 1.5
+      },
+      "intent": "1.5 列：越过死区再加半列余量。"
+    },
+    {
+      "round": 33,
+      "stage": "S4 门控微推",
+      "title": "bottom_boost=2.0",
+      "over": {
+        "bottom_boost": 2.0
+      },
+      "intent": "2 列：贴底帧按 2 列速度推进，检查是否过度。"
+    },
+    {
+      "round": 34,
+      "stage": "S4 门控微推",
+      "title": "bottom_boost=3.0",
+      "over": {
+        "bottom_boost": 3.0
+      },
+      "intent": "3 列：给出上限侧的形状。"
+    },
+    {
+      "round": 35,
+      "stage": "S4 门控微推",
+      "title": "bottom_boost=1.0 + bot_row=5.5",
+      "over": {
+        "bottom_boost": 1.0,
+        "bot_row": 5.5
+      },
+      "intent": "把门控从球行 ≥7 放宽到 ≥6（t ≤ 2，覆盖 w6d 说的「2~3 帧」上限）。"
+    },
+    {
+      "round": 36,
+      "stage": "S4 门控微推",
+      "title": "bottom_boost=1.0 + bot_row=7.5",
+      "over": {
+        "bottom_boost": 1.0,
+        "bot_row": 7.5
+      },
+      "intent": "把门控收紧到球行 ≥8（只覆盖最后 1 帧），用于判断「2~3 帧」里哪几帧才是关键。"
+    },
+    {
+      "round": 37,
+      "stage": "S4 门控微推",
+      "title": "bottom_boost=1.0 + K_b=12",
+      "over": {
+        "bottom_boost": 1.0,
+        "K_b": 12.0
+      },
+      "intent": "加陡门控阈值：K_b=6 时 tanh 在球行 6/7 之间过渡，K_b=12 变成几乎硬开关。"
+    },
+    {
+      "round": 38,
+      "stage": "S4 门控微推",
+      "title": "bottom_boost=1.0 + dz=0.5",
+      "over": {
+        "bottom_boost": 1.0,
+        "dz": 0.5
+      },
+      "intent": "门控微推配收窄死区：检查两者是否叠加出抖动。"
+    },
+    {
+      "round": 39,
+      "stage": "S4 门控微推",
+      "title": "bottom_boost=1.0 + dz=1.5",
+      "over": {
+        "bottom_boost": 1.0,
+        "dz": 1.5
+      },
+      "intent": "门控微推配加宽死区：若不贴底时抖动是主要损失，这一档应当最好。"
+    },
+    {
+      "round": 40,
+      "stage": "S5 增益",
+      "title": "K_e=2.0（挡板阶梯变软）",
+      "over": {
+        "K_e": 2.0
+      },
+      "intent": "挡板累积 ΣPd_j 的斜率减半 ⇒ 挡板列读数更软，检查是否减轻台阶错位。"
+    },
+    {
+      "round": 41,
+      "stage": "S5 增益",
+      "title": "K_e=8.0（挡板阶梯变硬）",
+      "over": {
+        "K_e": 8.0
+      },
+      "intent": "斜率加倍。"
+    },
+    {
+      "round": 42,
+      "stage": "S5 增益",
+      "title": "K_off=80（选通更硬）",
+      "over": {
+        "K_off": 80.0
+      },
+      "intent": "方向软选通的压制度加倍，检查「不活跃族残留」是否在拖后腿。"
+    },
+    {
+      "round": 43,
+      "stage": "S5 增益",
+      "title": "k_s=0.8（阈值台阶更陡）",
+      "over": {
+        "k_s": 0.8
+      },
+      "intent": "四族阈值单元的斜率变陡 ⇒ 落点估计更接近精确整数台阶，但门槛更不许误差。"
+    },
+    {
+      "round": 44,
+      "stage": "S5 增益",
+      "title": "C_out=16（读数斜率加倍）",
+      "over": {
+        "C_out": 16.0
+      },
+      "intent": "w3 斜率 C 加倍 ⇒ 软读数被放大。"
+    },
+    {
+      "round": 45,
+      "stage": "S5 结构",
+      "title": "use_dwell=True（贴墙停留方向修正）",
+      "over": {
+        "use_dwell": true,
+        "bottom_boost": 0.0
+      },
+      "intent": "补 w6d 第 0 轮诊断里的第二类掉球：贴墙停留帧的方向由 b−l=0 判成 +1。注意本档必须关掉 M4（两者抢 spare 单元 51/52）。"
+    },
+    {
+      "round": 46,
+      "stage": "S5 结构",
+      "title": "use_asc=True（上升相两族 + 相位选通）",
+      "over": {
+        "use_asc": true,
+        "bottom_boost": 0.0
+      },
+      "intent": "w6d 因单元不够没做的上升相族（12 单元 + DY）。它理论上能提前 2~3 帧起步，但 w6d 的粗版掉到 1.45/3.29——这一档是「按原样再验一次」。"
+    },
+    {
+      "round": 47,
+      "stage": "S5 结构",
+      "title": "use_dwell + use_asc 同开",
+      "over": {
+        "use_dwell": true,
+        "use_asc": true,
+        "bottom_boost": 0.0
+      },
+      "intent": "两族一起开会不会互相破坏选通。"
+    },
+    {
+      "round": 48,
+      "stage": "S5 结构",
+      "title": "use_push=True（fold_aware）",
+      "over": {
+        "use_push": true,
+        "bottom_boost": 0.0
+      },
+      "intent": "w6d 反省「接球帧归到上升相」的开关，带贴墙折返感知。"
+    },
+    {
+      "round": 49,
+      "stage": "S5 结构",
+      "title": "use_push=True（fold_aware=False）",
+      "over": {
+        "use_push": true,
+        "fold_aware": false,
+        "bottom_boost": 0.0
+      },
+      "intent": "同上但去掉折返感知，用于把「相位归错」与「折返感知」分开。"
+    }
+  ],
+  "n_params": 43014
+}

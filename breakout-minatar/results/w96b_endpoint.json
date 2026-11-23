@@ -1,0 +1,123 @@
+{
+ "note": "最后两组 5×200 局读数合成 1,000 局终评；与 w96 的 287.894 同口径",
+ "base_block_rounds": [
+  41,
+  42,
+  43,
+  44,
+  45
+ ],
+ "final_block_rounds": [
+  46,
+  47,
+  48,
+  49,
+  50
+ ],
+ "w96_eval_1000": {
+  "mean": 287.894,
+  "ci95": [
+   272.54,
+   303.248
+  ],
+  "sd": 247.725,
+  "cap_share": 0.086,
+  "cap_episodes": 86
+ },
+ "baseline": {
+  "label": "基线（w96 权重）1,000 局",
+  "rounds": [
+   41,
+   42,
+   43,
+   44,
+   45
+  ],
+  "n": 1000,
+  "n_cap": 86,
+  "cap_share": 0.086,
+  "mean": 290.851,
+  "sd": 246.653,
+  "se": 7.8,
+  "ci95": [
+   275.563,
+   306.139
+  ],
+  "median": 213.5,
+  "min": 0.0,
+  "max": 840.0,
+  "steps_mean": 3561.8,
+  "steps_median": 2600.0,
+  "cap_score_median": 819.5,
+  "cap_score_mean": 817.3,
+  "cap_steps_mean": 10000.0,
+  "noncap_mean": 241.316,
+  "score_per_step": 0.081658,
+  "quantiles": {
+   "1": 4.0,
+   "5": 17.0,
+   "25": 97.0,
+   "50": 213.5,
+   "75": 428.0,
+   "95": 815.0,
+   "99": 834.0
+  }
+ },
+ "final": {
+  "label": "定版 1,000 局",
+  "rounds": [
+   46,
+   47,
+   48,
+   49,
+   50
+  ],
+  "n": 1000,
+  "n_cap": 111,
+  "cap_share": 0.111,
+  "mean": 331.322,
+  "sd": 261.415,
+  "se": 8.267,
+  "ci95": [
+   315.119,
+   347.525
+  ],
+  "median": 266.5,
+  "min": 0.0,
+  "max": 840.0,
+  "steps_mean": 4051.1,
+  "steps_median": 3246.0,
+  "cap_score_median": 818.0,
+  "cap_score_mean": 816.66,
+  "cap_steps_mean": 10000.0,
+  "noncap_mean": 270.723,
+  "score_per_step": 0.081786,
+  "quantiles": {
+   "1": 4.0,
+   "5": 13.950000000000003,
+   "25": 107.0,
+   "50": 266.5,
+   "75": 512.5,
+   "95": 824.0,
+   "99": 834.0
+  }
+ },
+ "comparison": {
+  "delta": 40.471,
+  "se_delta": 11.366,
+  "ci95_delta": [
+   18.195,
+   62.747
+  ],
+  "separable": true,
+  "verdict": "定版均值超出基线的 95% 带（Δ=+40.471，±22.276）",
+  "cap_share_delta": 0.025
+ },
+ "cap_arithmetic": {
+  "final_n_cap": 111,
+  "final_cap_mean": 816.66,
+  "final_noncap_mean": 270.72,
+  "final_mean_without_cap_episodes": 270.72,
+  "interpretation": "把触顶局整块拿掉，均值会从 331.32 掉到 270.72（−60.60）——「消除触顶」与「抬高均值」在这套环境里是反方向的"
+ }
+}

@@ -1,0 +1,85 @@
+{
+  "round": 6,
+  "mode": "sign_product",
+  "title": "上升相剩余帧 t_up 4 → 6",
+  "params": {
+    "k_sig": 6.0,
+    "k_g": 6.0,
+    "k_w": 3.0,
+    "k_f": 6.0,
+    "k_v": 6.0,
+    "k_meas": 0.3,
+    "Kc": 6.0,
+    "K_off": 40.0,
+    "C": 6.0,
+    "dz": 0.25,
+    "stay": 4.0,
+    "mode": "sign_product",
+    "use_desc": true,
+    "use_asc": true,
+    "use_meas": true,
+    "t_up": 6.0,
+    "share_asc_gates": false,
+    "lead": 0.0,
+    "tau_a": 0.5,
+    "tau_b": -0.5,
+    "meas_gain": 1.0
+  },
+  "changes": [
+    {
+      "round": 1,
+      "key": "mode",
+      "old": "w6c_import",
+      "new": "sign_product"
+    },
+    {
+      "round": 1,
+      "key": "use_desc",
+      "old": false,
+      "new": true
+    },
+    {
+      "round": 1,
+      "key": "use_asc",
+      "old": false,
+      "new": true
+    },
+    {
+      "round": 1,
+      "key": "use_meas",
+      "old": false,
+      "new": true
+    },
+    {
+      "round": 1,
+      "key": "t_up",
+      "old": 2.0,
+      "new": 0.0
+    },
+    {
+      "round": 4,
+      "key": "t_up",
+      "old": 0.0,
+      "new": 2.0
+    },
+    {
+      "round": 5,
+      "key": "t_up",
+      "old": 2.0,
+      "new": 4.0
+    },
+    {
+      "round": 6,
+      "key": "t_up",
+      "old": 4.0,
+      "new": 6.0
+    }
+  ],
+  "note": "继续朝「更长提前量」方向扫，用来定 t_up 的可用区间。",
+  "n_params": 20486,
+  "agree_desc": 1.0,
+  "agree_asc": 1.0,
+  "agree_all": 1.0,
+  "weights_md5": "c3023930cc7734be1cc09b090bb282ff",
+  "encode6_md5": "0a8fb5830fab7e358756f77a58a19310"
+}

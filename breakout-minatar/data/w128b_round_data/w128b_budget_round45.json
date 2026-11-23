@@ -1,0 +1,17 @@
+{
+  "max_forward": 50,
+  "used": [
+    {
+      "round": 45,
+      "seed": 1045,
+      "episodes": 200,
+      "score_mean": 343.235,
+      "score_std": 266.0129,
+      "noise_band": 36.8675,
+      "max_steps_share": 0.115,
+      "weights_md5": "1447bcd300b7d980d323f33bbabc6ba3",
+      "at": "2026-11-22 00:34:37"
+    }
+  ],
+  "note": "w128b 前向预算台账：每跑一次 200 局记一条"
+}

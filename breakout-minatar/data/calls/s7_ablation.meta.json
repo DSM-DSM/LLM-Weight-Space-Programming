@@ -1,0 +1,6 @@
+{
+  "run_id": "s7_ablation",
+  "purpose": "六槽位提示词的三个对照：说明要求 × 稠密提示",
+  "created": "2026-11-18T23:47:38+08:00",
+  "format": "JSONL，一行一次调用；字段见 s7_archive.py 模块注释"
+}

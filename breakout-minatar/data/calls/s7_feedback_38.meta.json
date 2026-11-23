@@ -1,0 +1,6 @@
+{
+  "run_id": "s7_feedback_38",
+  "purpose": "前向预算迭代：给 LLM 看误判结果后能否改进权重（3 vs 8）",
+  "created": "2026-11-18T21:37:07+08:00",
+  "format": "JSONL，一行一次调用；字段见 s7_archive.py 模块注释"
+}

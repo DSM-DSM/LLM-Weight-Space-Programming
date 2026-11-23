@@ -1,0 +1,6 @@
+{
+  "run_id": "s7_rule",
+  "purpose": "规则已知任务：左上3x3 vs 右上3x3 亮度和比较（线性 + MLP）",
+  "created": "2026-11-19T00:28:59+08:00",
+  "format": "JSONL，一行一次调用；字段见 s7_archive.py 模块注释"
+}

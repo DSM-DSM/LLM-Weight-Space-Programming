@@ -1,0 +1,203 @@
+{
+  "round": 32,
+  "mode": "sign_product",
+  "title": "方向单元陡度 k_g 6 → 12（贴墙/停留帧的方向判别更硬）",
+  "params": {
+    "k_sig": 6.0,
+    "k_g": 12.0,
+    "k_w": 3.0,
+    "k_f": 6.0,
+    "k_v": 6.0,
+    "k_meas": 0.3,
+    "Kc": 6.0,
+    "K_off": 40.0,
+    "C": 10.0,
+    "dz": 0.25,
+    "stay": 8.0,
+    "mode": "sign_product",
+    "use_desc": true,
+    "use_asc": true,
+    "use_meas": true,
+    "t_up": 2.0,
+    "t_off": 0.0,
+    "use_fold": true,
+    "use_wall": true,
+    "use_product": true,
+    "share_asc_gates": true,
+    "lead": 0.0,
+    "tau_a": 0.5,
+    "tau_b": -0.5,
+    "meas_gain": 1.0
+  },
+  "changes": [
+    {
+      "round": 1,
+      "key": "mode",
+      "old": "w6c_import",
+      "new": "sign_product"
+    },
+    {
+      "round": 1,
+      "key": "use_desc",
+      "old": false,
+      "new": true
+    },
+    {
+      "round": 1,
+      "key": "use_asc",
+      "old": false,
+      "new": true
+    },
+    {
+      "round": 1,
+      "key": "use_meas",
+      "old": false,
+      "new": true
+    },
+    {
+      "round": 1,
+      "key": "t_up",
+      "old": 2.0,
+      "new": 0.0
+    },
+    {
+      "round": 4,
+      "key": "t_up",
+      "old": 0.0,
+      "new": 2.0
+    },
+    {
+      "round": 5,
+      "key": "t_up",
+      "old": 2.0,
+      "new": 4.0
+    },
+    {
+      "round": 6,
+      "key": "t_up",
+      "old": 4.0,
+      "new": 6.0
+    },
+    {
+      "round": 7,
+      "key": "stay",
+      "old": 4.0,
+      "new": 8.0
+    },
+    {
+      "round": 8,
+      "key": "C",
+      "old": 6.0,
+      "new": 10.0
+    },
+    {
+      "round": 11,
+      "key": "t_off",
+      "old": 0.0,
+      "new": 1.0
+    },
+    {
+      "round": 13,
+      "key": "t_off",
+      "old": 1.0,
+      "new": 0.0
+    },
+    {
+      "round": 14,
+      "key": "k_sig",
+      "old": 6.0,
+      "new": 12.0
+    },
+    {
+      "round": 15,
+      "key": "k_sig",
+      "old": 12.0,
+      "new": 6.0
+    },
+    {
+      "round": 16,
+      "key": "t_up",
+      "old": 6.0,
+      "new": 0.0
+    },
+    {
+      "round": 17,
+      "key": "t_up",
+      "old": 0.0,
+      "new": 2.0
+    },
+    {
+      "round": 18,
+      "key": "use_fold",
+      "old": true,
+      "new": false
+    },
+    {
+      "round": 20,
+      "key": "use_fold",
+      "old": false,
+      "new": true
+    },
+    {
+      "round": 21,
+      "key": "use_wall",
+      "old": true,
+      "new": false
+    },
+    {
+      "round": 23,
+      "key": "use_wall",
+      "old": false,
+      "new": true
+    },
+    {
+      "round": 24,
+      "key": "use_meas",
+      "old": true,
+      "new": false
+    },
+    {
+      "round": 26,
+      "key": "use_meas",
+      "old": false,
+      "new": true
+    },
+    {
+      "round": 27,
+      "key": "use_asc",
+      "old": true,
+      "new": false
+    },
+    {
+      "round": 29,
+      "key": "use_asc",
+      "old": false,
+      "new": true
+    },
+    {
+      "round": 30,
+      "key": "Kc",
+      "old": 6.0,
+      "new": 12.0
+    },
+    {
+      "round": 31,
+      "key": "Kc",
+      "old": 12.0,
+      "new": 6.0
+    },
+    {
+      "round": 32,
+      "key": "k_g",
+      "old": 6.0,
+      "new": 12.0
+    }
+  ],
+  "note": "方向单元的论证 = k_g·(球列−尾迹列) + k_w·(1−2c/9)，提高 k_g 让中间值更少。",
+  "n_params": 20486,
+  "agree_desc": 1.0,
+  "agree_asc": 1.0,
+  "agree_all": 1.0,
+  "weights_md5": "4b44a10dbc1905199081cb73ae4a18b3",
+  "encode6_md5": "0a8fb5830fab7e358756f77a58a19310"
+}

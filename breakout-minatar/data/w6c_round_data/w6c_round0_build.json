@@ -1,0 +1,19 @@
+{
+  "round": 0,
+  "title": "",
+  "npz_md5": "2d9600cbb277696c5d324e1ff976f803",
+  "snapshot": "w6c_stage_snap\\w6c_round0.npz",
+  "n_param": 20486,
+  "b3": [
+    0.5,
+    0.0,
+    -8.0,
+    0.0,
+    -8.0,
+    -8.0
+  ],
+  "lead_K": 1.4,
+  "changes_this_round": [],
+  "changes_earlier": {},
+  "time": "2026-11-21 21:48:35"
+}

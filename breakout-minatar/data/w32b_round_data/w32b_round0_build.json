@@ -1,0 +1,12 @@
+{
+  "round": 0,
+  "mode": "w6c_import",
+  "title": "w6c 原样基线（32 单元 + 10 次前向的最优配置，K=1.0 无对冲）",
+  "params": {},
+  "changes": [],
+  "note": "只读载入 w6c_dsh.npz（md5 d9515aefe259），不重造。",
+  "src_md5": "d9515aefe259f9c31c3c736f1d5eee40",
+  "n_params": 20486,
+  "weights_md5": "d9515aefe259f9c31c3c736f1d5eee40",
+  "encode6_md5": "0a8fb5830fab7e358756f77a58a19310"
+}

@@ -1,0 +1,6 @@
+{
+  "run_id": "s7_agent_38",
+  "purpose": "agent 式权重编辑：多轮历史 + 增量修改 + 只给训练样本反馈（3 vs 8）",
+  "created": "2026-11-18T22:40:04+08:00",
+  "format": "JSONL，一行一次调用；字段见 s7_archive.py 模块注释"
+}

@@ -1,0 +1,18 @@
+{
+  "weights": "w128b_dsh.npz",
+  "weights_md5_prefix": "759be5398799",
+  "seed": 1000,
+  "episode": 1,
+  "steps": 3000,
+  "score": 251,
+  "frames": 301,
+  "frame_size": [
+    470,
+    514
+  ],
+  "cell": 45,
+  "stride": 10,
+  "fps": 10.0,
+  "out": "demo_breakout.gif",
+  "size_bytes": 856030
+}

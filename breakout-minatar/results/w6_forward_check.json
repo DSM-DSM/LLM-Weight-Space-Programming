@@ -1,0 +1,70 @@
+{
+  "state_source": "MinAtar Breakout 作者原版 Env（D:\\博士课程\\数据科学中的计算机技能Ⅰ\\新方向\\s7_weightgen\\code\\minatar_breakout.py，md5=4fc13d13525c975bfc92c16f7dd85e23）随机动作采样；编码用 code/encode6.py（md5=0a8fb5830fab7e358756f77a58a19310，未修改）",
+  "n_states": 200,
+  "logit_std": 5.131829,
+  "logit_std_per_action": [
+    0.0,
+    5.890423,
+    0.0,
+    5.953841,
+    0.0,
+    0.0
+  ],
+  "logit_mean_per_action": [
+    0.0,
+    -2.919759,
+    -8.0,
+    0.839718,
+    -8.0,
+    -8.0
+  ],
+  "left_right_response": {
+    "corr": 0.913267,
+    "sign_agree": 1.0,
+    "mean_diff_ball_right": 13.8829,
+    "mean_diff_aligned": -0.0973,
+    "mean_diff_ball_left": -10.1601,
+    "n_ball_right": 107,
+    "n_aligned": 21,
+    "n_ball_left": 72
+  },
+  "action_hist": {
+    "0": 21,
+    "1": 72,
+    "2": 0,
+    "3": 107,
+    "4": 0,
+    "5": 0
+  },
+  "param_check": {
+    "w1": [
+      32,
+      600
+    ],
+    "b1": [
+      32
+    ],
+    "w2": [
+      32,
+      32
+    ],
+    "b2": [
+      32
+    ],
+    "w3": [
+      6,
+      32
+    ],
+    "b3": [
+      6
+    ],
+    "n_param": 20486,
+    "n_param_expected": 20486,
+    "all_float64": true,
+    "ok": true
+  },
+  "h1_abs_mean": 0.451643,
+  "h1_saturated_frac": 0.059219,
+  "h2_abs_mean": 0.456917,
+  "h2_saturated_frac": 0.057656
+}
