@@ -1,0 +1,420 @@
+{
+ "checks": [
+  {
+   "name": "encoder: FLAT_DIM==800",
+   "ok": true,
+   "detail": "800"
+  },
+  {
+   "name": "encoder: N_CH==8 且 (10,10,8)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "encoder: VEL_SCALE==6.0",
+   "ok": true,
+   "detail": "6.0"
+  },
+  {
+   "name": "encoder: 有 encode/reset/flatten",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "encoder: 复用 v1（ch0..ch5 同一段代码）",
+   "ok": true,
+   "detail": "/data2/atari_work/code/atari_encode.py"
+  },
+  {
+   "name": "enc json: verdict = 可行",
+   "ok": true,
+   "detail": "可行"
+  },
+  {
+   "name": "enc json: 方向可观测率 >= 0.95",
+   "ok": true,
+   "detail": "0.9931"
+  },
+  {
+   "name": "enc json: 落点误差中位 <= 0.6 列",
+   "ok": true,
+   "detail": "0.2778"
+  },
+  {
+   "name": "enc json: ch0..ch5 与 v1 逐位相同",
+   "ok": true,
+   "detail": "1.000000"
+  },
+  {
+   "name": "enc json: 速度匹配率（≤1px）>= 0.99",
+   "ok": true,
+   "detail": "1.000000"
+  },
+  {
+   "name": "enc json: 冒烟评测 flat_dim==800",
+   "ok": true,
+   "detail": "800"
+  },
+  {
+   "name": "w32 npz: w1 shape (H,800)",
+   "ok": true,
+   "detail": "(32, 800)"
+  },
+  {
+   "name": "w32 npz: 参数量 = 算式",
+   "ok": true,
+   "detail": "26820 vs 26820"
+  },
+  {
+   "name": "w32 npz: h1/h2 非零行",
+   "ok": true,
+   "detail": "h1 19, h2 7"
+  },
+  {
+   "name": "w64 npz: w1 shape (H,800)",
+   "ok": true,
+   "detail": "(64, 800)"
+  },
+  {
+   "name": "w64 npz: 参数量 = 算式",
+   "ok": true,
+   "detail": "55684 vs 55684"
+  },
+  {
+   "name": "w64 npz: h1/h2 非零行",
+   "ok": true,
+   "detail": "h1 62, h2 39"
+  },
+  {
+   "name": "w96 npz: w1 shape (H,800)",
+   "ok": true,
+   "detail": "(96, 800)"
+  },
+  {
+   "name": "w96 npz: 参数量 = 算式",
+   "ok": true,
+   "detail": "86596 vs 86596"
+  },
+  {
+   "name": "w96 npz: h1/h2 非零行",
+   "ok": true,
+   "detail": "h1 62, h2 39"
+  },
+  {
+   "name": "w128 npz: w1 shape (H,800)",
+   "ok": true,
+   "detail": "(128, 800)"
+  },
+  {
+   "name": "w128 npz: 参数量 = 算式",
+   "ok": true,
+   "detail": "119556 vs 119556"
+  },
+  {
+   "name": "w128 npz: h1/h2 非零行",
+   "ok": true,
+   "detail": "h1 62, h2 39"
+  },
+  {
+   "name": "w32 rounds: 轮数 = 50",
+   "ok": true,
+   "detail": "50"
+  },
+  {
+   "name": "w32 rounds: band = √(se_before²+se_after²) 重算一致",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "w32 rounds: 接受判据 after−before>band 重算一致",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "w32 rounds: 基线链（before = 上次接受的 after）一致",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "w32 rounds: final_params / final_K 存在",
+   "ok": true,
+   "detail": "K=1"
+  },
+  {
+   "name": "w64 rounds: 轮数 = 50",
+   "ok": true,
+   "detail": "50"
+  },
+  {
+   "name": "w64 rounds: band = √(se_before²+se_after²) 重算一致",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "w64 rounds: 接受判据 after−before>band 重算一致",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "w64 rounds: 基线链（before = 上次接受的 after）一致",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "w64 rounds: final_params / final_K 存在",
+   "ok": true,
+   "detail": "K=3"
+  },
+  {
+   "name": "w96 rounds: 轮数 = 50",
+   "ok": true,
+   "detail": "50"
+  },
+  {
+   "name": "w96 rounds: band = √(se_before²+se_after²) 重算一致",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "w96 rounds: 接受判据 after−before>band 重算一致",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "w96 rounds: 基线链（before = 上次接受的 after）一致",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "w96 rounds: final_params / final_K 存在",
+   "ok": true,
+   "detail": "K=3"
+  },
+  {
+   "name": "w128 rounds: 轮数 = 50",
+   "ok": true,
+   "detail": "50"
+  },
+  {
+   "name": "w128 rounds: band = √(se_before²+se_after²) 重算一致",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "w128 rounds: 接受判据 after−before>band 重算一致",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "w128 rounds: 基线链（before = 上次接受的 after）一致",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "w128 rounds: final_params / final_K 存在",
+   "ok": true,
+   "detail": "K=3"
+  },
+  {
+   "name": "w32 s010: episodes=1000 且 scores 长度 1000",
+   "ok": true,
+   "detail": "1000/1000"
+  },
+  {
+   "name": "w32 s010: mean = sum(scores)/1000 重算",
+   "ok": true,
+   "detail": "47.834000 vs 47.834000"
+  },
+  {
+   "name": "w32 s010: sticky 与文件名一致",
+   "ok": true,
+   "detail": "0.1"
+  },
+  {
+   "name": "w32 s010: flat_dim=800 且 encoder 指向 v2",
+   "ok": true,
+   "detail": "atari_encode_v2.py"
+  },
+  {
+   "name": "w32 s010: per_seed_means 重算一致",
+   "ok": true,
+   "detail": "[50.83, 52.095, 48.06, 39.15, 49.035]"
+  },
+  {
+   "name": "w32 s025: episodes=1000 且 scores 长度 1000",
+   "ok": true,
+   "detail": "1000/1000"
+  },
+  {
+   "name": "w32 s025: mean = sum(scores)/1000 重算",
+   "ok": true,
+   "detail": "38.986000 vs 38.986000"
+  },
+  {
+   "name": "w32 s025: sticky 与文件名一致",
+   "ok": true,
+   "detail": "0.25"
+  },
+  {
+   "name": "w32 s025: flat_dim=800 且 encoder 指向 v2",
+   "ok": true,
+   "detail": "atari_encode_v2.py"
+  },
+  {
+   "name": "w32 s025: per_seed_means 重算一致",
+   "ok": true,
+   "detail": "[33.25, 52.555, 31.95, 40.12, 37.055]"
+  },
+  {
+   "name": "w64 s010: episodes=1000 且 scores 长度 1000",
+   "ok": true,
+   "detail": "1000/1000"
+  },
+  {
+   "name": "w64 s010: mean = sum(scores)/1000 重算",
+   "ok": true,
+   "detail": "47.124000 vs 47.124000"
+  },
+  {
+   "name": "w64 s010: sticky 与文件名一致",
+   "ok": true,
+   "detail": "0.1"
+  },
+  {
+   "name": "w64 s010: flat_dim=800 且 encoder 指向 v2",
+   "ok": true,
+   "detail": "atari_encode_v2.py"
+  },
+  {
+   "name": "w64 s010: per_seed_means 重算一致",
+   "ok": true,
+   "detail": "[51.05, 49.13, 45.075, 36.155, 54.21]"
+  },
+  {
+   "name": "w64 s025: episodes=1000 且 scores 长度 1000",
+   "ok": true,
+   "detail": "1000/1000"
+  },
+  {
+   "name": "w64 s025: mean = sum(scores)/1000 重算",
+   "ok": true,
+   "detail": "30.511000 vs 30.511000"
+  },
+  {
+   "name": "w64 s025: sticky 与文件名一致",
+   "ok": true,
+   "detail": "0.25"
+  },
+  {
+   "name": "w64 s025: flat_dim=800 且 encoder 指向 v2",
+   "ok": true,
+   "detail": "atari_encode_v2.py"
+  },
+  {
+   "name": "w64 s025: per_seed_means 重算一致",
+   "ok": true,
+   "detail": "[30.15, 30.78, 19.46, 27.19, 44.975]"
+  },
+  {
+   "name": "w96 s010: episodes=1000 且 scores 长度 1000",
+   "ok": true,
+   "detail": "1000/1000"
+  },
+  {
+   "name": "w96 s010: mean = sum(scores)/1000 重算",
+   "ok": true,
+   "detail": "47.124000 vs 47.124000"
+  },
+  {
+   "name": "w96 s010: sticky 与文件名一致",
+   "ok": true,
+   "detail": "0.1"
+  },
+  {
+   "name": "w96 s010: flat_dim=800 且 encoder 指向 v2",
+   "ok": true,
+   "detail": "atari_encode_v2.py"
+  },
+  {
+   "name": "w96 s010: per_seed_means 重算一致",
+   "ok": true,
+   "detail": "[51.05, 49.13, 45.075, 36.155, 54.21]"
+  },
+  {
+   "name": "w96 s025: episodes=1000 且 scores 长度 1000",
+   "ok": true,
+   "detail": "1000/1000"
+  },
+  {
+   "name": "w96 s025: mean = sum(scores)/1000 重算",
+   "ok": true,
+   "detail": "30.511000 vs 30.511000"
+  },
+  {
+   "name": "w96 s025: sticky 与文件名一致",
+   "ok": true,
+   "detail": "0.25"
+  },
+  {
+   "name": "w96 s025: flat_dim=800 且 encoder 指向 v2",
+   "ok": true,
+   "detail": "atari_encode_v2.py"
+  },
+  {
+   "name": "w96 s025: per_seed_means 重算一致",
+   "ok": true,
+   "detail": "[30.15, 30.78, 19.46, 27.19, 44.975]"
+  },
+  {
+   "name": "w128 s010: episodes=1000 且 scores 长度 1000",
+   "ok": true,
+   "detail": "1000/1000"
+  },
+  {
+   "name": "w128 s010: mean = sum(scores)/1000 重算",
+   "ok": true,
+   "detail": "47.124000 vs 47.124000"
+  },
+  {
+   "name": "w128 s010: sticky 与文件名一致",
+   "ok": true,
+   "detail": "0.1"
+  },
+  {
+   "name": "w128 s010: flat_dim=800 且 encoder 指向 v2",
+   "ok": true,
+   "detail": "atari_encode_v2.py"
+  },
+  {
+   "name": "w128 s010: per_seed_means 重算一致",
+   "ok": true,
+   "detail": "[51.05, 49.13, 45.075, 36.155, 54.21]"
+  },
+  {
+   "name": "w128 s025: episodes=1000 且 scores 长度 1000",
+   "ok": true,
+   "detail": "1000/1000"
+  },
+  {
+   "name": "w128 s025: mean = sum(scores)/1000 重算",
+   "ok": true,
+   "detail": "30.511000 vs 30.511000"
+  },
+  {
+   "name": "w128 s025: sticky 与文件名一致",
+   "ok": true,
+   "detail": "0.25"
+  },
+  {
+   "name": "w128 s025: flat_dim=800 且 encoder 指向 v2",
+   "ok": true,
+   "detail": "atari_encode_v2.py"
+  },
+  {
+   "name": "w128 s025: per_seed_means 重算一致",
+   "ok": true,
+   "detail": "[30.15, 30.78, 19.46, 27.19, 44.975]"
+  }
+ ],
+ "ok": true
+}

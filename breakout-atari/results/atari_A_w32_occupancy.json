@@ -1,0 +1,246 @@
+{
+ "goal": "量化 w32 档 32 个 h1 单元里各被什么占用，并给出镜像族能不能塞进去的硬数字",
+ "round50": {
+  "npz": "atari_A_w32.npz",
+  "h1_used": 12,
+  "h1_dead": 20,
+  "dead_rows": [
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31
+  ],
+  "h2_used": 7,
+  "fams": [
+   "TRACK_ALL",
+   "LO_LEAD_P",
+   "LO_LEAD_M"
+  ],
+  "gates": [
+   "SP",
+   "SM",
+   "DESC",
+   "LO",
+   "PRES",
+   "ABS"
+  ],
+  "params": {
+   "alpha": 1.55,
+   "row_split": 5.5,
+   "dz": 0.75,
+   "k_s": 10.0,
+   "K_c": 6.0,
+   "K_off": 150.0,
+   "K_g": 3.0,
+   "K_f": 6.0,
+   "K_w": 4.0,
+   "C_out": 8.0,
+   "C_fire": 6.0,
+   "use_lead": true,
+   "use_folds": false,
+   "use_phase": true,
+   "use_over": true,
+   "wall_kick": true,
+   "fire_branch": true,
+   "use_hi_track": true,
+   "track_always": true,
+   "w_track": 0.75,
+   "w_lead": 1.0,
+   "fold_margin": 0.0,
+   "lead_const": 1.0,
+   "noop_bias": 0.0
+  }
+ },
+ "with_folds": {
+  "h1_used": 24,
+  "h1_dead": 8,
+  "dead_rows": [
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31
+  ],
+  "h2_used": 15,
+  "fams": [
+   "TRACK_ALL",
+   "LO_LEAD_P",
+   "LO_LEAD_M",
+   "LO_LEAD_P_R",
+   "LO_LEAD_M_R",
+   "LO_LEAD_P_L",
+   "LO_LEAD_M_L"
+  ],
+  "gates": [
+   "SP",
+   "SM",
+   "DESC",
+   "LO",
+   "OVER_P",
+   "OVER_M",
+   "UNDER_P",
+   "UNDER_M",
+   "PRES",
+   "ABS"
+  ]
+ },
+ "rows_round50": [
+  {
+   "row": 0,
+   "role": "gate:SP",
+   "l1": 2880.0
+  },
+  {
+   "row": 1,
+   "role": "gate:SM",
+   "l1": 2880.0
+  },
+  {
+   "row": 2,
+   "role": "gate:DESC",
+   "l1": 2700.0
+  },
+  {
+   "row": 3,
+   "role": "gate:LO",
+   "l1": 1350.0
+  },
+  {
+   "row": 4,
+   "role": "gate:PRES",
+   "l1": 600.0
+  },
+  {
+   "row": 5,
+   "role": "gate:ABS",
+   "l1": 600.0
+  },
+  {
+   "row": 6,
+   "role": "fam:TRACK_ALL:lo",
+   "l1": 4590.0
+  },
+  {
+   "row": 7,
+   "role": "fam:TRACK_ALL:hi",
+   "l1": 4590.0
+  },
+  {
+   "row": 8,
+   "role": "fam:LO_LEAD_P:lo",
+   "l1": 4878.0
+  },
+  {
+   "row": 9,
+   "role": "fam:LO_LEAD_P:hi",
+   "l1": 4878.0
+  },
+  {
+   "row": 10,
+   "role": "fam:LO_LEAD_M:lo",
+   "l1": 11565.0
+  },
+  {
+   "row": 11,
+   "role": "fam:LO_LEAD_M:hi",
+   "l1": 11565.0
+  }
+ ],
+ "capacity": [
+  {
+   "track_always": true,
+   "folds": false,
+   "n_gates": 6,
+   "n_fams": 3,
+   "fams": [
+    "TRACK_ALL",
+    "LO_LEAD_P",
+    "LO_LEAD_M"
+   ],
+   "n_h1": 12,
+   "n_h2": 7,
+   "fits": true
+  },
+  {
+   "track_always": true,
+   "folds": true,
+   "n_gates": 10,
+   "n_fams": 7,
+   "fams": [
+    "TRACK_ALL",
+    "LO_LEAD_P",
+    "LO_LEAD_M",
+    "LO_LEAD_P_R",
+    "LO_LEAD_M_R",
+    "LO_LEAD_P_L",
+    "LO_LEAD_M_L"
+   ],
+   "n_h1": 24,
+   "n_h2": 15,
+   "fits": true
+  },
+  {
+   "track_always": false,
+   "folds": false,
+   "n_gates": 8,
+   "n_fams": 4,
+   "fams": [
+    "HI_TRACK",
+    "LO_LEAD_P",
+    "LO_LEAD_M",
+    "LO_TRACK"
+   ],
+   "n_h1": 16,
+   "n_h2": 9,
+   "fits": true
+  },
+  {
+   "track_always": false,
+   "folds": true,
+   "n_gates": 12,
+   "n_fams": 8,
+   "fams": [
+    "HI_TRACK",
+    "LO_LEAD_P",
+    "LO_LEAD_M",
+    "LO_TRACK",
+    "LO_LEAD_P_R",
+    "LO_LEAD_M_R",
+    "LO_LEAD_P_L",
+    "LO_LEAD_M_L"
+   ],
+   "n_h1": 28,
+   "n_h2": 17,
+   "fits": true
+  },
+  {
+   "track_always": true,
+   "folds": "double",
+   "n_gates": 14,
+   "n_fams": 11,
+   "fams": [],
+   "n_h1": 36,
+   "n_h2": 23,
+   "fits": false
+  }
+ ]
+}

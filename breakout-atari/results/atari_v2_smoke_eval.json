@@ -1,0 +1,191 @@
+{
+ "policy": "softmax",
+ "encoder": "/data2/atari_work/code/atari_encode_v2.py",
+ "encoder_flat_dim": 800,
+ "encoder_output_shape": [
+  10,
+  10,
+  8
+ ],
+ "weights_info": {
+  "weights": "/data2/atari_work/v2/atari_v2_random800.npz",
+  "weights_sha256": "eab2db7aad66fafbb700bb108854538c231721a9a36c54158c21007d6f35a785",
+  "layers": "600->80->80->4",
+  "flat_dim_expected": 800,
+  "shapes": {
+   "w1": [
+    80,
+    800
+   ],
+   "b1": [
+    80
+   ],
+   "w2": [
+    80,
+    80
+   ],
+   "b2": [
+    80
+   ],
+   "w3": [
+    4,
+    80
+   ],
+   "b3": [
+    4
+   ]
+  }
+ },
+ "episodes": 10,
+ "episodes_per_seed": 2,
+ "seeds": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004
+ ],
+ "seed_mode": "group",
+ "seed_generation": "每组 200 局都 env.reset(seed=1000+k)，k=0..4（任务书口径）；组内 200 局共用同一 env seed，差异来自动作采样与 ALE sticky RNG",
+ "episode_seed_groups": [
+  [
+   1000,
+   1000
+  ],
+  [
+   1001,
+   1001
+  ],
+  [
+   1002,
+   1002
+  ],
+  [
+   1003,
+   1003
+  ],
+  [
+   1004,
+   1004
+  ]
+ ],
+ "sticky_repeat_action_probability": 0.1,
+ "sticky_effective_spec_kwargs": {
+  "game": "breakout",
+  "repeat_action_probability": 0.1,
+  "full_action_space": false,
+  "frameskip": 4,
+  "max_num_frames_per_episode": 108000
+ },
+ "max_agent_steps": 10000,
+ "frameskip": 4,
+ "frames_budget": 40000,
+ "action_space_n": 4,
+ "action_meanings": [
+  "NOOP",
+  "FIRE",
+  "RIGHT",
+  "LEFT"
+ ],
+ "action_selection": "softmax 概率采样（非 argmax）",
+ "mean": 0.5,
+ "std": 0.5270462766947299,
+ "median": 0.5,
+ "min": 0.0,
+ "max": 1.0,
+ "ci95": [
+  0.173339335909991,
+  0.8266606640900089
+ ],
+ "ci95_half_width": 0.326660664090009,
+ "ci95_method": "正态近似 mean ± 1.959964 * std(ddof=1) / sqrt(n)，按局独立同分布",
+ "per_seed_means": [
+  0.0,
+  1.0,
+  0.5,
+  1.0,
+  0.0
+ ],
+ "per_seed_ci95": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   1.0,
+   1.0
+  ],
+  [
+   -0.479981992270027,
+   1.479981992270027
+  ],
+  [
+   1.0,
+   1.0
+  ],
+  [
+   0.0,
+   0.0
+  ]
+ ],
+ "nonzero_episodes": 5,
+ "scores": [
+  0.0,
+  0.0,
+  1.0,
+  1.0,
+  1.0,
+  0.0,
+  1.0,
+  1.0,
+  0.0,
+  0.0
+ ],
+ "lengths": [
+  156,
+  148,
+  160,
+  172,
+  155,
+  160,
+  192,
+  172,
+  141,
+  131
+ ],
+ "episode_seeds": [
+  1000,
+  1000,
+  1001,
+  1001,
+  1002,
+  1002,
+  1003,
+  1003,
+  1004,
+  1004
+ ],
+ "mean_steps": 158.7,
+ "max_steps_reached": 0,
+ "fire_stats": {
+  "unserved_frames": 609,
+  "fire_actions_total": 360,
+  "fire_actions_while_unserved": 132,
+  "fire_rate_while_unserved": 0.21674876847290642,
+  "served_after_unserved_mean_steps": 10.68,
+  "note": "unserved = 编码器判定球不在场（未发球或掉球待发）；FIRE 由策略网络自己输出，未写死"
+ },
+ "timing": {
+  "wall_seconds": 3.275918483734131,
+  "encoder_ms_per_frame": 1.4637692926232084,
+  "agent_steps_total": 1587
+ },
+ "env": {
+  "python": "3.10.12",
+  "gymnasium": "1.4.0",
+  "ale_py": "0.12.1",
+  "numpy": "2.2.6",
+  "host": "ubun",
+  "measured_at": "2026-11-23T10:26:31+0800"
+ }
+}

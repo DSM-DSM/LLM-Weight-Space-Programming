@@ -1,0 +1,446 @@
+{
+ "note": "w128 第 100 轮：单元占用 + 二次镜像可达性 + 与第 50 轮的函数差",
+ "occupancy": {
+  "width": 128,
+  "n_h1_used": 24,
+  "n_h1_dead": 104,
+  "dead_rows": [
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123,
+   124,
+   125,
+   126,
+   127
+  ],
+  "rows": [
+   {
+    "row": 0,
+    "role": "gate:SP",
+    "l1": 2880.0
+   },
+   {
+    "row": 1,
+    "role": "gate:SM",
+    "l1": 2880.0
+   },
+   {
+    "row": 2,
+    "role": "gate:DESC",
+    "l1": 2700.0
+   },
+   {
+    "row": 3,
+    "role": "gate:LO",
+    "l1": 1350.0
+   },
+   {
+    "row": 4,
+    "role": "gate:OVER_P",
+    "l1": 2872.8
+   },
+   {
+    "row": 5,
+    "role": "gate:OVER_M",
+    "l1": 6885.0
+   },
+   {
+    "row": 6,
+    "role": "gate:UNDER_P",
+    "l1": 2872.8
+   },
+   {
+    "row": 7,
+    "role": "gate:UNDER_M",
+    "l1": 6885.0
+   },
+   {
+    "row": 8,
+    "role": "gate:PRES",
+    "l1": 600.0
+   },
+   {
+    "row": 9,
+    "role": "gate:ABS",
+    "l1": 600.0
+   },
+   {
+    "row": 10,
+    "role": "fam:TRACK_ALL:lo",
+    "l1": 7344.0
+   },
+   {
+    "row": 11,
+    "role": "fam:TRACK_ALL:hi",
+    "l1": 7344.0
+   },
+   {
+    "row": 12,
+    "role": "fam:LO_LEAD_P:lo",
+    "l1": 7804.8
+   },
+   {
+    "row": 13,
+    "role": "fam:LO_LEAD_P:hi",
+    "l1": 7804.8
+   },
+   {
+    "row": 14,
+    "role": "fam:LO_LEAD_M:lo",
+    "l1": 18504.0
+   },
+   {
+    "row": 15,
+    "role": "fam:LO_LEAD_M:hi",
+    "l1": 18504.0
+   },
+   {
+    "row": 16,
+    "role": "fam:LO_LEAD_P_R:lo",
+    "l1": 7804.8
+   },
+   {
+    "row": 17,
+    "role": "fam:LO_LEAD_P_R:hi",
+    "l1": 7804.8
+   },
+   {
+    "row": 18,
+    "role": "fam:LO_LEAD_M_R:lo",
+    "l1": 18504.0
+   },
+   {
+    "row": 19,
+    "role": "fam:LO_LEAD_M_R:hi",
+    "l1": 18504.0
+   },
+   {
+    "row": 20,
+    "role": "fam:LO_LEAD_P_L:lo",
+    "l1": 7804.8
+   },
+   {
+    "row": 21,
+    "role": "fam:LO_LEAD_P_L:hi",
+    "l1": 7804.8
+   },
+   {
+    "row": 22,
+    "role": "fam:LO_LEAD_M_L:lo",
+    "l1": 18504.0
+   },
+   {
+    "row": 23,
+    "role": "fam:LO_LEAD_M_L:hi",
+    "l1": 18504.0
+   }
+  ],
+  "n_h2_used": 15,
+  "h2_named": {
+   "0": "TRACK_ALL|hi",
+   "1": "TRACK_ALL|lo",
+   "2": "LO_LEAD_P|hi",
+   "3": "LO_LEAD_P|lo",
+   "4": "LO_LEAD_M|hi",
+   "5": "LO_LEAD_M|lo",
+   "6": "LO_LEAD_P_R|hi",
+   "7": "LO_LEAD_P_R|lo",
+   "8": "LO_LEAD_M_R|hi",
+   "9": "LO_LEAD_M_R|lo",
+   "10": "LO_LEAD_P_L|hi",
+   "11": "LO_LEAD_P_L|lo",
+   "12": "LO_LEAD_M_L|hi",
+   "13": "LO_LEAD_M_L|lo",
+   "14": "FIRE"
+  },
+  "mode": "base",
+  "fams": [
+   "TRACK_ALL",
+   "LO_LEAD_P",
+   "LO_LEAD_M",
+   "LO_LEAD_P_R",
+   "LO_LEAD_M_R",
+   "LO_LEAD_P_L",
+   "LO_LEAD_M_L"
+  ]
+ },
+ "diag": {
+  "final_mode": "base",
+  "h1_used": 24,
+  "h2_used": 15,
+  "n_fams": 7,
+  "fams": [
+   "TRACK_ALL",
+   "LO_LEAD_P",
+   "LO_LEAD_M",
+   "LO_LEAD_P_R",
+   "LO_LEAD_M_R",
+   "LO_LEAD_P_L",
+   "LO_LEAD_M_L"
+  ],
+  "units": [
+   "SP",
+   "SM",
+   "DESC",
+   "LO",
+   "OVER_P",
+   "OVER_M",
+   "UNDER_P",
+   "UNDER_M",
+   "PRES",
+   "ABS"
+  ],
+  "fold2_fams": [],
+  "fold2_installed": false,
+  "reachability": {
+   "params": {
+    "alpha": 1.55,
+    "row_split": 5.5,
+    "lead_const": 0.0,
+    "K_r_mult": 2.0,
+    "fold_margin": 0.0
+   },
+   "n_states": 162,
+   "n_lo": 72,
+   "n_hi": 90,
+   "n_over2_reachable": 10,
+   "n_under2_reachable": 7,
+   "folds": {
+    "n0": 48,
+    "n1": 97,
+    "n2plus": 17
+   },
+   "examples_fold2": [
+    {
+     "br": 1,
+     "bc": 0,
+     "s": -1,
+     "desc": true,
+     "L": -13.175,
+     "folds": 2,
+     "lo": false
+    },
+    {
+     "br": 1,
+     "bc": 1,
+     "s": -1,
+     "desc": true,
+     "L": -12.175,
+     "folds": 2,
+     "lo": false
+    },
+    {
+     "br": 1,
+     "bc": 2,
+     "s": -1,
+     "desc": true,
+     "L": -11.175,
+     "folds": 2,
+     "lo": false
+    },
+    {
+     "br": 1,
+     "bc": 3,
+     "s": -1,
+     "desc": true,
+     "L": -10.175,
+     "folds": 2,
+     "lo": false
+    },
+    {
+     "br": 1,
+     "bc": 5,
+     "s": 1,
+     "desc": true,
+     "L": 18.175,
+     "folds": 2,
+     "lo": false
+    },
+    {
+     "br": 1,
+     "bc": 6,
+     "s": 1,
+     "desc": true,
+     "L": 19.175,
+     "folds": 2,
+     "lo": false
+    },
+    {
+     "br": 1,
+     "bc": 7,
+     "s": 1,
+     "desc": true,
+     "L": 20.175,
+     "folds": 2,
+     "lo": false
+    },
+    {
+     "br": 1,
+     "bc": 8,
+     "s": 1,
+     "desc": true,
+     "L": 21.175,
+     "folds": 2,
+     "lo": false
+    }
+   ]
+  },
+  "vs_round50": {
+   "n_states": 20000,
+   "n_changed": 20000,
+   "max_abs_logit_diff": 17.0
+  },
+  "phase2": {
+   "summary": {
+    "n": 50,
+    "first": 60.165,
+    "last": 68.78,
+    "best": 69.39,
+    "worst": 38.01,
+    "n_accepted": 2,
+    "accepted_names": [
+     "baseline_rep",
+     "C_out12"
+    ]
+   },
+   "d2_diag_mean": {
+    "share_deep_hole": 0.00032,
+    "share_deep_hole_loose": 0.05039,
+    "share_deep_hole_above": 0.0,
+    "share_above_bricks": 0.0,
+    "share_high_row": 0.16062,
+    "fold_share_2plus": 0.00464,
+    "over2p_open_total": 3781,
+    "under2m_open_total": 315,
+    "over2m_open_total": 0,
+    "under2p_open_total": 0
+   }
+  },
+  "final_params": {
+   "alpha": 1.55,
+   "row_split": 5.5,
+   "dz": 0.75,
+   "k_s": 16.0,
+   "K_c": 6.0,
+   "K_off": 150.0,
+   "K_g": 3.0,
+   "K_f": 6.0,
+   "K_w": 4.0,
+   "C_out": 12.0,
+   "C_fire": 6.0,
+   "use_lead": true,
+   "use_folds": true,
+   "use_phase": true,
+   "use_over": true,
+   "wall_kick": true,
+   "fire_branch": true,
+   "use_hi_track": true,
+   "track_always": true,
+   "w_track": 0.75,
+   "w_lead": 1.0,
+   "fold_margin": 0.0,
+   "lead_const": 0.0,
+   "noop_bias": 0.0,
+   "K_r_mult": 2.0,
+   "fold_phase": true,
+   "d2_mode": "base"
+  }
+ }
+}

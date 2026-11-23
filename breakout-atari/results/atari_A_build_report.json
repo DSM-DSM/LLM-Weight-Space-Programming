@@ -1,0 +1,674 @@
+{
+ "32": {
+  "n_params": 20420,
+  "params_formula": 20420,
+  "params_ticket": 20420,
+  "meta": {
+   "units": [
+    "SP",
+    "SM",
+    "DESC",
+    "ASC",
+    "LO",
+    "HI",
+    "PRES",
+    "ABS"
+   ],
+   "fams": [
+    "HI_TRACK",
+    "LO_LEAD_P",
+    "LO_LEAD_M",
+    "LO_TRACK"
+   ],
+   "n_units_used": 16,
+   "n_h2_used": 9
+  },
+  "synth": {
+   "agree_all": 0.9814814814814815,
+   "n": 3240,
+   "agree_low": 0.9523809523809523,
+   "agree_high": 1.0,
+   "amb_track_match": 0.1,
+   "amb_noop_rate": 1.0,
+   "amb_n": 160,
+   "fails": [
+    {
+     "br": 6,
+     "bc": 0,
+     "pr": 5,
+     "pc": 1,
+     "pad": 0,
+     "got": 2,
+     "want": 3,
+     "d": 32.0
+    },
+    {
+     "br": 6,
+     "bc": 0,
+     "pr": 5,
+     "pc": 1,
+     "pad": 1,
+     "got": 2,
+     "want": 3,
+     "d": 32.0
+    },
+    {
+     "br": 6,
+     "bc": 0,
+     "pr": 5,
+     "pc": 1,
+     "pad": 2,
+     "got": 2,
+     "want": 3,
+     "d": 32.0
+    },
+    {
+     "br": 6,
+     "bc": 0,
+     "pr": 5,
+     "pc": 1,
+     "pad": 3,
+     "got": 2,
+     "want": 3,
+     "d": 32.0
+    },
+    {
+     "br": 6,
+     "bc": 0,
+     "pr": 5,
+     "pc": 1,
+     "pad": 4,
+     "got": 2,
+     "want": 3,
+     "d": 32.0
+    },
+    {
+     "br": 6,
+     "bc": 0,
+     "pr": 5,
+     "pc": 1,
+     "pad": 5,
+     "got": 2,
+     "want": 3,
+     "d": 32.0
+    },
+    {
+     "br": 6,
+     "bc": 9,
+     "pr": 5,
+     "pc": 8,
+     "pad": 4,
+     "got": 3,
+     "want": 2,
+     "d": -32.0
+    },
+    {
+     "br": 6,
+     "bc": 9,
+     "pr": 5,
+     "pc": 8,
+     "pad": 5,
+     "got": 3,
+     "want": 2,
+     "d": -32.0
+    },
+    {
+     "br": 6,
+     "bc": 9,
+     "pr": 5,
+     "pc": 8,
+     "pad": 6,
+     "got": 3,
+     "want": 2,
+     "d": -32.0
+    },
+    {
+     "br": 6,
+     "bc": 9,
+     "pr": 5,
+     "pc": 8,
+     "pad": 7,
+     "got": 3,
+     "want": 2,
+     "d": -32.0
+    }
+   ]
+  },
+  "params": {
+   "alpha": 1.55,
+   "row_split": 5.5,
+   "dz": 0.4,
+   "k_s": 10.0,
+   "K_c": 6.0,
+   "K_off": 150.0,
+   "K_g": 6.0,
+   "K_f": 6.0,
+   "K_w": 4.0,
+   "C_out": 8.0,
+   "C_fire": 6.0,
+   "use_lead": true,
+   "use_folds": true,
+   "use_phase": true,
+   "use_over": true,
+   "wall_kick": true,
+   "fire_branch": true,
+   "use_hi_track": true,
+   "track_always": false,
+   "w_track": 0.75,
+   "w_lead": 1.0,
+   "fold_margin": 0.0,
+   "lead_const": 0.0,
+   "noop_bias": 0.0
+  }
+ },
+ "64": {
+  "n_params": 42884,
+  "params_formula": 42884,
+  "params_ticket": 42948,
+  "meta": {
+   "units": [
+    "SP",
+    "SM",
+    "DESC",
+    "ASC",
+    "LO",
+    "HI",
+    "OVER_P",
+    "OVER_M",
+    "UNDER_P",
+    "UNDER_M",
+    "PRES",
+    "ABS"
+   ],
+   "fams": [
+    "HI_TRACK",
+    "LO_LEAD_P",
+    "LO_LEAD_M",
+    "LO_TRACK",
+    "LO_LEAD_P_R",
+    "LO_LEAD_M_R",
+    "LO_LEAD_P_L",
+    "LO_LEAD_M_L"
+   ],
+   "n_units_used": 28,
+   "n_h2_used": 17
+  },
+  "synth": {
+   "agree_all": 0.9879629629629629,
+   "n": 3240,
+   "agree_low": 0.969047619047619,
+   "agree_high": 1.0,
+   "amb_track_match": 0.1,
+   "amb_noop_rate": 1.0,
+   "amb_n": 160,
+   "fails": [
+    {
+     "br": 6,
+     "bc": 0,
+     "pr": 5,
+     "pc": 1,
+     "pad": 5,
+     "got": 2,
+     "want": 3,
+     "d": 32.0
+    },
+    {
+     "br": 6,
+     "bc": 5,
+     "pr": 5,
+     "pc": 6,
+     "pad": 0,
+     "got": 3,
+     "want": 0,
+     "d": -32.0
+    },
+    {
+     "br": 7,
+     "bc": 0,
+     "pr": 6,
+     "pc": 1,
+     "pad": 3,
+     "got": 2,
+     "want": 0,
+     "d": 32.0
+    },
+    {
+     "br": 7,
+     "bc": 0,
+     "pr": 6,
+     "pc": 1,
+     "pad": 4,
+     "got": 0,
+     "want": 3,
+     "d": -1.36
+    },
+    {
+     "br": 8,
+     "bc": 0,
+     "pr": 7,
+     "pc": 1,
+     "pad": 1,
+     "got": 2,
+     "want": 0,
+     "d": 32.0
+    },
+    {
+     "br": 8,
+     "bc": 0,
+     "pr": 7,
+     "pc": 1,
+     "pad": 2,
+     "got": 2,
+     "want": 3,
+     "d": 30.99
+    },
+    {
+     "br": 8,
+     "bc": 1,
+     "pr": 7,
+     "pc": 0,
+     "pad": 3,
+     "got": 2,
+     "want": 0,
+     "d": 30.99
+    },
+    {
+     "br": 8,
+     "bc": 1,
+     "pr": 7,
+     "pc": 2,
+     "pad": 0,
+     "got": 2,
+     "want": 0,
+     "d": 30.99
+    },
+    {
+     "br": 8,
+     "bc": 2,
+     "pr": 7,
+     "pc": 1,
+     "pad": 4,
+     "got": 2,
+     "want": 0,
+     "d": 30.99
+    },
+    {
+     "br": 8,
+     "bc": 2,
+     "pr": 7,
+     "pc": 3,
+     "pad": 0,
+     "got": 3,
+     "want": 0,
+     "d": -32.0
+    }
+   ]
+  },
+  "params": {
+   "alpha": 1.55,
+   "row_split": 5.5,
+   "dz": 0.4,
+   "k_s": 10.0,
+   "K_c": 6.0,
+   "K_off": 150.0,
+   "K_g": 6.0,
+   "K_f": 6.0,
+   "K_w": 4.0,
+   "C_out": 8.0,
+   "C_fire": 6.0,
+   "use_lead": true,
+   "use_folds": true,
+   "use_phase": true,
+   "use_over": true,
+   "wall_kick": true,
+   "fire_branch": true,
+   "use_hi_track": true,
+   "track_always": false,
+   "w_track": 0.75,
+   "w_lead": 1.0,
+   "fold_margin": 0.0,
+   "lead_const": 0.0,
+   "noop_bias": 0.0
+  }
+ },
+ "96": {
+  "n_params": 67396,
+  "params_formula": 67396,
+  "params_ticket": 67524,
+  "meta": {
+   "units": [
+    "SP",
+    "SM",
+    "DESC",
+    "ASC",
+    "LO",
+    "HI",
+    "OVER_P",
+    "OVER_M",
+    "UNDER_P",
+    "UNDER_M",
+    "PRES",
+    "ABS"
+   ],
+   "fams": [
+    "HI_TRACK",
+    "LO_LEAD_P",
+    "LO_LEAD_M",
+    "LO_TRACK",
+    "LO_LEAD_P_R",
+    "LO_LEAD_M_R",
+    "LO_LEAD_P_L",
+    "LO_LEAD_M_L"
+   ],
+   "n_units_used": 28,
+   "n_h2_used": 17
+  },
+  "synth": {
+   "agree_all": 0.9879629629629629,
+   "n": 3240,
+   "agree_low": 0.969047619047619,
+   "agree_high": 1.0,
+   "amb_track_match": 0.1,
+   "amb_noop_rate": 1.0,
+   "amb_n": 160,
+   "fails": [
+    {
+     "br": 6,
+     "bc": 0,
+     "pr": 5,
+     "pc": 1,
+     "pad": 5,
+     "got": 2,
+     "want": 3,
+     "d": 32.0
+    },
+    {
+     "br": 6,
+     "bc": 5,
+     "pr": 5,
+     "pc": 6,
+     "pad": 0,
+     "got": 3,
+     "want": 0,
+     "d": -32.0
+    },
+    {
+     "br": 7,
+     "bc": 0,
+     "pr": 6,
+     "pc": 1,
+     "pad": 3,
+     "got": 2,
+     "want": 0,
+     "d": 32.0
+    },
+    {
+     "br": 7,
+     "bc": 0,
+     "pr": 6,
+     "pc": 1,
+     "pad": 4,
+     "got": 0,
+     "want": 3,
+     "d": -1.36
+    },
+    {
+     "br": 8,
+     "bc": 0,
+     "pr": 7,
+     "pc": 1,
+     "pad": 1,
+     "got": 2,
+     "want": 0,
+     "d": 32.0
+    },
+    {
+     "br": 8,
+     "bc": 0,
+     "pr": 7,
+     "pc": 1,
+     "pad": 2,
+     "got": 2,
+     "want": 3,
+     "d": 30.99
+    },
+    {
+     "br": 8,
+     "bc": 1,
+     "pr": 7,
+     "pc": 0,
+     "pad": 3,
+     "got": 2,
+     "want": 0,
+     "d": 30.99
+    },
+    {
+     "br": 8,
+     "bc": 1,
+     "pr": 7,
+     "pc": 2,
+     "pad": 0,
+     "got": 2,
+     "want": 0,
+     "d": 30.99
+    },
+    {
+     "br": 8,
+     "bc": 2,
+     "pr": 7,
+     "pc": 1,
+     "pad": 4,
+     "got": 2,
+     "want": 0,
+     "d": 30.99
+    },
+    {
+     "br": 8,
+     "bc": 2,
+     "pr": 7,
+     "pc": 3,
+     "pad": 0,
+     "got": 3,
+     "want": 0,
+     "d": -32.0
+    }
+   ]
+  },
+  "params": {
+   "alpha": 1.55,
+   "row_split": 5.5,
+   "dz": 0.4,
+   "k_s": 10.0,
+   "K_c": 6.0,
+   "K_off": 150.0,
+   "K_g": 6.0,
+   "K_f": 6.0,
+   "K_w": 4.0,
+   "C_out": 8.0,
+   "C_fire": 6.0,
+   "use_lead": true,
+   "use_folds": true,
+   "use_phase": true,
+   "use_over": true,
+   "wall_kick": true,
+   "fire_branch": true,
+   "use_hi_track": true,
+   "track_always": false,
+   "w_track": 0.75,
+   "w_lead": 1.0,
+   "fold_margin": 0.0,
+   "lead_const": 0.0,
+   "noop_bias": 0.0
+  }
+ },
+ "128": {
+  "n_params": 93956,
+  "params_formula": 93956,
+  "params_ticket": 94148,
+  "meta": {
+   "units": [
+    "SP",
+    "SM",
+    "DESC",
+    "ASC",
+    "LO",
+    "HI",
+    "OVER_P",
+    "OVER_M",
+    "UNDER_P",
+    "UNDER_M",
+    "PRES",
+    "ABS"
+   ],
+   "fams": [
+    "HI_TRACK",
+    "LO_LEAD_P",
+    "LO_LEAD_M",
+    "LO_TRACK",
+    "LO_LEAD_P_R",
+    "LO_LEAD_M_R",
+    "LO_LEAD_P_L",
+    "LO_LEAD_M_L"
+   ],
+   "n_units_used": 28,
+   "n_h2_used": 17
+  },
+  "synth": {
+   "agree_all": 0.9879629629629629,
+   "n": 3240,
+   "agree_low": 0.969047619047619,
+   "agree_high": 1.0,
+   "amb_track_match": 0.1,
+   "amb_noop_rate": 1.0,
+   "amb_n": 160,
+   "fails": [
+    {
+     "br": 6,
+     "bc": 0,
+     "pr": 5,
+     "pc": 1,
+     "pad": 5,
+     "got": 2,
+     "want": 3,
+     "d": 32.0
+    },
+    {
+     "br": 6,
+     "bc": 5,
+     "pr": 5,
+     "pc": 6,
+     "pad": 0,
+     "got": 3,
+     "want": 0,
+     "d": -32.0
+    },
+    {
+     "br": 7,
+     "bc": 0,
+     "pr": 6,
+     "pc": 1,
+     "pad": 3,
+     "got": 2,
+     "want": 0,
+     "d": 32.0
+    },
+    {
+     "br": 7,
+     "bc": 0,
+     "pr": 6,
+     "pc": 1,
+     "pad": 4,
+     "got": 0,
+     "want": 3,
+     "d": -1.36
+    },
+    {
+     "br": 8,
+     "bc": 0,
+     "pr": 7,
+     "pc": 1,
+     "pad": 1,
+     "got": 2,
+     "want": 0,
+     "d": 32.0
+    },
+    {
+     "br": 8,
+     "bc": 0,
+     "pr": 7,
+     "pc": 1,
+     "pad": 2,
+     "got": 2,
+     "want": 3,
+     "d": 30.99
+    },
+    {
+     "br": 8,
+     "bc": 1,
+     "pr": 7,
+     "pc": 0,
+     "pad": 3,
+     "got": 2,
+     "want": 0,
+     "d": 30.99
+    },
+    {
+     "br": 8,
+     "bc": 1,
+     "pr": 7,
+     "pc": 2,
+     "pad": 0,
+     "got": 2,
+     "want": 0,
+     "d": 30.99
+    },
+    {
+     "br": 8,
+     "bc": 2,
+     "pr": 7,
+     "pc": 1,
+     "pad": 4,
+     "got": 2,
+     "want": 0,
+     "d": 30.99
+    },
+    {
+     "br": 8,
+     "bc": 2,
+     "pr": 7,
+     "pc": 3,
+     "pad": 0,
+     "got": 3,
+     "want": 0,
+     "d": -32.0
+    }
+   ]
+  },
+  "params": {
+   "alpha": 1.55,
+   "row_split": 5.5,
+   "dz": 0.4,
+   "k_s": 10.0,
+   "K_c": 6.0,
+   "K_off": 150.0,
+   "K_g": 6.0,
+   "K_f": 6.0,
+   "K_w": 4.0,
+   "C_out": 8.0,
+   "C_fire": 6.0,
+   "use_lead": true,
+   "use_folds": true,
+   "use_phase": true,
+   "use_over": true,
+   "wall_kick": true,
+   "fire_branch": true,
+   "use_hi_track": true,
+   "track_always": false,
+   "w_track": 0.75,
+   "w_lead": 1.0,
+   "fold_margin": 0.0,
+   "lead_const": 0.0,
+   "noop_bias": 0.0
+  }
+ }
+}

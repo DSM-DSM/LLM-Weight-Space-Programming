@@ -1,0 +1,42 @@
+{
+ "params": {
+  "alpha": 1.55,
+  "row_split": 5.5,
+  "dz": 0.75,
+  "k_s": 16.0,
+  "K_c": 6.0,
+  "K_off": 150.0,
+  "K_g": 3.0,
+  "K_f": 6.0,
+  "K_w": 4.0,
+  "C_out": 12.0,
+  "C_fire": 6.0,
+  "use_lead": true,
+  "use_folds": true,
+  "use_phase": true,
+  "use_over": true,
+  "wall_kick": true,
+  "fire_branch": true,
+  "use_hi_track": true,
+  "track_always": true,
+  "w_track": 0.75,
+  "w_lead": 1.0,
+  "fold_margin": 0.0,
+  "lead_const": 0.0,
+  "noop_bias": 0.0,
+  "K_r_mult": 2.0,
+  "fold_phase": true
+ },
+ "n_h1": 24,
+ "n_h2": 15,
+ "fams": [
+  "TRACK_ALL",
+  "LO_LEAD_P",
+  "LO_LEAD_M",
+  "LO_LEAD_P_R",
+  "LO_LEAD_M_R",
+  "LO_LEAD_P_L",
+  "LO_LEAD_M_L"
+ ],
+ "last_mean": 69.21
+}

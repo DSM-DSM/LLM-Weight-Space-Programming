@@ -1,0 +1,138 @@
+{
+ "32": {
+  "width": 32,
+  "episodes": 20,
+  "frames_with_ball": 19978,
+  "agree_with_lead": 0.9569025928521373,
+  "agree_with_track": 0.9693663029332266,
+  "frames_lead_differs_from_track": 1037,
+  "agree_with_lead_when_differ": 0.2844744455159113,
+  "agree_with_track_when_differ": 0.5245901639344263,
+  "final_params": {
+   "C_out": 8.0,
+   "lead_const": 0.0,
+   "K_g": 6.0,
+   "dz": 0.75,
+   "row_split": 5.5,
+   "alpha_scale": 1.25,
+   "row_to_contact": 8.9444,
+   "use_folds": false,
+   "w_track": 0.75,
+   "w_lead": 1.0
+  },
+  "classes": [
+   [
+    4,
+    4
+   ]
+  ]
+ },
+ "64": {
+  "width": 64,
+  "episodes": 20,
+  "frames_with_ball": 20995,
+  "agree_with_lead": 0.8366277685163134,
+  "agree_with_track": 0.9828054298642533,
+  "frames_lead_differs_from_track": 3093,
+  "agree_with_lead_when_differ": 0.0016165535079211122,
+  "agree_with_track_when_differ": 0.9938570966698997,
+  "final_params": {
+   "C_out": 8.0,
+   "lead_const": 1.0,
+   "K_g": 2.0,
+   "dz": 0.75,
+   "row_split": 5.5,
+   "alpha_scale": 1.25,
+   "row_to_contact": 8.9444,
+   "use_folds": true,
+   "w_track": 0.75,
+   "w_lead": 1.0
+  },
+  "classes": [
+   [
+    4,
+    4
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    4,
+    6
+   ]
+  ]
+ },
+ "96": {
+  "width": 96,
+  "episodes": 20,
+  "frames_with_ball": 20995,
+  "agree_with_lead": 0.8366277685163134,
+  "agree_with_track": 0.9828054298642533,
+  "frames_lead_differs_from_track": 3093,
+  "agree_with_lead_when_differ": 0.0016165535079211122,
+  "agree_with_track_when_differ": 0.9938570966698997,
+  "final_params": {
+   "C_out": 8.0,
+   "lead_const": 1.0,
+   "K_g": 2.0,
+   "dz": 0.75,
+   "row_split": 5.5,
+   "alpha_scale": 1.25,
+   "row_to_contact": 8.9444,
+   "use_folds": true,
+   "w_track": 0.75,
+   "w_lead": 1.0
+  },
+  "classes": [
+   [
+    4,
+    4
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    4,
+    6
+   ]
+  ]
+ },
+ "128": {
+  "width": 128,
+  "episodes": 20,
+  "frames_with_ball": 20995,
+  "agree_with_lead": 0.8366277685163134,
+  "agree_with_track": 0.9828054298642533,
+  "frames_lead_differs_from_track": 3093,
+  "agree_with_lead_when_differ": 0.0016165535079211122,
+  "agree_with_track_when_differ": 0.9938570966698997,
+  "final_params": {
+   "C_out": 8.0,
+   "lead_const": 1.0,
+   "K_g": 2.0,
+   "dz": 0.75,
+   "row_split": 5.5,
+   "alpha_scale": 1.25,
+   "row_to_contact": 8.9444,
+   "use_folds": true,
+   "w_track": 0.75,
+   "w_lead": 1.0
+  },
+  "classes": [
+   [
+    4,
+    4
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    4,
+    6
+   ]
+  ]
+ }
+}
