@@ -1638,35 +1638,59 @@
 </div>
 
 <div class="slide" data-secsub="3" id="s9a2c">
-    <h3><b>3.3-3</b>　后续轮次：LLM如何试错找到解决方案？
-    </h3>
+    <h3><b>3.3-3</b>　① 试错：改一个旋钮 → 崩了 → 自己撤回</h3>
     <div class="fig-text-row">
-        <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_minatar_wall.png" target="_blank"
-                                          title="点击查看原图（fig_minatar_wall.png）"><img
-                alt="解释「折返帧」：球撞到左墙、掉头的那几帧。相邻两帧球都停在第 0 列，只看单帧判断不出下一步往左还是往右。"
-                src="../figs/fig_minatar_wall.png"></a>
-            <div class="fig-cap sub-cap">图 3-4　解释「折返帧」：球撞到左墙、掉头的那几帧。相邻两帧球都停在第 0
-                列，只看单帧判断不出下一步往左还是往右。
+        <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_trial_025.png" target="_blank"
+                                          title="点击查看原图（fig_trial_025.png）"><img
+                alt="三点折线：第 1 轮 325.935，第 2 轮把瞄点提前 0.25 列后崩到 33.060，第 3 轮撤回到 351.805。"
+                src="../figs/fig_trial_025.png"></a>
+            <div class="fig-cap sub-cap">图 3-4　试错的一轮：加 0.25 → 崩到 33.060 → 下一轮自己诊断出原因 → 撤回。
             </div>
         </div>
         <div class="side-text">
             <div class="info-card">
-                <b>第 2–3 轮：瞄准领先 0.25 列，加了又撤（351.805 → 33.060 → 351.805）</b>
-                它看到：掉球归因里「挡板已站到接球位、却被最后一帧的动作挪开」占 <strong>34.8%</strong>，最后一帧被 10%
-                的重复动作粘住占 <strong>47.2%</strong>。<br>
-                它怎么判断：容错余量（决策裕度）太薄——10% 的重复动作就能把挡板挤出接球范围，于是想让瞄准点按方向提前偏
-                <strong>0.25</strong> 列。<br>
-                它改了什么：偏 0.25 后崩到 <strong>33.060</strong>（200 局全掉、<strong>98</strong> 球从第 0
-                列漏掉）；下轮诊断「只抬一侧、只压另一侧，等于整体偏右」，第 3 轮撤回回到 <strong>351.805</strong>。
+                <b>它看到了什么</b>
+                掉球归因里「挡板已站到接球位、却被最后一帧动作挪开」占 <strong>34.8%</strong>，最后一帧被 10% 的重复动作粘住占 <strong>47.2%</strong>——容错余量太薄。
             </div>
             <div class="info-card">
-                <b>第 9 / 10 / 25 轮：三处对照消融（119.540 / 64.330 / 3.320）</b>
-                它看到：分数到 250–350 一带，但每个 200 局读数自带 ±32 到 ±40，「涨了三十分」不算涨。<br>
-                它怎么判断：与其追着噪声调参数，不如把已补上的构造一件件关掉——真在扛分的，关掉就该塌。<br>
-                它改了什么：关相位例外 <strong>256.130 → 119.540</strong>，再关方向墙修正 → <strong>64.330</strong>，关上升相四族（<strong>48</strong>
-                个单元归零、参数仍 <strong>94,214</strong>）<strong>328.460 → 3.320</strong>。<br>
-                <strong>看左图：</strong>「方向墙修正」拆的就是左图那三帧——球贴左墙、方向从「左上」翻「右上」；不按折返修正，落点会算成墙的镜像位置。
+                <b>它动手试了什么</b>
+                把瞄点朝运动方向多推 <strong>0.25</strong> 列，想给黏性留出余量。结果<strong>崩了</strong>：从 351.805 掉到 <strong>33.060</strong>，200 局全掉、98 球从第 0 列漏。
             </div>
+            <div class="info-card">
+                <b>它怎么收场</b>
+                下一轮它自己诊断出「这个旋钮只抬一侧、只压一侧，等于整体偏右」，<strong>第 3 轮撤回</strong>，回到 <strong>351.805</strong>。全程没有人告诉它错了。
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide" data-secsub="4" id="s9a2d">
+    <h3><b>3.3-4</b>　② 自证：关掉一项就塌，说明它真在扛分</h3>
+    <div class="fig-text-row">
+        <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_ablation.png" target="_blank"
+                                          title="点击查看原图（fig_ablation.png）"><img
+                alt="柱状图：满配 349.288，关相位例外掉到 119.540，再关方向墙修正 64.330，关上升相四族 3.320。"
+                src="../figs/fig_ablation.png"></a>
+            <div class="fig-cap sub-cap">图 3-5　同容量消融：单元一个不少、参数仍 94,214，只把某一族读数归零。
+            </div>
+        </div>
+        <div class="side-text">
+            <div class="info-card">
+                <b>为什么不再继续调参</b>
+                分数已到 250–350，但每个 200 局读数自带 ±32 到 ±40 的噪声——「涨了三十分」根本不算涨。</div>
+            <div class="info-card">
+                <b>换一种办法：关掉看塌不塌</b>
+                关相位例外 → <strong>119.540</strong>，再关方向墙修正 → <strong>64.330</strong>，关上升相四族 → <strong>3.320</strong>。关掉就塌 = 那项真在扛分；关掉不塌 = 白接的。</div>
+            <div class="info-card">
+                <b>看右图那三帧就懂了</b>
+                「方向墙修正」拆的是球贴左墙、方向从「左上」翻「右上」那几帧；不按折返修正，落点会算成墙的镜像位置——这正是最贵的一项。</div>
+        </div>
+    </div>
+    <div class="fig-block sub-fig" style="margin-top:6px;"><a class="fig-zoom" href="../figs/fig_minatar_wall.png"
+                                                              target="_blank" title="点击查看原图（fig_minatar_wall.png）"><img
+            alt="解释「折返帧」：球撞到左墙、掉头的那几帧。相邻两帧球都停在第 0 列，只看单帧判断不出下一步往左还是往右。"
+            src="../figs/fig_minatar_wall.png"></a>
+        <div class="fig-cap sub-cap">图 3-6　解释「折返帧」：球撞到左墙、掉头的那几帧。相邻两帧球都停在第 0 列，只看单帧判断不出下一步往左还是往右。
         </div>
     </div>
 </div>
@@ -1721,8 +1745,8 @@
             <th>耗时</th>
         </tr>
         <tr>
-            <td>随机策略</td>
-            <td>—</td>
+            <td>纯随机策略</td>
+            <td>不适用（不用网络）</td>
             <td>0</td>
             <td>0.512</td>
             <td>分钟级（一次千局评测）</td>
@@ -1988,7 +2012,7 @@
         <li><strong>口径：</strong>高分全部来自「给了前向预算」的设定（零前向最好 2.030）；600 维编码器是人工设计的布局，与 517.4 只能读作「布局相似条件下的复刻」。</li>
         <li><strong>边界：</strong>构造仍由人设计（B1 从零只到 29.2930，是同口径 A+ 的 42.1%）；Atari 侧的感知增强与瞄准实验都没突破 69.6450。</li>
     </ul>
-    <div class="success-box"><strong>回到最开头那个问题：</strong>语言模型能不能直接写出有效的权重？<strong>能，但前提是它得找对计算结构。</strong>游戏里它找到了，视频里找到了，真实图像的污染修复里没找到。这条分界线的位置，比任何一个单独的分数都更有价值。
+    <div class="success-box"><strong>回到最开头那个问题：</strong>语言模型能不能直接写出有效的权重？<strong>能，但前提是它得找对计算结构。</strong>游戏里它找到了，视频里找到了，真实图像的污染修复里暂时没找到。
     </div>
 </div>
 
