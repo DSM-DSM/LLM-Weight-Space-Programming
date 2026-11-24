@@ -1093,7 +1093,7 @@
            本单把 3.3 拆成三页（3.3-1 / 3.3-2 / 3.3-3），每页图与解释文字横向并排：
              · .fig-text-row   左图右字两列（图列 2.2fr : 1fr，图吃满列宽后高度正好顶到 56vh 上限），
                                间隙 22px，两列顶部对齐；
-             · .fig-duo        页二的双图并排（左 图 3-3 落点读数 / 右 图 3-4 死区），两列等宽；
+             · .fig-duo        页二的双图并排（左 图 3-2 落点读数 / 右 图 3-3 死区），两列等宽；
              · 图高：单图并排 56vh、双图并排各 34vh，都在页面既有 62vh 上限之内，
                width/height 都 auto，只限显示尺寸，不改宽高比、不变形；
              · 窄屏（≤900px）两列降单列，图仍然放得下。
@@ -1380,7 +1380,8 @@
 
 <div class="slide" id="s4">
     <h3><b>2.1</b>　MinAtar中的Breakout游戏</h3>
-    <div class="key-box"><strong>游戏规则：</strong>上方是击打的方块，下方是挡板和小球；击打方块得分，没接住球游戏结束，击打完全部方块进入下一关。</div>
+    <div class="key-box"><strong>游戏规则：</strong>上方是击打的方块，下方是挡板和小球；击打方块得分，没接住球游戏结束，击打完全部方块进入下一关。
+    </div>
     <table>
         <tr>
             <th>项目</th>
@@ -1472,7 +1473,6 @@
         <div class="info-card"><b>⑧ 硬纪律</b>禁止训练、梯度与随机搜索；前向预算严格受限且逐次留痕；未达到目标须如实报告。
         </div>
     </div>
-    <div class="lead-in">以上八条是对该会话初始任务书的抽象概括：只保留信息类别与约束性质，不回显具体的网络尺寸、局数、阈值与文件名。</div>
 </div>
 
 <div class="slide">
@@ -1481,36 +1481,21 @@
                               title="点击查看原图（fig_w128b_50rounds.png）"><img
             alt="w128b（600→128→128→6，94,214 参数）50 轮前向的得分轨迹。横轴 = 前向轮次（第 0 轮 = 补全版初建，第 49 轮 = 定案），纵轴 = 该轮 200 局平均得分，带引线的标注 = 该轮的主要修改；蓝色虚线为严格同配置 PPO（600→128→128→6、94,214 参数、1 亿步、3 个训练 seed 取最优）的 1,000 局评测均值 20.120；灰色虚线为末段候选 A 的 10 次重复读数均值 346.9，这些端点读数落在 309.9~379.3 之间，标准 1,000 局终评 349.288（大表口径）；黑色三角 = 三处对照消融轮（关掉一项构造看掉多少分）。数据读自 results/weights/w128b_rounds.json 与 results/baseline/ppo_600_wide.json，图由 code/make_fig_line_chart.py 生成（同数据重跑字节级一致）。"
             src="../figs/fig_w128b_50rounds.png"></a>
-        <div class="fig-cap">图 3　w128b（600→128→128→6，94,214 参数）50 轮前向的得分轨迹。横轴 = 前向轮次（第 0 轮 = 补全版初建，第
-            49 轮 = 定案），纵轴 = 该轮 200 局平均得分，带引线的标注 = 该轮的主要修改；蓝色虚线为<strong>严格同配置
-                PPO</strong>（600→128→128→6、94,214 参数、1 亿步、3 个训练 seed 取最优）的 1,000 局评测均值 20.120；灰色虚线为末段候选
-            A 的 10 次重复读数均值 346.9，这些端点读数落在 309.9~379.3 之间，标准 1,000 局终评 349.288（大表口径）；黑色三角
-            = 三处对照消融轮（关掉一项构造看掉多少分）。数据读自 results/weights/w128b_rounds.json 与
-            results/baseline/ppo_600_wide.json，图由 code/make_fig_line_chart.py 生成（同数据重跑字节级一致）。
+        <div class="fig-cap">图 3　600→128→128→6网络50 轮前向的得分轨迹。横轴 = 前向轮次（第 0 轮 = 补全版初建，第
+            49 轮 = 定案），纵轴 = 该轮 200 局平均得分；蓝色虚线为<strong>严格同配置
+                PPO</strong>（600→128→128→6、94,214 参数、1 亿步、3 个训练 seed 取最优）的 1,000 局评测均值 20.120
         </div>
     </div>
     <ul class="pts">
-        <li><strong>只有一次大跃迁</strong>：第 1 轮把合取从软改硬（K_c 1.0 → 6、K_off 40 → 150），11.940 →
-            <strong>325.935</strong>。诊断出第 0 轮 <strong>94.5% 的掉球只差一列</strong>、88% 掉在 0 列——软合取在折返边界只饱和到
-            −0.95，读数偏 0.36 列，正好被死区吞掉。此后 49 轮都在这个台阶上精修。
-        </li>
-        <li><strong>一次弯路，模型自己撤回</strong>：第 2 轮瞄准领先 0.25 列直接崩到 33.060（200 局全部掉球、98 次掉在 0
-            列），第 3 轮撤回后回到 351.805。高分区同一份权重的重复读数本身就会差二三十到五十分，而当轮噪声带就有 ±32 到
-            ±40——所以这张图上「差三十多分」不能当改进读。
-        </li>
-        <li><strong>消融三连证明每项构造都在扛分</strong>：关相位例外 256.130 → 119.540、再关方向墙修正 → 64.330、关上升相四族
-            328.460 → 3.320，每一项都塌。末段不再改结构，只重复读数，定版候选 A 的 10 次读数均值 <strong>346.9</strong>，1,000
-            局终评 <strong>349.288</strong>。
+        <li><strong>只有一次大跃迁</strong>：第 1 轮诊断出第 0 轮 <strong>94.5% 的掉球只差一列</strong>、88% 掉在 0
+            列，分数由11.940提升为<strong>325.935</strong>。此后 49 轮都在这个台阶上精修。1,000
+            局终评<strong>349.288</strong>，反观严格同配置PPO的3seed最优结果在1,000局评测均值只有20.120。
         </li>
     </ul>
 </div>
 
 <div class="slide" data-secsub="1" id="s9a2">
-    <h3><b>3.3-1</b>　关键几轮：模型在想什么（1）它看到什么<span
-            class="q">第 1 轮之前，它从画面上看到的最刺眼的数字是什么？</span></h3>
-    <div class="lead-in">这一节三页都用打砖块的画面说法写，括号里留着日志原术语（第 0 列 / 折返帧 / 落点读数 /
-        死区）；文字说到哪张图，就看同一屏里那张图。
-    </div>
+    <h3><b>3.3-1</b>　LLM第一轮改进他“看”到了什么？</h3>
     <div class="fig-text-row">
         <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_minatar_grid.png" target="_blank"
                                           title="点击查看原图（fig_minatar_grid.png）"><img
@@ -1535,14 +1520,13 @@
 </div>
 
 <div class="slide" data-secsub="2" id="s9a2b">
-    <h3><b>3.3-2</b>　关键几轮：模型在想什么（2）它怎么判断、改了什么<span
-            class="q">同一批掉球，它凭什么断定只差一列？改完之后读数为什么能翻三十倍？</span></h3>
+    <h3><b>3.3-2</b>　LLM改进的关键几轮他到底在“想”什么？</h3>
     <div class="fig-text-row fig-duo">
         <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_minatar_landing.png" target="_blank"
                                           title="点击查看原图（fig_minatar_landing.png）"><img
                 alt="解释「落点读数」：落点 = 球现在第几列 + 还要飞几帧（撞墙要先折返），再与挡板当前列比。"
                 src="../figs/fig_minatar_landing.png"></a>
-            <div class="fig-cap sub-cap">图 3-3　解释「落点读数」：落点 = 球现在第几列 +
+            <div class="fig-cap sub-cap">图 3-2　解释「落点读数」：落点 = 球现在第几列 +
                 还要飞几帧（撞墙要先折返），再与挡板当前列比。
             </div>
         </div>
@@ -1550,7 +1534,7 @@
                                           title="点击查看原图（fig_minatar_deadzone.png）"><img
                 alt="解释「死区」与「决策裕度」：0.36 列读数偏差 + 0.75 列死区半宽 = 1.11 列 > 1 列，本该挪的那一步被吃掉。"
                 src="../figs/fig_minatar_deadzone.png"></a>
-            <div class="fig-cap sub-cap">图 3-4　解释「死区」与「决策裕度」：0.36 列读数偏差 + 0.75 列死区半宽 = 1.11 列 > 1
+            <div class="fig-cap sub-cap">图 3-3　解释「死区」与「决策裕度」：0.36 列读数偏差 + 0.75 列死区半宽 = 1.11 列 > 1
                 列，本该挪的那一步被吃掉。
             </div>
         </div>
@@ -1563,7 +1547,6 @@
             6 列，偏的就是这 0.36；而挡板「误差小于 0.75 列就不动」的死区半宽正好 0.75 列——0.36 + 0.75 = 1.11 列 &gt; 1
             列，本该做的那 1 列修正被整块吃掉。
         </li>
-        <li>偏的源头是合取太软：沿用 1.0，撞墙掉头那几帧只压到 <strong>−0.95</strong>，24 个单元累出这 0.36。</li>
         <li><strong>它改了什么：</strong>合取尺度 1.0 → 6.0、选通 40 → 150；同一批折返帧上的读数偏差降到
             <strong>0.00</strong> 列，读数 <strong>11.940 → 325.935</strong>。
         </li>
@@ -1571,14 +1554,14 @@
 </div>
 
 <div class="slide" data-secsub="3" id="s9a2c">
-    <h3><b>3.3-3</b>　关键几轮：模型在想什么（3）第 2–3 轮与消融轮<span class="q">既然只差一列，为什么补 0.25 反而崩了？后来又怎么证明每一项构造都在扛分？</span>
+    <h3><b>3.3-3</b>　LLM后面几轮怎么试错、又怎么自证？<span class="q">既然只差一列，为什么补 0.25 反而崩了？后来又怎么证明每一项构造都在扛分？</span>
     </h3>
     <div class="fig-text-row">
         <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_minatar_wall.png" target="_blank"
                                           title="点击查看原图（fig_minatar_wall.png）"><img
                 alt="解释「折返帧」：球撞到左墙、掉头的那几帧。相邻两帧球都停在第 0 列，只看单帧判断不出下一步往左还是往右。"
                 src="../figs/fig_minatar_wall.png"></a>
-            <div class="fig-cap sub-cap">图 3-2　解释「折返帧」：球撞到左墙、掉头的那几帧。相邻两帧球都停在第 0
+            <div class="fig-cap sub-cap">图 3-4　解释「折返帧」：球撞到左墙、掉头的那几帧。相邻两帧球都停在第 0
                 列，只看单帧判断不出下一步往左还是往右。
             </div>
         </div>
