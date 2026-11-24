@@ -1495,7 +1495,7 @@
 </div>
 
 <div class="slide" data-secsub="1" id="s9a2">
-    <h3><b>3.3-1</b>　LLM第一轮改进他“看”到了什么？</h3>
+    <h3><b>3.3-1</b>　第0轮初始状态：LLM“看”到了什么？</h3>
     <div class="fig-text-row">
         <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_minatar_grid.png" target="_blank"
                                           title="点击查看原图（fig_minatar_grid.png）"><img
@@ -1510,7 +1510,7 @@
                 <li><strong>它看到：</strong>第 0 轮跑 200 局只拿到 <strong>11.940</strong> 分，200
                     局<strong>全部掉球</strong>。
                 </li>
-                <li>掉球集中得反常：其中 <strong>176 球（88%）</strong> 是从画面最左边那一列（第 0 列）漏下去的。</li>
+                <li>掉球集中得反常：其中 <strong>176 球（88%）</strong> 从画面最左边那一列（第 0 列）漏掉，另有 <strong>16 球（8%）</strong> 从最右边那一列（第 9 列）漏掉——<strong>两侧合计 96%</strong>，中间八列加起来只有 8 球；两头都是球贴墙掉头的那几帧（后面图 3-4 讲的就是这件事）。</li>
                 <li><strong>看左图：</strong>红色标注指出的就是第 0 列——画面最左边那一列；球落在这一列、挡板又不在这一列上，就是从最左边漏掉（挡板只有站到第
                     0 列才接得住）。
                 </li>
@@ -1520,7 +1520,7 @@
 </div>
 
 <div class="slide" data-secsub="2" id="s9a2b">
-    <h3><b>3.3-2</b>　LLM改进的关键几轮他到底在“想”什么？</h3>
+    <h3><b>3.3-2</b>　第0-1轮改进：LLM在“想”什么？</h3>
     <div class="fig-text-row fig-duo">
         <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_minatar_landing.png" target="_blank"
                                           title="点击查看原图（fig_minatar_landing.png）"><img
@@ -1554,7 +1554,7 @@
 </div>
 
 <div class="slide" data-secsub="3" id="s9a2c">
-    <h3><b>3.3-3</b>　LLM后面几轮怎么试错、又怎么自证？<span class="q">既然只差一列，为什么补 0.25 反而崩了？后来又怎么证明每一项构造都在扛分？</span>
+    <h3><b>3.3-3</b>　后续轮次：LLM如何试错找到解决方案？<span class="q">既然只差一列，为什么补 0.25 反而崩了？后来又怎么证明每一项构造都在扛分？</span>
     </h3>
     <div class="fig-text-row">
         <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_minatar_wall.png" target="_blank"
