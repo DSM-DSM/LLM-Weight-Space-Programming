@@ -191,45 +191,52 @@ head_part = head_part.replace(
         justify-content: center;
     }
     .info-card b { display: block; color: #971f30; font-size: 0.98em; margin-bottom: 2px; }
-    /* 3.3 的三个小块并排时用 3 列 */
-    .info-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     @media (max-width: 900px) {
         .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .info-grid.cols-3 { grid-template-columns: minmax(0, 1fr); }
     }
 
-    /* ===== 2026-11-24 第四轮改动：3.3 节四张 MinAtar 讲解图（2 行 2 列，纯 CSS） =====
-       四张图各解释一个三栏里出现的词：第 0 列 / 折返帧 / 落点读数 / 死区与决策裕度。
-       图注走独立的 .mini-cap（不写进「图　」占位体系），所以全篇图 1–图 8 的原编号不变；
-       这四张统一记作图 3-1 … 图 3-4。图高这里收到 26vh（页面既有限高 62vh 之内），
-       保证「三栏卡片 + 四图两行两列」仍压在一页里。 */
-    .mini-grid {
+    /* ===== 2026-11-24 第八轮改动：3.3 节改成「大图 + 文字」横向并排 =====
+       上一版把四张 MinAtar 讲解图塞进一页的 2 行 2 列缩略网格（图高只有 26vh），
+       用户反馈图太小看不清，而且文字与图分置上下、讲的时候要来回指。
+       本单把 3.3 拆成三页（3.3-1 / 3.3-2 / 3.3-3），每页图与解释文字横向并排：
+         · .fig-text-row   左图右字两列（图列 2.2fr : 1fr，图吃满列宽后高度正好顶到 56vh 上限），
+                           间隙 22px，两列顶部对齐；
+         · .fig-duo        页二的双图并排（左 图 3-3 落点读数 / 右 图 3-4 死区），两列等宽；
+         · 图高：单图并排 56vh、双图并排各 34vh，都在页面既有 62vh 上限之内，
+           width/height 都 auto，只限显示尺寸，不改宽高比、不变形；
+         · 窄屏（≤900px）两列降单列，图仍然放得下。
+       纯 CSS，不引任何外部 CDN / JS 库 / 图标库。 */
+    .fig-text-row {
         display: grid;
+        grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+        margin: 10px 0 4px;
+    }
+    .fig-text-row .fig-block { margin: 0; }
+    .fig-text-row .fig-block img { max-height: 56vh; }
+    .fig-text-row.fig-duo {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px 14px;
-        margin: 10px 0 2px;
+        gap: 16px;
     }
-    .mini-fig { text-align: center; }
-    .mini-fig img {
-        max-width: 100%;
-        width: auto;
-        max-height: 26vh;
-        height: auto;
-        object-fit: contain;
-        border: 1px solid #e8d8da;
-        border-radius: 6px;
-        background: #fff;
+    .fig-text-row.fig-duo .fig-block img { max-height: 34vh; }
+    /* 右列文字：贴着图讲，行距与字号按一屏读完来收。
+       注意 .info-card 本身是 flex 列（.info-grid 里一行一卡用），行内 <strong> 会被当 flex 项
+       拆成独立行；这里并排卡片改成 display:block，让整段话按正常行内流排下来。 */
+    .fig-text-row .side-text { font-size: 0.94em; line-height: 1.52; color: #3f3335; }
+    .fig-text-row .side-text ul.pts { margin: 0 0 0 20px; }
+    .fig-text-row .side-text ul.pts li { margin: 6px 0; }
+    .fig-text-row .side-text .info-card {
+        display: block;
+        margin: 0 0 10px;
+        font-size: 0.9em;
+        line-height: 1.45;
+        padding: 8px 11px;
     }
-    /* 3.3 一页要装「三栏卡片 + 四图两行两列」，三栏正文在这里收一点字号 */
-    .info-grid.cols-3 .info-card { font-size: 0.84em; line-height: 1.42; }
-    .mini-cap {
-        font-size: 0.76em;
-        color: #6b5a5d;
-        line-height: 1.35;
-        margin-top: 4px;
-    }
+    /* 3.3 三页的讲解图仍是独立编号线（图 3-1 … 图 3-4），图注字号比主图注再收一点 */
+    .fig-block.sub-fig .fig-cap { font-size: 0.8em; }
     @media (max-width: 900px) {
-        .mini-grid { grid-template-columns: minmax(0, 1fr); }
+        .fig-text-row, .fig-text-row.fig-duo { grid-template-columns: minmax(0, 1fr); }
     }
 
     /* ===== 2026-11-24 第四轮改动：4.1 节的原生折叠下拉框（details / summary） =====
@@ -425,19 +432,23 @@ def render_mini(key):
 
     为什么要单开一条编号线：这四张图塞在动图（图 4）之前，若走自动编号会把动图挤到图 8，
     而工单要求动图仍是图 4；单开一条线之后，全篇主图号 图 1–图 8 仍然连续且不重复。
+
+    2026-11-24 第八轮：图从缩略网格里的小图改成并排用的大图，所以结构换成与主图一致的
+    .fig-block（可继续点开看原图、图注照排），只是图注类名改用 .sub-cap 收字号——
+    这样它既不会被 number_figs() 当成主图继续编号，也不会被主图注计数算进去。
     """
     if key not in MINI_FIGS:
         raise SystemExit("BODY 里出现了未登记的讲解图标记: " + key)
     label, cap, wpx, fname = MINI_FIGS[key]
     if not os.path.isfile(os.path.join(FIG_PATH, fname)):
-        return '<div class="mini-fig fig-pending">（图待补）</div>'
+        return '<div class="fig-block sub-fig fig-pending">（图待补）</div>'
     alt = re.sub(r"<[^>]+>", "", cap)
     style = ' style="max-width:%dpx;"' % wpx if wpx else ""
     return (
-        '<div class="mini-fig">'
+        '<div class="fig-block sub-fig">'
         '<a class="fig-zoom" href="%s/%s" target="_blank" title="点击查看原图（%s）">'
         '<img src="%s/%s" alt="%s"%s></a>'
-        '<div class="mini-cap">%s　%s</div>'
+        '<div class="fig-cap sub-cap">%s　%s</div>'
         '</div>' % (FIG_DIR, fname, fname, FIG_DIR, fname, alt, style, label, cap)
     )
 
@@ -805,6 +816,9 @@ def fill_numbers(body):
 # 编号方案（工单给定，改这里就等于改全文的章/节号）：
 #   章：act-header 的 h2 最前面写「1 」..「4 」，节：slide 的 h3 文字前写「1.1　」..「4.2　」。
 #   2026-11-24 第七轮删掉原 4.2「Atari 结果」整节，原 4.3「工具与局限」顺延为 4.2，全篇 13 → 12 节。
+#   2026-11-24 第八轮把 3.3「关键几轮：模型在想什么」拆成三页（3.3-1 / 3.3-2 / 3.3-3）：
+#   节数仍是 12 节、第三章仍是 5 节，后面的 3.4 / 3.5 号一律不变。占多页的节在 OUTLINE 里写成一个
+#   列表（每项是该页的完整标题），幻灯片 div 上用 data-secsub="1|2|3" 标明它是这一节的第几页。
 #   模板的侧边导航 JS 直接取 h2.innerHTML / h3.innerHTML 生成目录，所以号写进正文，导航就自动带号；
 # span.no 是幕号装饰（data-decor="07"，只有主题 07 会显示），原样保留，不删不改。
 OUTLINE = [
@@ -820,7 +834,10 @@ OUTLINE = [
     ("实例：50 轮前向如何一步步改好权重", [
         "会话的起点：初始给了模型什么",
         "50 轮完整轨迹",
-        "关键几轮：模型在想什么",
+        # 第八轮：这一节占三页 → 3.3-1 / 3.3-2 / 3.3-3（列表 = 多页节，每项是该页的完整标题）
+        ["关键几轮：模型在想什么（1）它看到什么",
+         "关键几轮：模型在想什么（2）它怎么判断、改了什么",
+         "关键几轮：模型在想什么（3）第 2–3 轮与消融轮"],
         "写出来的权重真的会打球",
         "汇总：一亿步 PPO vs LLM 直写",
     ]),
@@ -849,14 +866,21 @@ def number_sections(body):
             act[0] += 1
             sec[0] = 0
             return "<h2><b>%d</b> " % act[0]
-        sec[0] += 1                     # 幻灯片：h3 文字前加节号
-        return "%s<h3><b>%d.%d</b>　" % (m.group(1), act[0], sec[0])
+        tag = m.group(1)
+        sub = re.search(r'data-secsub="(\d+)"', tag)
+        if sub:                          # 一节多页：第一页推进节号，后续页沿用同一节号
+            k = int(sub.group(1))
+            if k == 1:
+                sec[0] += 1
+            return "%s<h3><b>%d.%d-%d</b>　" % (tag, act[0], sec[0], k)
+        sec[0] += 1                      # 单页节：幻灯片 h3 文字前加节号
+        return "%s<h3><b>%d.%d</b>　" % (tag, act[0], sec[0])
 
     return pat.sub(repl, body)
 
 
 def check_numbering(body):
-    """自检：章名/节名必须与 OUTLINE 逐一对应，且没有漏号的 h3。"""
+    """自检：章名/节名必须与 OUTLINE 逐一对应，且没有漏号的 h3（多页节按页逐一核对）。"""
     chaps = re.findall(
         r'<h2><b>\d+</b> <span class="no"[^>]*>[^<]*</span>([^<]+)', body)
     expect_chaps = [c for c, _ in OUTLINE]
@@ -864,7 +888,16 @@ def check_numbering(body):
         raise SystemExit("章名与编号方案不一致:\n  实际 %s\n  期望 %s" % (chaps, expect_chaps))
     total = 0
     for ci, (_, sections) in enumerate(OUTLINE, 1):
-        for si, sec in enumerate(sections, 1):
+        si = 0
+        for sec in sections:
+            si += 1
+            if isinstance(sec, list):        # 一节多页：3.3-1 / 3.3-2 / 3.3-3
+                for pi, title in enumerate(sec, 1):
+                    token = '<h3><b>%d.%d-%d</b>　%s<span class="q">' % (ci, si, pi, title)
+                    if token not in body:
+                        raise SystemExit("缺节号或标题不符: " + token)
+                    total += 1
+                continue
             token = "<h3><b>%d.%d</b>　%s<span class=\"q\">" % (ci, si, sec)
             if token not in body:
                 raise SystemExit("缺节号或标题不符: " + token)
@@ -1025,34 +1058,54 @@ BODY = r"""
     </ul>
 </div>
 
-<div class="slide" id="s9a2">
-    <h3>关键几轮：模型在想什么<span class="q">分数为什么会跳、为什么会塌，每一轮它到底依据什么下的手？</span></h3>
-    <div class="lead-in">下面三栏用打砖块的画面说法写：括号里留着日志原术语（第 0 列 / 折返帧 / 落点读数 / 死区），方便回头对照；四张讲解图把其中四个词各画了一遍。</div>
-    <div class="info-grid cols-3">
-        <div class="info-card">
-            <b>第 1 轮：合取从软改硬（11.940 → {CH3_ROUND1}）</b>
-            它看到：第 0 轮 200 局只拿到 11.940 分，200 局全部掉球，其中 176 球（88%）是从画面最左边那一列（第 0 列）漏下去的。<br>
-            它怎么判断：94.5% 的掉球都是「挡板差 1 列没挪」，而它的落点读数在球撞到左墙掉头的那几帧（折返帧）上偏了 +0.36 列——0.36 列加上挡板「误差太小就不动」的那段区间半宽 0.75 列（死区半宽）已经超过 1 列，本该做的那 1 列修正正好被吃掉；偏的源头是合取太软（沿用 1.0，撞墙掉头的那几帧只压到 −0.95，24 个单元累出这 0.36）。<br>
-            它改了什么：合取尺度 1.0 → 6.0、选通 40 → 150，同一批折返帧上的读数偏差降到 0.00 列，读数 {CH3_ROUND0} → {CH3_ROUND1}。
-        </div>
+<div class="slide" id="s9a2" data-secsub="1">
+    <h3>关键几轮：模型在想什么（1）它看到什么<span class="q">第 1 轮之前，它从画面上看到的最刺眼的数字是什么？</span></h3>
+    <div class="lead-in">这一节三页都用打砖块的画面说法写，括号里留着日志原术语（第 0 列 / 折返帧 / 落点读数 / 死区）；文字说到哪张图，就看同一屏里那张图。</div>
+    <div class="fig-text-row">
+    <!--MINI:grid-->
+    <div class="side-text">
+        <ul class="pts">
+            <li><strong>它看到：</strong>第 0 轮跑 200 局只拿到 <strong>{CH3_ROUND0}</strong> 分，200 局<strong>全部掉球</strong>。</li>
+            <li>掉球集中得反常：其中 <strong>176 球（88%）</strong> 是从画面最左边那一列（第 0 列）漏下去的。</li>
+            <li><strong>看左图：</strong>红色标注指出的就是第 0 列——画面最左边那一列；球落在这一列、挡板又不在这一列上，就是从最左边漏掉（挡板只有站到第 0 列才接得住）。</li>
+        </ul>
+    </div>
+    </div>
+</div>
+
+<div class="slide" id="s9a2b" data-secsub="2">
+    <h3>关键几轮：模型在想什么（2）它怎么判断、改了什么<span class="q">同一批掉球，它凭什么断定只差一列？改完之后读数为什么能翻三十倍？</span></h3>
+    <div class="fig-text-row fig-duo">
+    <!--MINI:landing-->
+    <!--MINI:deadzone-->
+    </div>
+    <ul class="pts">
+        <li><strong>它怎么判断：</strong>94.5% 的掉球都是「挡板差 1 列没挪」。<strong>看左图：</strong>落点读数 = 球现在第几列 + 还要飞几帧（撞墙要先折返），图上这一帧读第 8 列 + 4 帧 = 第 7 列，而挡板在第 5 列——差 2 列、该往右挪，比的就是这两个数。</li>
+        <li>它在球撞左墙掉头那几帧（折返帧）上的列读偏了 <strong>+0.36</strong>。<strong>看右图：</strong>读数 5.64 列、真实落点第 6 列，偏的就是这 0.36；而挡板「误差小于 0.75 列就不动」的死区半宽正好 0.75 列——0.36 + 0.75 = 1.11 列 &gt; 1 列，本该做的那 1 列修正被整块吃掉。</li>
+        <li>偏的源头是合取太软：沿用 1.0，撞墙掉头那几帧只压到 <strong>−0.95</strong>，24 个单元累出这 0.36。</li>
+        <li><strong>它改了什么：</strong>合取尺度 1.0 → 6.0、选通 40 → 150；同一批折返帧上的读数偏差降到 <strong>0.00</strong> 列，读数 <strong>{CH3_ROUND0} → {CH3_ROUND1}</strong>。</li>
+    </ul>
+</div>
+
+<div class="slide" id="s9a2c" data-secsub="3">
+    <h3>关键几轮：模型在想什么（3）第 2–3 轮与消融轮<span class="q">既然只差一列，为什么补 0.25 反而崩了？后来又怎么证明每一项构造都在扛分？</span></h3>
+    <div class="fig-text-row">
+    <!--MINI:wall-->
+    <div class="side-text">
         <div class="info-card">
             <b>第 2–3 轮：瞄准领先 0.25 列，加了又撤（351.805 → 33.060 → 351.805）</b>
-            它看到：掉球归因里「挡板已经站到接球位、却被最后一帧的动作挪开」占 34.8%，最后一帧被 10% 的重复动作粘住占 47.2%。<br>
-            它怎么判断：容错余量（决策裕度）太薄——挡板到位之后剩下的余量只有那么一点，10% 的重复动作就能把它挤出接球范围；于是想让瞄准点按方向提前偏 0.25 列，把余量垫回来。<br>
-            它改了什么：偏 0.25 之后直接崩到 33.060（200 局全部掉球、98 球从最左边那一列漏掉）；下一轮诊断给出原因——这个旋钮只抬一侧、只压另一侧，等于整体偏右，左墙附近的左移修正被抑制。第 3 轮撤回，读数回到 351.805。
+            它看到：掉球归因里「挡板已站到接球位、却被最后一帧的动作挪开」占 <strong>34.8%</strong>，最后一帧被 10% 的重复动作粘住占 <strong>47.2%</strong>。<br>
+            它怎么判断：容错余量（决策裕度）太薄——10% 的重复动作就能把挡板挤出接球范围，于是想让瞄准点按方向提前偏 <strong>0.25</strong> 列。<br>
+            它改了什么：偏 0.25 后崩到 <strong>33.060</strong>（200 局全掉、<strong>98</strong> 球从第 0 列漏掉）；下轮诊断「只抬一侧、只压另一侧，等于整体偏右」，第 3 轮撤回回到 <strong>351.805</strong>。
         </div>
         <div class="info-card">
             <b>第 9 / 10 / 25 轮：三处对照消融（{CH3_ABL_PHASE} / {CH3_ABL_WALL} / {CH3_ABL_ASC}）</b>
-            它看到：分数已经到 250–350 一带，但每个 200 局读数自带 ±32 到 ±40 的分辨极限，「涨了三十分」根本不算涨。<br>
-            它怎么判断：与其追着噪声调参数，不如把已经补上的构造一件件关掉——真在扛分的，关掉就该塌；关掉不塌，说明那一项是白接的。<br>
-            它改了什么：关相位例外 256.130 → {CH3_ABL_PHASE}，再关方向墙修正 → {CH3_ABL_WALL}，关上升相四族（48 个单元读数归零、参数仍是 94,214）328.460 → {CH3_ABL_ASC}。
+            它看到：分数到 250–350 一带，但每个 200 局读数自带 ±32 到 ±40，「涨了三十分」不算涨。<br>
+            它怎么判断：与其追着噪声调参数，不如把已补上的构造一件件关掉——真在扛分的，关掉就该塌。<br>
+            它改了什么：关相位例外 <strong>256.130 → {CH3_ABL_PHASE}</strong>，再关方向墙修正 → <strong>{CH3_ABL_WALL}</strong>，关上升相四族（<strong>48</strong> 个单元归零、参数仍 <strong>94,214</strong>）<strong>328.460 → {CH3_ABL_ASC}</strong>。<br>
+            <strong>看左图：</strong>「方向墙修正」拆的就是左图那三帧——球贴左墙、方向从「左上」翻「右上」；不按折返修正，落点会算成墙的镜像位置。
         </div>
     </div>
-    <div class="mini-grid">
-    <!--MINI:grid-->
-    <!--MINI:wall-->
-    <!--MINI:landing-->
-    <!--MINI:deadzone-->
     </div>
 </div>
 
@@ -1252,8 +1305,9 @@ with io.open(OUT, "w", encoding="utf-8", newline="\n") as fh:
 
 # 生成时自述：章/节号、插图有无、结构计数（便于每次重跑后直接核对）
 print("written:", OUT, len(out), "bytes")
-print("章 %d 个 / 节 %d 个（1.1 → %d.%d，h3 全部带号）"
-      % (len(OUTLINE), n_sections, len(OUTLINE), len(OUTLINE[-1][1])))
+_n_sec = sum(len(secs) for _, secs in OUTLINE)      # 逻辑节数（多页节算一节）
+print("章 %d 个 / 节 %d 个（1.1 → %d.%d；其中 3.3 拆成 3.3-1/-2/-3 三页）/ h3 %d 处，全部带号"
+      % (len(OUTLINE), _n_sec, len(OUTLINE), len(OUTLINE[-1][1]), n_sections))
 n_fig = out.count('<div class="fig-cap">图 ')
 print("图注 %d 条：图 1 … 图 %d" % (n_fig, n_fig))
 for name in FIGS:
@@ -1261,8 +1315,9 @@ for name in FIGS:
     print("  %-24s %s" % (name, "已插入" if ok else "缺文件 → 占位「（图待补）」"))
 print("结构：slide 标记 %d 处 / table %d 个"
       % (out.count('class="slide"'), out.count("<table")))
-print("版面：并排容器 fig-grid %d 处（应为 0）/ 图上方引导语 %d 处 / 折叠按钮 %d 个 / 限高规则 max-height:%s / 章号 <b> %d 处"
-      % (out.count('<div class="fig-grid">'), out.count('<div class="fig-lead">'),
+print("版面：图文并排 %d 处（fig-text-row，其中双图并排 %d 处）/ 图上方引导语 %d 处 / 折叠按钮 %d 个 / 限高规则 max-height:%s / 章号 <b> %d 处"
+      % (out.count('<div class="fig-text-row'), out.count('fig-text-row fig-duo'),
+         out.count('<div class="fig-lead">'),
          out.count('id="navToggle"'),
          "62vh" if "max-height: 62vh" in out else "缺失",
          len(re.findall(r"<h2><b>\d+</b> ", out))))
