@@ -34,34 +34,61 @@
   ⚠️ 本文件内所有 {花括号占位符} 都是示例内容，替换为你的真实内容即可。
 ================================================================================
 -->
-<html lang="zh-CN" data-default-theme="14">
+<html data-default-theme="14" lang="zh-CN">
 <head>
-    <link rel="stylesheet" id="theme-fonts" href="">
-<script>
-    /* 主题预设：先于正文设置 data-theme（决定装饰元素显隐，避免闪烁）。
-       旧版默认 'default' 无主动选择标记(-set)时视为遗留记忆，按新默认渲染 */
-    (function () {
-        var t = null;
-        try { t = localStorage.getItem('lecture-theme'); } catch (e) {}
-        if (t === 'default') {
-            try { if (!localStorage.getItem('lecture-theme-set')) t = null; } catch (e) { t = null; }
+    <link href="" id="theme-fonts" rel="stylesheet">
+    <script>
+        /* 主题预设：先于正文设置 data-theme（决定装饰元素显隐，避免闪烁）。
+           旧版默认 'default' 无主动选择标记(-set)时视为遗留记忆，按新默认渲染 */
+        (function () {
+            var t = null;
+            try {
+                t = localStorage.getItem('lecture-theme');
+            } catch (e) {
+            }
+            if (t === 'default') {
+                try {
+                    if (!localStorage.getItem('lecture-theme-set')) t = null;
+                } catch (e) {
+                    t = null;
+                }
+            }
+            if (!/^(default|0[1-9]|1[0-6])$/.test(t || '')) {
+                t = document.documentElement.getAttribute('data-default-theme') || 'default';
+            }
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+    <style id="decor-guard">
+        /* 主题专属装饰元素：仅当前主题匹配时显示（:not 写法不覆盖主题自身的 display 规则） */
+        html:not([data-theme="05"]) [data-decor="05"] {
+            display: none !important;
         }
-        if (!/^(default|0[1-9]|1[0-6])$/.test(t || '')) {
-            t = document.documentElement.getAttribute('data-default-theme') || 'default';
+
+        html:not([data-theme="07"]) [data-decor="07"] {
+            display: none !important;
         }
-        document.documentElement.setAttribute('data-theme', t);
-    })();
-</script>
-<style id="decor-guard">
-    /* 主题专属装饰元素：仅当前主题匹配时显示（:not 写法不覆盖主题自身的 display 规则） */
-    html:not([data-theme="05"]) [data-decor="05"] { display: none !important; }
-    html:not([data-theme="07"]) [data-decor="07"] { display: none !important; }
-    html:not([data-theme="09"]) [data-decor="09"] { display: none !important; }
-    html:not([data-theme="10"]) [data-decor="10"] { display: none !important; }
-    html:not([data-theme="11"]) [data-decor="11"] { display: none !important; }
-    html:not([data-theme="12"]) [data-decor="12"] { display: none !important; }
-    html:not([data-theme="13"]) [data-decor="13"] { display: none !important; }
-</style>
+
+        html:not([data-theme="09"]) [data-decor="09"] {
+            display: none !important;
+        }
+
+        html:not([data-theme="10"]) [data-decor="10"] {
+            display: none !important;
+        }
+
+        html:not([data-theme="11"]) [data-decor="11"] {
+            display: none !important;
+        }
+
+        html:not([data-theme="12"]) [data-decor="12"] {
+            display: none !important;
+        }
+
+        html:not([data-theme="13"]) [data-decor="13"] {
+            display: none !important;
+        }
+    </style>
     <style id="theme-css">
 
         /* ====================================================================
@@ -101,8 +128,14 @@
             padding: 20px 24px;
         }
 
-        a { color: var(--blue-light); text-decoration: none; }
-        a:hover { text-decoration: underline; }
+        a {
+            color: var(--blue-light);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
 
         /* 标题体系：h2 带下划线，h3 为每张幻灯片的标题 */
         h2 {
@@ -112,6 +145,7 @@
             padding-bottom: 6px;
             margin: 2em 0 0.8em;
         }
+
         h3 {
             font-size: 1.2em;
             color: var(--blue-dark);
@@ -131,16 +165,19 @@
             margin-bottom: 28px;
             text-align: center;
         }
+
         header h1 {
             margin: 0;
             color: #fff;
             font-size: 1.8em;
         }
+
         header .sub {
             font-size: 1em;
             opacity: 0.88;
             margin-top: 8px;
         }
+
         /* 元信息行：项目名 / 日期 / 适用场景 / 预计时长 */
         header .meta {
             font-size: 0.85em;
@@ -156,6 +193,7 @@
             padding: 12px 0;
             justify-content: center;
         }
+
         .rb a {
             padding: 5px 14px;
             border-radius: 4px;
@@ -163,7 +201,10 @@
             background: #fff;
             font-size: 0.88em;
         }
-        .rb a:hover { background: #eaf2f8; }
+
+        .rb a:hover {
+            background: #eaf2f8;
+        }
 
         /* --- 幕头 .act-header："第一幕：主题（N张）"+ 副标题 ---
            幕式叙事：把讲演分成若干"幕"，每幕一个 act-header + 若干 slide */
@@ -175,6 +216,7 @@
             color: #fff;
             border-radius: 10px;
         }
+
         .act-header h2 {
             margin: 0;
             color: #fff;
@@ -182,6 +224,7 @@
             border: none;
             padding: 0;
         }
+
         .act-header .sub {
             font-size: 0.9em;
             opacity: 0.8;
@@ -196,6 +239,7 @@
             margin: 16px 0;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
         }
+
         /* 卡片标题下的灰色"核心问题"小字 */
         .slide h3 .q {
             font-size: 0.85em;
@@ -204,6 +248,7 @@
             display: block;
             margin-top: 2px;
         }
+
         /* 卡片底部参考资料块 */
         .slide .ref {
             font-size: 0.84em;
@@ -213,7 +258,10 @@
             background: #f7f9fc;
             border-radius: 4px;
         }
-        .slide .ref a { font-weight: 600; }
+
+        .slide .ref a {
+            font-weight: 600;
+        }
 
         /* --- 页脚 footer --- */
         footer {
@@ -232,29 +280,38 @@
            ==================================================================== */
 
         /* 三色提示框：左色条 + 浅底色，语义一眼可辨 */
-        .key-box {      /* 蓝 = 核心信息（每张卡必备，先给结论） */
+        .key-box { /* 蓝 = 核心信息（每张卡必备，先给结论） */
             background: #eaf2f8;
             border-radius: 4px;
             padding: 12px 16px;
             margin: 12px 0;
         }
-        .key-box strong { color: var(--blue-dark); }
 
-        .warn-box {     /* 红 = 警告 / 缺失 / 坑 / 阻塞 */
+        .key-box strong {
+            color: var(--blue-dark);
+        }
+
+        .warn-box { /* 红 = 警告 / 缺失 / 坑 / 阻塞 */
             background: #fdedec;
             border-radius: 4px;
             padding: 12px 16px;
             margin: 12px 0;
         }
-        .warn-box strong { color: #922b21; }
 
-        .success-box {  /* 绿 = 成功 / 破局 / 结论 / 下一步 */
+        .warn-box strong {
+            color: #922b21;
+        }
+
+        .success-box { /* 绿 = 成功 / 破局 / 结论 / 下一步 */
             background: #e8f8f5;
             border-radius: 4px;
             padding: 12px 16px;
             margin: 12px 0;
         }
-        .success-box strong { color: #186a3b; }
+
+        .success-box strong {
+            color: #186a3b;
+        }
 
         /* 统计卡片：一排大数字，"一眼看懂"关键指标 */
         .stat-grid {
@@ -263,6 +320,7 @@
             gap: 14px;
             margin: 16px 0;
         }
+
         .stat-card {
             background: #fafbfc;
             border: 1px solid #d5dbdb;
@@ -270,10 +328,27 @@
             padding: 14px;
             text-align: center;
         }
-        .stat-card .num { font-size: 2em; font-weight: bold; color: var(--blue-dark); line-height: 1.1; }
-        .stat-card .label { font-size: 0.82em; color: var(--gray-m); margin-top: 4px; }
-        .stat-card.green .num { color: #1d6b3d; }
-        .stat-card.yellow .num { color: #8a5c0e; }
+
+        .stat-card .num {
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--blue-dark);
+            line-height: 1.1;
+        }
+
+        .stat-card .label {
+            font-size: 0.82em;
+            color: var(--gray-m);
+            margin-top: 4px;
+        }
+
+        .stat-card.green .num {
+            color: #1d6b3d;
+        }
+
+        .stat-card.yellow .num {
+            color: #8a5c0e;
+        }
 
         /* 徽章：短状态标签。类名按语义分组，可自行重命名 */
         .badge {
@@ -284,17 +359,58 @@
             font-weight: bold;
             color: #fff;
         }
+
         /* 结果质量 */
-        .badge-ok   { background: #dcefe3; color: #1d6b3d; }   /* ✅ 通过 / 一致 / 达成 */
-        .badge-warn { background: #f7ecd4; color: #8a5c0e; }  /* ⚠️ 接近 / 注意 */
-        .badge-bad  { background: #f8dcd9; color: #a63a30; }     /* ✗ 失败 / 相反 / 缺失 */
+        .badge-ok {
+            background: #dcefe3;
+            color: #1d6b3d;
+        }
+
+        /* ✅ 通过 / 一致 / 达成 */
+        .badge-warn {
+            background: #f7ecd4;
+            color: #8a5c0e;
+        }
+
+        /* ⚠️ 接近 / 注意 */
+        .badge-bad {
+            background: #f8dcd9;
+            color: #a63a30;
+        }
+
+        /* ✗ 失败 / 相反 / 缺失 */
         /* 方向 */
-        .badge-pos  { background: #dcefe3; color: #1d6b3d; }   /* ↑ 正向 / 上升 */
-        .badge-neg  { background: #f8dcd9; color: #a63a30; }     /* ↓ 负向 / 下降 */
+        .badge-pos {
+            background: #dcefe3;
+            color: #1d6b3d;
+        }
+
+        /* ↑ 正向 / 上升 */
+        .badge-neg {
+            background: #f8dcd9;
+            color: #a63a30;
+        }
+
+        /* ↓ 负向 / 下降 */
         /* 进度 */
-        .badge-done  { background: #dcefe3; color: #1d6b3d; }  /* ✅ 完成 */
-        .badge-todo  { background: #e8edf3; color: #4e5f72; } /* ⬜ 待执行 */
-        .badge-block { background: #f8dcd9; color: #a63a30; }    /* 🔒 阻塞 */
+        .badge-done {
+            background: #dcefe3;
+            color: #1d6b3d;
+        }
+
+        /* ✅ 完成 */
+        .badge-todo {
+            background: #e8edf3;
+            color: #4e5f72;
+        }
+
+        /* ⬜ 待执行 */
+        .badge-block {
+            background: #f8dcd9;
+            color: #a63a30;
+        }
+
+        /* 🔒 阻塞 */
 
         /* 进度条：阶段 / 里程碑状态总览 */
         .progress-row {
@@ -304,11 +420,35 @@
             padding: 9px 0;
             border-bottom: 1px solid #ecf0f1;
         }
-        .progress-row:last-child { border-bottom: none; }
-        .progress-step { font-weight: bold; min-width: 56px; color: var(--blue-dark); font-size: 0.9em; }
-        .progress-name { flex: 1; font-size: 0.92em; }
-        .progress-bar { width: 110px; height: 9px; background: #ecf0f1; border-radius: 5px; overflow: hidden; }
-        .progress-fill { height: 100%; border-radius: 5px; }
+
+        .progress-row:last-child {
+            border-bottom: none;
+        }
+
+        .progress-step {
+            font-weight: bold;
+            min-width: 56px;
+            color: var(--blue-dark);
+            font-size: 0.9em;
+        }
+
+        .progress-name {
+            flex: 1;
+            font-size: 0.92em;
+        }
+
+        .progress-bar {
+            width: 110px;
+            height: 9px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 5px;
+        }
 
         /* 图注：居中灰色斜体 */
         .fig-caption {
@@ -321,13 +461,43 @@
 
         /* 效果量条形图（森林图风格）：用表格模拟，避免图片渲染，保证对齐
            适用于任何"多个条目的估计值 + 区间"对比场景 */
-        .forest-table { margin: 14px auto; border-collapse: collapse; }
-        .forest-table th { font-size: 0.82em; padding: 5px 10px; text-align: left; }
-        .forest-table td { font-size: 0.84em; padding: 4px 10px; border: none; text-align: left; }
-        .forest-table .f-pos, .forest-table .f-neg { font-weight: 600; font-size: 12.5px; }
-        .forest-table .axis-row td { font-size: 12px; }
-        .forest-table .f-bar { font-family: "Cascadia Code", "Fira Code", monospace; white-space: pre; font-size: 0.82em; }
-        .forest-table .axis-row td { border-top: 2px solid var(--gray-d); padding-top: 6px; }
+        .forest-table {
+            margin: 14px auto;
+            border-collapse: collapse;
+        }
+
+        .forest-table th {
+            font-size: 0.82em;
+            padding: 5px 10px;
+            text-align: left;
+        }
+
+        .forest-table td {
+            font-size: 0.84em;
+            padding: 4px 10px;
+            border: none;
+            text-align: left;
+        }
+
+        .forest-table .f-pos, .forest-table .f-neg {
+            font-weight: 600;
+            font-size: 12.5px;
+        }
+
+        .forest-table .axis-row td {
+            font-size: 12px;
+        }
+
+        .forest-table .f-bar {
+            font-family: "Cascadia Code", "Fira Code", monospace;
+            white-space: pre;
+            font-size: 0.82em;
+        }
+
+        .forest-table .axis-row td {
+            border-top: 2px solid var(--gray-d);
+            padding-top: 6px;
+        }
 
         /* 图文网格：多图并排对照（2 列，可调为 3 列） */
         .fig3-grid {
@@ -336,6 +506,7 @@
             gap: 14px;
             margin: 18px 0;
         }
+
         .fig3-cell {
             background: #fafbfc;
             border: 1px solid #d5dbdb;
@@ -343,9 +514,27 @@
             padding: 10px;
             text-align: center;
         }
-        .fig3-cell img { max-width: 100%; height: auto; border-radius: 4px; background: #fff; }
-        .fig3-cell .fig3-label { font-size: 0.9em; color: var(--blue-dark); margin: 8px 0 4px; }
-        .fig3-cell p { font-size: 0.82em; color: var(--gray-m); line-height: 1.6; text-align: left; margin: 0; }
+
+        .fig3-cell img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            background: #fff;
+        }
+
+        .fig3-cell .fig3-label {
+            font-size: 0.9em;
+            color: var(--blue-dark);
+            margin: 8px 0 4px;
+        }
+
+        .fig3-cell p {
+            font-size: 0.82em;
+            color: var(--gray-m);
+            line-height: 1.6;
+            text-align: left;
+            margin: 0;
+        }
 
         /* 来源注记：灰斜体小字，置于表格 / 图片下方 */
         .src-ref {
@@ -365,24 +554,37 @@
             margin: 12px 0;
             font-size: 0.88em;
         }
+
         th, td {
             border: 1px solid #d5dbdb;
             padding: 7px 10px;
             text-align: left;
         }
+
         th {
             background: #ebf5fb;
             font-weight: bold;
             color: var(--blue-dark);
         }
-        tr:nth-child(even) { background: #fafbfc; }
+
+        tr:nth-child(even) {
+            background: #fafbfc;
+        }
 
         /* 行内单元格语义着色：pos=绿底（正向/支持）, neg=红底（负向/反对） */
-        td.pos, .row-pos td { background: #d5f5e3; }
-        td.neg, .row-neg td { background: #fadbd8; }
+        td.pos, .row-pos td {
+            background: #d5f5e3;
+        }
+
+        td.neg, .row-neg td {
+            background: #fadbd8;
+        }
 
         /* MathJax 公式横向溢出时可滚动 */
-        mjx-container { overflow-x: auto; overflow-y: hidden; }
+        mjx-container {
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
 
         /* ====================================================================
            4. 侧边导航（固定左侧，滚动高亮当前幻灯片）
@@ -402,6 +604,7 @@
             display: none;
             box-shadow: 2px 0 6px rgba(0, 0, 0, 0.04);
         }
+
         .side-nav .nav-title {
             font-weight: 700;
             color: var(--blue-dark);
@@ -410,6 +613,7 @@
             border-bottom: 2px solid #aed6f1;
             margin-bottom: 8px;
         }
+
         .side-nav .nav-act {
             margin: 12px 0 4px;
             padding: 5px 8px;
@@ -420,6 +624,7 @@
             font-size: 0.92em;
             line-height: 1.3;
         }
+
         .side-nav a {
             display: block;
             padding: 5px 8px;
@@ -427,7 +632,12 @@
             border-radius: 4px;
             line-height: 1.4;
         }
-        .side-nav a:hover { background: #f7f9fc; text-decoration: none; }
+
+        .side-nav a:hover {
+            background: #f7f9fc;
+            text-decoration: none;
+        }
+
         .side-nav a.active {
             background: #eaf2f8;
             font-weight: 600;
@@ -438,321 +648,575 @@
            5. 响应式：窄屏隐藏侧栏、正文变小、网格收单列
            ==================================================================== */
         @media (max-width: 768px) {
-            body { font-size: 15px; padding: 10px 12px; }
-            h1 { font-size: 1.5em; }
-            .fig3-grid { grid-template-columns: 1fr; }
+            body {
+                font-size: 15px;
+                padding: 10px 12px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .fig3-grid {
+                grid-template-columns: 1fr;
+            }
         }
+
         @media (min-width: 1100px) {
-            body { max-width: 1246px; padding-left: 222px; }
-            .side-nav { display: block; }
+            body {
+                max-width: 1246px;
+                padding-left: 222px;
+            }
+
+            .side-nav {
+                display: block;
+            }
         }
-    
+
         /* ═══ 森林图文字底线：px 定值，摆脱 em 嵌套链（任何基线下 ≥12px） ═══ */
         .forest-table th, .forest-table td, .forest-table .f-pos, .forest-table .f-neg,
-        .forest-table .f-bar { font-size: 12.5px; }
-        .forest-table .axis-row td { font-size: 12px; color: inherit; opacity: 0.75; }
-</style>
-<style id="ts-css">
-    /* ── 主题切换方块：跨主题通用，独立于 theme-css（切主题时不随动） ── */
-    .ts-btn {
-        position: fixed; right: 20px; bottom: 20px;
-        width: 46px; height: 46px;
-        border-radius: 12px;
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        background: rgba(18, 18, 24, 0.88);
-        color: #fff;
-        cursor: pointer;
-        z-index: 9990;
-        display: flex; align-items: center; justify-content: center;
-        padding: 0;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-        transition: transform .15s ease-out, background-color .15s;
-    }
-    .ts-btn:hover { transform: translateY(-1px); background: rgba(30, 30, 40, 0.94); }
-    .ts-btn:active { transform: scale(0.96); }
-    .ts-btn svg { width: 20px; height: 20px; }
-    .ts-panel {
-        position: fixed; right: 20px; bottom: 76px;
-        width: 304px; max-height: min(480px, 72vh);
-        overflow-y: auto;
-        background: rgba(20, 20, 28, 0.97);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: 14px;
-        padding: 14px;
-        z-index: 9991;
-        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
-        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-        font-size: 13px;
-        color: #e8e8ee;
-        margin: 0;
-    }
-    .ts-panel[hidden] { display: none; }
-    .ts-head { font-size: 12px; color: #9a9aa8; letter-spacing: 0.04em; margin: 2px 4px 10px; }
-    .ts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .ts-opt {
-        display: flex; align-items: center; gap: 8px;
-        padding: 8px 10px;
-        border: 1px solid transparent;
-        border-radius: 9px;
-        background: rgba(255, 255, 255, 0.05);
-        color: #d5d5df;
-        font-size: 12.5px;
-        cursor: pointer;
-        text-align: left;
-        font-family: inherit;
-        margin: 0;
-        transition: background-color .15s, border-color .15s;
-    }
-    .ts-opt:hover { background: rgba(255, 255, 255, 0.10); }
-    .ts-opt.sel { border-color: rgba(255, 255, 255, 0.38); background: rgba(255, 255, 255, 0.13); color: #fff; }
-    .ts-dots { display: flex; gap: 3px; flex-shrink: 0; }
-    .ts-dots span { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); }
-    .ts-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    @media (max-width: 640px) {
-        .ts-panel { right: 12px; width: 264px; }
-        .ts-btn { right: 12px; bottom: 12px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-        .ts-btn, .ts-opt { transition: none; }
-    }
-</style>    <meta charset="UTF-8">
+        .forest-table .f-bar {
+            font-size: 12.5px;
+        }
+
+        .forest-table .axis-row td {
+            font-size: 12px;
+            color: inherit;
+            opacity: 0.75;
+        }
+    </style>
+    <style id="ts-css">
+        /* ── 主题切换方块：跨主题通用，独立于 theme-css（切主题时不随动） ── */
+        .ts-btn {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(18, 18, 24, 0.88);
+            color: #fff;
+            cursor: pointer;
+            z-index: 9990;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            transition: transform .15s ease-out, background-color .15s;
+        }
+
+        .ts-btn:hover {
+            transform: translateY(-1px);
+            background: rgba(30, 30, 40, 0.94);
+        }
+
+        .ts-btn:active {
+            transform: scale(0.96);
+        }
+
+        .ts-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .ts-panel {
+            position: fixed;
+            right: 20px;
+            bottom: 76px;
+            width: 304px;
+            max-height: min(480px, 72vh);
+            overflow-y: auto;
+            background: rgba(20, 20, 28, 0.97);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 14px;
+            z-index: 9991;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            font-size: 13px;
+            color: #e8e8ee;
+            margin: 0;
+        }
+
+        .ts-panel[hidden] {
+            display: none;
+        }
+
+        .ts-head {
+            font-size: 12px;
+            color: #9a9aa8;
+            letter-spacing: 0.04em;
+            margin: 2px 4px 10px;
+        }
+
+        .ts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .ts-opt {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #d5d5df;
+            font-size: 12.5px;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            margin: 0;
+            transition: background-color .15s, border-color .15s;
+        }
+
+        .ts-opt:hover {
+            background: rgba(255, 255, 255, 0.10);
+        }
+
+        .ts-opt.sel {
+            border-color: rgba(255, 255, 255, 0.38);
+            background: rgba(255, 255, 255, 0.13);
+            color: #fff;
+        }
+
+        .ts-dots {
+            display: flex;
+            gap: 3px;
+            flex-shrink: 0;
+        }
+
+        .ts-dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .ts-name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        @media (max-width: 640px) {
+            .ts-panel {
+                right: 12px;
+                width: 264px;
+            }
+
+            .ts-btn {
+                right: 12px;
+                bottom: 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ts-btn, .ts-opt {
+                transition: none;
+            }
+        }
+    </style>
+    <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <link rel="icon" type="image/svg+xml" href="ruc_beamer_templates/pic/中国人民大学-logo.svg">
+    <link href="ruc_beamer_templates/pic/中国人民大学-logo.svg" rel="icon" type="image/svg+xml">
     <title>基于LLM的小模型权重空间编程探索</title>
-        <!-- MathJax 支持：需要公式时保留，不需要可整段删除 -->
+    <!-- MathJax 支持：需要公式时保留，不需要可整段删除 -->
     <script>
         MathJax = {
-            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
-            svg: { fontCache: 'global' }
+            tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']]},
+            svg: {fontCache: 'global'}
         };
     </script>
     <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-<script>window.A4R={mode:1,lang:1,themeKey:'lecture-theme',lightId:'14',darkId:'01'};</script>
-<script src="a4r-bridge.js"></script>
-<style>html[data-lang="en"] [data-zh]{display:none!important}html[data-lang="zh"] [data-en]{display:none!important}</style>
-<style id="local-override">
-    body::before { display: none !important; }
-    body { background-color: #fdf8f8; }
-    .fig-block { text-align: center; margin: 16px 0; }
-    /* 配图统一尺寸约束：单张图在视口里不超过 62vh（宽高比与原始像素都不改，只限显示尺寸） */
-    .fig-block img, .video-wrap img {
-        max-width: 100%;
-        max-height: 62vh;
-        width: auto;
-        height: auto;
-        object-fit: contain;
-        display: block;
-        margin: 0 auto;
-    }
-    .fig-block img { border: 1px solid #e8d8da; border-radius: 6px; }
-    /* 2026-11-23 工单铁律④：图高一律 ≤62vh。此前给视频联络表开过 72vh 例外，
-       本单按今天的铁律取消该例外；图本身与显示宽度都不动，只把显示高度收回到 62vh。 */
-    /* 点图看原图（并排后单张变小，点开是全分辨率） */
-    .fig-zoom { display: block; }
-    .fig-zoom img { cursor: zoom-in; }
-    .fig-cap { font-size: 0.86em; color: #6b5a5d; margin-top: 6px; }
-    /* 图注统一 0.82em。原来这里还有一个「并排两列」容器（4.2 拿它塞 MNIST 与视频修复），
-       现在图 7 图 8 各占一行、不再并排，容器整体取消，也就不留那份 grid 样式了。 */
-    .fig-block .fig-cap { font-size: 0.82em; }
-    /* 引导语：放在图上方的一句短话（图 7 图 8 各一句，20 字以内） */
-    .fig-lead {
-        color: #971f30;
-        font-weight: 700;
-        font-size: 0.95em;
-        text-align: center;
-        margin: 12px 0 8px;
-    }
-    .video-wrap { text-align: center; margin: 14px 0; }
-    .video-wrap img { border: 2px solid #971f30; border-radius: 8px; }
-    ul.pts { margin: 8px 0 8px 24px; }
-    ul.pts li { margin: 6px 0; }
-    .lead-in { color: #6b5a5d; font-size: 0.95em; margin: 4px 0 10px; }
-    .fig-block.fig-pending { color: #9a8a8d; font-size: 0.9em; padding: 12px 0; }
-
-    /* 2026-11-23 工单铁律③：所有表格居中。
-       模板自带的 th, td 是 text-align:left，这里用更高特异性覆盖，
-       表头（th）与数据单元格（td）都居中；表格块本身水平居中。 */
-    table { margin-left: auto; margin-right: auto; }
-    table th, table td { text-align: center; }
-
-    /* 章节号：只把数字部分（<b>）加粗到 800，标题文字仍是标题自身字重 */
-    h2 b, h3 b { font-weight: 800; }
-
-    /* 2026-11-24 第七轮：报告时间 / 主讲 / 学号 一行三段，从页脚移到封面（紧跟标题下方的日期行）。
-       封面是深蓝渐变 + 白字，所以这里只调字号/不透明度，让它落在封面的字号体系里。 */
-    header .cover-report {
-        font-size: 0.92em;
-        opacity: 0.92;
-        margin-top: 10px;
-        letter-spacing: 0.02em;
-    }
-    header .cover-report strong { font-weight: 700; }
-
-    /* ===== 左侧导航折叠（纯外观，不改模板生成目录的那段 JS） =====
-       展开：按钮在导航右上角「◀」。折叠：导航左移 180px，留 28px 竖条，
-       按钮变满高一竖条「▶」，点它展开；状态存 localStorage 的
-       lecture-nav-collapsed，刷新后保持。移动端（<1100px）导航本来就隐藏，
-       这段只在 min-width:1100px 生效，两边不打架。 */
-    .side-nav { transition: transform 0.22s ease; }
-    #navToggle {
-        position: fixed;
-        left: 178px;
-        top: 6px;
-        width: 28px;
-        height: 26px;
-        padding: 0;
-        z-index: 60;                     /* 高于 .side-nav 的 50，不被导航遮住 */
-        display: none;
-        align-items: center;
-        justify-content: center;
-        font: 700 12px/1 "Microsoft YaHei", "PingFang SC", sans-serif;
-        color: #7a2b38;
-        background: #fff;
-        border: 1px solid #e0c9cd;
-        border-radius: 6px;
-        cursor: pointer;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10);
-        transition: left 0.22s ease, top 0.22s ease, width 0.22s ease, height 0.22s ease;
-    }
-    #navToggle:hover { background: #fdf3f4; }
-    @media (min-width: 1100px) { #navToggle { display: flex; } }
-    html.nav-collapsed .side-nav { transform: translateX(-180px); }
-    /* 折叠后只留 28px 白竖条：导航内容整体藏起来，不露出半截目录文字 */
-    html.nav-collapsed .side-nav > * { visibility: hidden; }
-    html.nav-collapsed #navToggle {
-        left: 0;
-        top: 0;
-        width: 28px;
-        height: 100vh;
-        border-radius: 0;
-        border-left: 0;
-        align-items: flex-start;
-        padding-top: 8px;
-    }
-    @media (min-width: 1100px) {
-        html.nav-collapsed body { padding-left: 44px; }   /* 正文自动吃下腾出的宽度 */
+    <script>window.A4R = {mode: 1, lang: 1, themeKey: 'lecture-theme', lightId: '14', darkId: '01'};</script>
+    <script src="a4r-bridge.js"></script>
+    <style>html[data-lang="en"] [data-zh] {
+        display: none !important
     }
 
-    /* 人大校徽 logo（原模板每张卡片右上角的水印，写死一份本地兜底）：
-       theme-pack 主题 14 本来就用 .slide::before 画它，但那段 url 写的是
-       "../ruc_beamer_templates/pic/..."，要靠运行时把 url(../ 去掉一层才生效。
-       这里直接指向工作区内的相对路径，主题 14 下永远取到真实文件，不依赖那一步替换。
-       注意：这段是上一单的修复，重新生成时必须保留，否则校徽会消失。 */
-    html[data-theme="14"] .slide::before {
-        content: "";
-        position: absolute;
-        top: 14px;
-        right: 16px;
-        width: 64px;
-        height: 64px;
-        background: url("ruc_beamer_templates/pic/中国人民大学-logo.svg") center / contain no-repeat;
-        opacity: 0.10;
-        pointer-events: none;
-        z-index: 0;
-    }
-    /* ===== 2026-11-24 第二轮改动②：3.1 的八条信息改成小组件卡片 =====
-       4 列 × 2 行的自适应网格；每卡 = 加粗小标签 + 一句短语（数字照抄会话初始任务书原文）。
-       浅底 + 细边框 + 圆角 + 小内边距，文字垂直居中；窄屏（<900px）自动降成 2 列。
-       纯 CSS，不引外部样式表、图标库或 CDN，风格与 key-box / warn-box / success-box 一致。 */
-    .info-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 8px 10px;
-        margin: 10px 0 6px;
-    }
-    .info-card {
-        background: #fdf6f7;
-        border: 1px solid #e8d8da;
-        border-radius: 6px;
-        padding: 6px 9px;
-        font-size: 0.9em;
-        line-height: 1.45;
-        color: #3f3335;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-    }
-    .info-card b { display: block; color: #971f30; font-size: 0.98em; margin-bottom: 2px; }
-    @media (max-width: 900px) {
-        .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
+    html[data-lang="zh"] [data-en] {
+        display: none !important
+    }</style>
+    <style id="local-override">
+        body::before {
+            display: none !important;
+        }
 
-    /* ===== 2026-11-24 第八轮改动：3.3 节改成「大图 + 文字」横向并排 =====
-       上一版把四张 MinAtar 讲解图塞进一页的 2 行 2 列缩略网格（图高只有 26vh），
-       用户反馈图太小看不清，而且文字与图分置上下、讲的时候要来回指。
-       本单把 3.3 拆成三页（3.3-1 / 3.3-2 / 3.3-3），每页图与解释文字横向并排：
-         · .fig-text-row   左图右字两列（图列 2.2fr : 1fr，图吃满列宽后高度正好顶到 56vh 上限），
-                           间隙 22px，两列顶部对齐；
-         · .fig-duo        页二的双图并排（左 图 3-3 落点读数 / 右 图 3-4 死区），两列等宽；
-         · 图高：单图并排 56vh、双图并排各 34vh，都在页面既有 62vh 上限之内，
-           width/height 都 auto，只限显示尺寸，不改宽高比、不变形；
-         · 窄屏（≤900px）两列降单列，图仍然放得下。
-       纯 CSS，不引任何外部 CDN / JS 库 / 图标库。 */
-    .fig-text-row {
-        display: grid;
-        grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
-        gap: 22px;
-        align-items: start;
-        margin: 10px 0 4px;
-    }
-    .fig-text-row .fig-block { margin: 0; }
-    .fig-text-row .fig-block img { max-height: 56vh; }
-    .fig-text-row.fig-duo {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-    }
-    .fig-text-row.fig-duo .fig-block img { max-height: 34vh; }
-    /* 右列文字：贴着图讲，行距与字号按一屏读完来收。
-       注意 .info-card 本身是 flex 列（.info-grid 里一行一卡用），行内 <strong> 会被当 flex 项
-       拆成独立行；这里并排卡片改成 display:block，让整段话按正常行内流排下来。 */
-    .fig-text-row .side-text { font-size: 0.94em; line-height: 1.52; color: #3f3335; }
-    .fig-text-row .side-text ul.pts { margin: 0 0 0 20px; }
-    .fig-text-row .side-text ul.pts li { margin: 6px 0; }
-    .fig-text-row .side-text .info-card {
-        display: block;
-        margin: 0 0 10px;
-        font-size: 0.9em;
-        line-height: 1.45;
-        padding: 8px 11px;
-    }
-    /* 3.3 三页的讲解图仍是独立编号线（图 3-1 … 图 3-4），图注字号比主图注再收一点 */
-    .fig-block.sub-fig .fig-cap { font-size: 0.8em; }
-    @media (max-width: 900px) {
-        .fig-text-row, .fig-text-row.fig-duo { grid-template-columns: minmax(0, 1fr); }
-    }
+        body {
+            background-color: #fdf8f8;
+        }
 
-    /* ===== 2026-11-24 第四轮改动：4.1 节的原生折叠下拉框（details / summary） =====
-       纯 HTML 原生折叠 + 纯 CSS 美化，不引任何 CDN / JS 库 / 图标库。
-       summary 去掉默认三角（换成自绘的 ▸/▾），展开后底色变浅，图与文字不额外缩进。 */
-    details.case-fold {
-        margin: 10px 0;
-        border: 1px solid #e8d8da;
-        border-radius: 6px;
-        background: #fdfafa;
-        padding: 0 12px;
-    }
-    details.case-fold > summary {
-        cursor: pointer;
-        list-style: none;
-        padding: 9px 2px;
-        font-weight: 700;
-        color: #971f30;
-        font-size: 0.95em;
-    }
-    details.case-fold > summary::-webkit-details-marker { display: none; }
-    details.case-fold > summary::before { content: "▸  "; }
-    details.case-fold[open] > summary::before { content: "▾  "; }
-    details.case-fold > summary:hover { color: #c0392b; }
-    details.case-fold[open] { background: #fff; }
-    details.case-fold .fold-body { padding: 2px 0 8px; }
-    details.case-fold .fold-body p { margin: 8px 0; font-size: 0.92em; }
-    /* 折叠块里的图注与图块保持居中（与页面其它位置一致） */
-    details.case-fold .fig-cap { font-size: 0.8em; }
-</style>
+        .fig-block {
+            text-align: center;
+            margin: 16px 0;
+        }
+
+        /* 配图统一尺寸约束：单张图在视口里不超过 62vh（宽高比与原始像素都不改，只限显示尺寸） */
+        .fig-block img, .video-wrap img {
+            max-width: 100%;
+            max-height: 62vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .fig-block img {
+            border: 1px solid #e8d8da;
+            border-radius: 6px;
+        }
+
+        /* 2026-11-23 工单铁律④：图高一律 ≤62vh。此前给视频联络表开过 72vh 例外，
+           本单按今天的铁律取消该例外；图本身与显示宽度都不动，只把显示高度收回到 62vh。 */
+        /* 点图看原图（并排后单张变小，点开是全分辨率） */
+        .fig-zoom {
+            display: block;
+        }
+
+        .fig-zoom img {
+            cursor: zoom-in;
+        }
+
+        .fig-cap {
+            font-size: 0.86em;
+            color: #6b5a5d;
+            margin-top: 6px;
+        }
+
+        /* 图注统一 0.82em。原来这里还有一个「并排两列」容器（4.2 拿它塞 MNIST 与视频修复），
+           现在图 7 图 8 各占一行、不再并排，容器整体取消，也就不留那份 grid 样式了。 */
+        .fig-block .fig-cap {
+            font-size: 0.82em;
+        }
+
+        /* 引导语：放在图上方的一句短话（图 7 图 8 各一句，20 字以内） */
+        .fig-lead {
+            color: #971f30;
+            font-weight: 700;
+            font-size: 0.95em;
+            text-align: center;
+            margin: 12px 0 8px;
+        }
+
+        .video-wrap {
+            text-align: center;
+            margin: 14px 0;
+        }
+
+        .video-wrap img {
+            border: 2px solid #971f30;
+            border-radius: 8px;
+        }
+
+        ul.pts {
+            margin: 8px 0 8px 24px;
+        }
+
+        ul.pts li {
+            margin: 6px 0;
+        }
+
+        .lead-in {
+            color: #6b5a5d;
+            font-size: 0.95em;
+            margin: 4px 0 10px;
+        }
+
+        .fig-block.fig-pending {
+            color: #9a8a8d;
+            font-size: 0.9em;
+            padding: 12px 0;
+        }
+
+        /* 2026-11-23 工单铁律③：所有表格居中。
+           模板自带的 th, td 是 text-align:left，这里用更高特异性覆盖，
+           表头（th）与数据单元格（td）都居中；表格块本身水平居中。 */
+        table {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        table th, table td {
+            text-align: center;
+        }
+
+        /* 章节号：只把数字部分（<b>）加粗到 800，标题文字仍是标题自身字重 */
+        h2 b, h3 b {
+            font-weight: 800;
+        }
+
+        /* 2026-11-24 第七轮：报告时间 / 主讲 / 学号 一行三段，从页脚移到封面（紧跟标题下方的日期行）。
+           封面是深蓝渐变 + 白字，所以这里只调字号/不透明度，让它落在封面的字号体系里。 */
+        header .cover-report {
+            font-size: 0.92em;
+            opacity: 0.92;
+            margin-top: 10px;
+            letter-spacing: 0.02em;
+        }
+
+        header .cover-report strong {
+            font-weight: 700;
+        }
+
+        /* ===== 左侧导航折叠（纯外观，不改模板生成目录的那段 JS） =====
+           展开：按钮在导航右上角「◀」。折叠：导航左移 180px，留 28px 竖条，
+           按钮变满高一竖条「▶」，点它展开；状态存 localStorage 的
+           lecture-nav-collapsed，刷新后保持。移动端（<1100px）导航本来就隐藏，
+           这段只在 min-width:1100px 生效，两边不打架。 */
+        .side-nav {
+            transition: transform 0.22s ease;
+        }
+
+        #navToggle {
+            position: fixed;
+            left: 178px;
+            top: 6px;
+            width: 28px;
+            height: 26px;
+            padding: 0;
+            z-index: 60; /* 高于 .side-nav 的 50，不被导航遮住 */
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font: 700 12px/1 "Microsoft YaHei", "PingFang SC", sans-serif;
+            color: #7a2b38;
+            background: #fff;
+            border: 1px solid #e0c9cd;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10);
+            transition: left 0.22s ease, top 0.22s ease, width 0.22s ease, height 0.22s ease;
+        }
+
+        #navToggle:hover {
+            background: #fdf3f4;
+        }
+
+        @media (min-width: 1100px) {
+            #navToggle {
+                display: flex;
+            }
+        }
+
+        html.nav-collapsed .side-nav {
+            transform: translateX(-180px);
+        }
+
+        /* 折叠后只留 28px 白竖条：导航内容整体藏起来，不露出半截目录文字 */
+        html.nav-collapsed .side-nav > * {
+            visibility: hidden;
+        }
+
+        html.nav-collapsed #navToggle {
+            left: 0;
+            top: 0;
+            width: 28px;
+            height: 100vh;
+            border-radius: 0;
+            border-left: 0;
+            align-items: flex-start;
+            padding-top: 8px;
+        }
+
+        @media (min-width: 1100px) {
+            html.nav-collapsed body {
+                padding-left: 44px;
+            }
+
+            /* 正文自动吃下腾出的宽度 */
+        }
+
+        /* 人大校徽 logo（原模板每张卡片右上角的水印，写死一份本地兜底）：
+           theme-pack 主题 14 本来就用 .slide::before 画它，但那段 url 写的是
+           "../ruc_beamer_templates/pic/..."，要靠运行时把 url(../ 去掉一层才生效。
+           这里直接指向工作区内的相对路径，主题 14 下永远取到真实文件，不依赖那一步替换。
+           注意：这段是上一单的修复，重新生成时必须保留，否则校徽会消失。 */
+        html[data-theme="14"] .slide::before {
+            content: "";
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            width: 64px;
+            height: 64px;
+            background: url("ruc_beamer_templates/pic/中国人民大学-logo.svg") center / contain no-repeat;
+            opacity: 0.10;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== 2026-11-24 第二轮改动②：3.1 的八条信息改成小组件卡片 =====
+           4 列 × 2 行的自适应网格；每卡 = 加粗小标签 + 一句短语（数字照抄会话初始任务书原文）。
+           浅底 + 细边框 + 圆角 + 小内边距，文字垂直居中；窄屏（<900px）自动降成 2 列。
+           纯 CSS，不引外部样式表、图标库或 CDN，风格与 key-box / warn-box / success-box 一致。 */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px 10px;
+            margin: 10px 0 6px;
+        }
+
+        .info-card {
+            background: #fdf6f7;
+            border: 1px solid #e8d8da;
+            border-radius: 6px;
+            padding: 6px 9px;
+            font-size: 0.9em;
+            line-height: 1.45;
+            color: #3f3335;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-card b {
+            display: block;
+            color: #971f30;
+            font-size: 0.98em;
+            margin-bottom: 2px;
+        }
+
+        @media (max-width: 900px) {
+            .info-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* ===== 2026-11-24 第八轮改动：3.3 节改成「大图 + 文字」横向并排 =====
+           上一版把四张 MinAtar 讲解图塞进一页的 2 行 2 列缩略网格（图高只有 26vh），
+           用户反馈图太小看不清，而且文字与图分置上下、讲的时候要来回指。
+           本单把 3.3 拆成三页（3.3-1 / 3.3-2 / 3.3-3），每页图与解释文字横向并排：
+             · .fig-text-row   左图右字两列（图列 2.2fr : 1fr，图吃满列宽后高度正好顶到 56vh 上限），
+                               间隙 22px，两列顶部对齐；
+             · .fig-duo        页二的双图并排（左 图 3-3 落点读数 / 右 图 3-4 死区），两列等宽；
+             · 图高：单图并排 56vh、双图并排各 34vh，都在页面既有 62vh 上限之内，
+               width/height 都 auto，只限显示尺寸，不改宽高比、不变形；
+             · 窄屏（≤900px）两列降单列，图仍然放得下。
+           纯 CSS，不引任何外部 CDN / JS 库 / 图标库。 */
+        .fig-text-row {
+            display: grid;
+            grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+            gap: 22px;
+            align-items: start;
+            margin: 10px 0 4px;
+        }
+
+        .fig-text-row .fig-block {
+            margin: 0;
+        }
+
+        .fig-text-row .fig-block img {
+            max-height: 56vh;
+        }
+
+        .fig-text-row.fig-duo {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .fig-text-row.fig-duo .fig-block img {
+            max-height: 34vh;
+        }
+
+        /* 右列文字：贴着图讲，行距与字号按一屏读完来收。
+           注意 .info-card 本身是 flex 列（.info-grid 里一行一卡用），行内 <strong> 会被当 flex 项
+           拆成独立行；这里并排卡片改成 display:block，让整段话按正常行内流排下来。 */
+        .fig-text-row .side-text {
+            font-size: 0.94em;
+            line-height: 1.52;
+            color: #3f3335;
+        }
+
+        .fig-text-row .side-text ul.pts {
+            margin: 0 0 0 20px;
+        }
+
+        .fig-text-row .side-text ul.pts li {
+            margin: 6px 0;
+        }
+
+        .fig-text-row .side-text .info-card {
+            display: block;
+            margin: 0 0 10px;
+            font-size: 0.9em;
+            line-height: 1.45;
+            padding: 8px 11px;
+        }
+
+        /* 3.3 三页的讲解图仍是独立编号线（图 3-1 … 图 3-4），图注字号比主图注再收一点 */
+        .fig-block.sub-fig .fig-cap {
+            font-size: 0.8em;
+        }
+
+        @media (max-width: 900px) {
+            .fig-text-row, .fig-text-row.fig-duo {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        /* ===== 2026-11-24 第四轮改动：4.1 节的原生折叠下拉框（details / summary） =====
+           纯 HTML 原生折叠 + 纯 CSS 美化，不引任何 CDN / JS 库 / 图标库。
+           summary 去掉默认三角（换成自绘的 ▸/▾），展开后底色变浅，图与文字不额外缩进。 */
+        details.case-fold {
+            margin: 10px 0;
+            border: 1px solid #e8d8da;
+            border-radius: 6px;
+            background: #fdfafa;
+            padding: 0 12px;
+        }
+
+        details.case-fold > summary {
+            cursor: pointer;
+            list-style: none;
+            padding: 9px 2px;
+            font-weight: 700;
+            color: #971f30;
+            font-size: 0.95em;
+        }
+
+        details.case-fold > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.case-fold > summary::before {
+            content: "▸  ";
+        }
+
+        details.case-fold[open] > summary::before {
+            content: "▾  ";
+        }
+
+        details.case-fold > summary:hover {
+            color: #c0392b;
+        }
+
+        details.case-fold[open] {
+            background: #fff;
+        }
+
+        details.case-fold .fold-body {
+            padding: 2px 0 8px;
+        }
+
+        details.case-fold .fold-body p {
+            margin: 8px 0;
+            font-size: 0.92em;
+        }
+
+        /* 折叠块里的图注与图块保持居中（与页面其它位置一致） */
+        details.case-fold .fig-cap {
+            font-size: 0.8em;
+        }
+    </style>
 </head>
-<body data-default-theme="14" data-asset-prefix="">
+<body data-asset-prefix="" data-default-theme="14">
 <!-- 侧边导航（无需手动填写，JS 自动根据 .act-header / .slide 生成目录） -->
-<button id="navToggle" type="button" aria-controls="sideNav" aria-expanded="true" title="折叠左侧导航">◀</button>
+<button aria-controls="sideNav" aria-expanded="true" id="navToggle" title="折叠左侧导航" type="button">◀</button>
 <nav class="side-nav" id="sideNav">
     <div class="nav-title">📋 讲演目录</div>
     <div id="navList"></div>
@@ -772,9 +1236,12 @@
     <h1>基于LLM的小模型权重空间编程探索</h1>
     <div class="sub">不训练、不梯度，让语言模型直接写出能打游戏的网络权重</div>
     <div class="meta">2026 年 11 月 24 日</div>
-    <div class="cover-report"><strong>报告时间：</strong>2026 年 11 月 24 日 · <strong>主讲：</strong>俞锦越 · <strong>学号：</strong>2026001411</div>
+    <div class="cover-report"><strong>报告时间：</strong>2026 年 11 月 24 日 · <strong>制作&主讲：</strong>俞锦越 ·
+        <strong>学号：</strong>2026001411
+    </div>
     <div class="stamp" data-decor="09">已解密</div>
-    <div class="status" data-decor="10"><span class="prompt">$</span> <span class="path">~/权重实验</span> --运行 演示</div>
+    <div class="status" data-decor="10"><span class="prompt">$</span> <span class="path">~/权重实验</span> --运行 演示
+    </div>
     <div class="titleblock" data-decor="11">
         <span><b>图号</b> / 001</span>
         <span><b>比例</b> / 1:1</span>
@@ -785,193 +1252,388 @@
 
 <!-- ==================== 壹 ==================== -->
 <div class="act-header" data-act="I">
-<h2><b>1</b> <span class="no" data-decor="07">壹</span>缘起：语言模型能不能直接写出权重</h2>
+    <h2><b>1</b> <span class="no" data-decor="07">壹</span>缘起：语言模型能不能直接写出权重</h2>
     <div class="sub">从一个反常识的实验讲起</div>
 </div>
 
 <div class="slide" id="s1">
-    <h3><b>1.1</b>　训练之外，还有一条路<span class="q">网络里的那些数字，除了靠梯度算出来，还能怎么来？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>2026 年 11 月，一项工作报告了一个反常识的结果：让大语言模型阅读网络结构、直接写出全部权重，中间不经过任何一次梯度计算，在打砖块游戏上可以打出 517.4 分。</div>
-    <p class="lead-in">这个数字需要对照才能体会。同一篇报告里，他们自己训练的强化学习基线是：</p>
+    <h3><b>1.1</b>　神经网络里的那些数字，除了靠梯度算出来，还能怎么来？</h3>
+    <div class="key-box"><strong>核心信息：</strong>2026 年 11
+        月，一篇 <a href="https://rikiyat.github.io/blog/weight-space-programming/" rel="noopener" target="_blank">Github的博客</a>报告了一个反常识的结果：让大语言模型阅读网络结构、直接写出全部权重，中间不经过任何一次梯度计算，在打砖块游戏上可以打出
+        517.4 分。
+    </div>
     <table>
-        <tr><th>方法</th><th>经验量</th><th>打砖块得分</th></tr>
-        <tr><td>强化学习训练一亿步</td><td>1 亿步</td><td>15.8</td></tr>
-        <tr><td>强化学习训练五亿步</td><td>5 亿步</td><td>25.3</td></tr>
-        <tr class="row-pos"><td>语言模型直接写权重</td><td><strong>0</strong></td><td><strong>517.4</strong></td></tr>
+        <tr>
+            <th>方法</th>
+            <th>经验量</th>
+            <th>打砖块得分</th>
+        </tr>
+        <tr>
+            <td>强化学习训练一亿步</td>
+            <td>1 亿步</td>
+            <td>15.8</td>
+        </tr>
+        <tr>
+            <td>强化学习训练五亿步</td>
+            <td>5 亿步</td>
+            <td>25.3</td>
+        </tr>
+        <tr class="row-pos">
+            <td>语言模型直接写权重</td>
+            <td><strong>0</strong></td>
+            <td><strong>517.4</strong></td>
+        </tr>
     </table>
-    <div class="fig-block"><a class="fig-zoom" href="../figs/exp5_minatar.png" target="_blank" title="点击查看原图（exp5_minatar.png）"><img src="../figs/exp5_minatar.png" alt="原报告 Experiment 5 的页面截图：同一套提示词让模型从零写出三个游戏的权重，Breakout 拿到 517.4 分，而同尺寸的强化学习基线是 15.8 与 25.3。" style="max-width:760px;"></a><div class="fig-cap">图 1　原报告 Experiment 5 的页面截图：同一套提示词让模型从零写出三个游戏的权重，Breakout 拿到 517.4 分，而同尺寸的强化学习基线是 15.8 与 25.3。</div></div>
-    <ul class="pts">
-        <li>写权重时，模型只看得到网络结构和游戏源码，看不到任何一局结果，也没有梯度。</li>
-        <li>网络很小：600 维输入、两个 32 单元隐层、6 个输出，共 20,486 个参数。</li>
-    </ul>
-    <div class="success-box"><strong>这就是本报告要复现的对象：</strong>不是「模型能不能写出像权重的数字」，而是「写出来的权重能不能真的把游戏打好」。</div>
-    <p class="lead-in">原始工作：Sparks of Weight-Space Programming — <a href="https://rikiyat.github.io/blog/weight-space-programming/" target="_blank" rel="noopener">https://rikiyat.github.io/blog/weight-space-programming/</a></p>
+    <div class="fig-block"><a class="fig-zoom" href="../figs/exp5_minatar.png" target="_blank"
+                              title="点击查看原图（exp5_minatar.png）"><img
+            alt="原报告 Experiment 5 的页面截图：同一套提示词让模型从零写出三个游戏的权重，Breakout 拿到 517.4 分，而同尺寸的强化学习基线是 15.8 与 25.3。"
+            src="../figs/exp5_minatar.png"
+            style="max-width:760px;"></a>
+        <div class="fig-cap">图 1　原报告 Experiment 5 的页面截图：同一套提示词让模型从零写出三个游戏的权重，Breakout 拿到
+            517.4 分，而同尺寸的强化学习基线是 15.8 与 25.3。
+        </div>
+    </div>
 </div>
 
 <div class="slide" id="s2">
-    <h3><b>1.2</b>　那篇报告还试了哪些事<span class="q">这只是个单点结论，还是一类通用方法？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>它并不是只做了一局游戏，而是把「直接读写权重」当成通用手段，在好几个完全不同的任务上各试了一遍，结论很不一致——有的漂亮，有的干脆失败。</div>
+    <h3><b>1.2</b>　那篇博客还做了哪些有趣的实验？</h3>
+    <div class="key-box"><strong>核心信息：</strong>它并不是只做了一局游戏，而是把「直接读写权重」当成通用手段，在好几个完全不同的任务上各试了一遍，结论很不一致——有的漂亮，有的干脆失败。
+    </div>
     <table>
-        <tr><th>实验</th><th>做了什么</th><th>结果</th></tr>
-        <tr><td>小游戏</td><td>逐一写出小网络的权重</td><td>打砖块 517.4，另两个游戏平平</td></tr>
-        <tr><td>前向预算</td><td>允许先跑若干局再改权重</td><td>跑 50 次时能打赢同尺寸、训了两千万步的基线</td></tr>
-        <tr><td>权重分析</td><td>把微调前后的权重差交给模型读</td><td>读出了与任务相关的结构</td></tr>
+        <tr>
+            <th>实验</th>
+            <th>做了什么</th>
+            <th>结果</th>
+        </tr>
+        <tr>
+            <td>小游戏</td>
+            <td>逐一写出小网络的权重</td>
+            <td>打砖块 517.4，另两个游戏平平</td>
+        </tr>
+        <tr>
+            <td>前向预算</td>
+            <td>允许先跑若干局再改权重</td>
+            <td>跑 50 次时能打赢同尺寸、训了两千万步的基线</td>
+        </tr>
+        <tr>
+            <td>权重分析</td>
+            <td>把微调前后的权重差交给模型读</td>
+            <td>读出了与任务相关的结构</td>
+        </tr>
     </table>
-    <div class="fig-block"><a class="fig-zoom" href="../figs/exp1_games.png" target="_blank" title="点击查看原图（exp1_games.png）"><img src="../figs/exp1_games.png" alt="原报告 Experiment 1 的三栏截图：同一个权重空间接口既能用来读（判断网络是在哪个游戏上训的）、也能用来修（贿赂一次成功率从 0 到 100%）、还能用来改（数学正确率从 7.9% 到 48.1%）。" style="max-width:760px;"></a><div class="fig-cap">图 2　原报告 Experiment 1 的三栏截图：同一个权重空间接口既能用来读（判断网络是在哪个游戏上训的）、也能用来修（贿赂一次成功率从 0 到 100%）、还能用来改（数学正确率从 7.9% 到 48.1%）。</div></div>
+    <div class="fig-block"><a class="fig-zoom" href="../figs/exp1_games.png" target="_blank"
+                              title="点击查看原图（exp1_games.png）"><img
+            alt="原报告 Experiment 1 的三栏截图：同一个权重空间接口既能用来读（判断网络是在哪个游戏上训的）、也能用来修（贿赂一次成功率从 0 到 100%）、还能用来改（数学正确率从 7.9% 到 48.1%）。"
+            src="../figs/exp1_games.png"
+            style="max-width:760px;"></a>
+        <div class="fig-cap">图 2　原报告 Experiment 1 的三栏截图：同一个权重空间接口既能用来读（判断网络是在哪个游戏上训的）、也能用来修（贿赂一次成功率从
+            0 到 100%）、还能用来改（数学正确率从 7.9% 到 48.1%）。
+        </div>
+    </div>
     <ul class="pts">
         <li><strong>同一种能力，在不同任务上差别极大</strong>。关键不在「会不会写数字」，而在任务本身的结构。</li>
-        <li>那份报告公开后一个多月内出现了上百个复现，但没有一条明确复现出 517.4。</li>
+        <li>那份报告公开后一个多月内出现了上百个复现，但没有一条明确复现出 517.4，于是我决定自己复现一次。</li>
     </ul>
-    <div class="success-box"><strong>所以我们决定自己复现一次：</strong>看国产模型能走到哪一步，差在哪里。</div>
 </div>
 
 <div class="slide" id="s3">
     <h3><b>1.3</b>　这件事有什么用<span class="q">就算能写出小网络权重，它对实际工作有什么价值？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>这项技术的落点不在「替代训练」，而在<strong>把权重当成可读可写的数据</strong>。一旦权重能被读懂，很多原本只能靠重训解决的问题就有了新解法。</div>
+    <div class="key-box">
+        <strong>核心信息：</strong>这项技术的落点不在「替代训练」，而在<strong>把权重当成可读可写的数据</strong>。一旦权重能被读懂，很多原本只能靠重训解决的问题就有了新解法。
+    </div>
     <table>
-        <tr><th>方向</th><th>要解决的问题</th><th>为什么可行</th></tr>
-        <tr><td>小模型诊断</td><td>模型训坏了，但不知道坏在哪一层</td><td>权重本身就是证据，不必重跑数据</td></tr>
-        <tr><td>批量知识插入</td><td>想给模型补一批事实，重训太贵</td><td>直接改权重，比微调便宜几个量级</td></tr>
-        <tr><td>理解网络构造</td><td>知道某层在算什么，但说不清怎么写出来</td><td>能写出来，才证明真的看懂了</td></tr>
-        <tr><td>构造初始值</td><td>训练初期大量时间在学基础结构</td><td>把已知结构直接写进初值</td></tr>
+        <tr>
+            <th>方向</th>
+            <th>要解决的问题</th>
+            <th>为什么可行</th>
+        </tr>
+        <tr>
+            <td>小模型诊断</td>
+            <td>模型训坏了，但不知道坏在哪一层</td>
+            <td>权重本身就是证据，不必重跑数据</td>
+        </tr>
+        <tr>
+            <td>批量知识插入</td>
+            <td>想给模型补一批事实，重训太贵</td>
+            <td>直接改权重，比微调便宜几个量级</td>
+        </tr>
+        <tr>
+            <td>理解网络构造</td>
+            <td>知道某层在算什么，但说不清怎么写出来</td>
+            <td>能写出来，才证明真的看懂了</td>
+        </tr>
+        <tr>
+            <td>构造初始值</td>
+            <td>训练初期大量时间在学基础结构</td>
+            <td>把已知结构直接写进初值</td>
+        </tr>
     </table>
-    <div class="success-box"><strong>为什么先做游戏：</strong>它的规则能用一句话说清，对错也能用一个分数直接量。如果连这里都写不好，别的方向就无从谈起。</div>
+    <div class="success-box"><strong>为什么先做游戏：</strong>游戏规则清楚、演示直观、易于人类理解LLM对权重的复杂构造。
+    </div>
 </div>
 
 <!-- ==================== 贰 ==================== -->
 <div class="act-header" data-act="II">
-<h2><b>2</b> <span class="no" data-decor="07">贰</span>场地：游戏、网络与我们用的工具</h2>
+    <h2><b>2</b> <span class="no" data-decor="07">贰</span>场地：游戏、网络与我们用的工具</h2>
     <div class="sub">先把实验条件说清楚</div>
 </div>
 
 <div class="slide" id="s4">
-    <h3><b>2.1</b>　这个游戏到底在考什么<span class="q">为什么选这个游戏，而不是更复杂的任务？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>全部规则一句话：挡板左右移动，把球弹回去打砖块，没接住就结束。<strong>规则越简单，权重里该有什么就越明确</strong>，我们才能判断模型是「写对了」还是「碰巧像」。</div>
+    <h3><b>2.1</b>　MinAtar中的Breakout游戏</h3>
+    <div class="key-box"><strong>游戏规则：</strong>上方是击打的方块，下方是挡板和小球；击打方块得分，没接住球游戏结束，击打完全部方块进入下一关。</div>
     <table>
-        <tr><th>项目</th><th>取值</th><th>说明</th></tr>
-        <tr><td>画面状态</td><td>10 × 10 格</td><td>挡板、球、轨迹、砖块四层</td></tr>
-        <tr><td>输入维度</td><td>400 或 600</td><td>原生四层，或重编码成六层</td></tr>
-        <tr><td>动作</td><td>6 个，有效 3 个</td><td>不动、左、右</td></tr>
-        <tr class="row-pos"><td>目标网络</td><td>600→32→32→6</td><td><strong>20,486 个参数</strong></td></tr>
+        <tr>
+            <th>项目</th>
+            <th>取值</th>
+            <th>说明</th>
+        </tr>
+        <tr>
+            <td>画面状态</td>
+            <td>10 × 10 格</td>
+            <td>挡板、球、轨迹、砖块四层</td>
+        </tr>
+        <tr>
+            <td>输入维度</td>
+            <td>400 或 600</td>
+            <td>原生四层，或重编码成六层</td>
+        </tr>
+        <tr>
+            <td>动作</td>
+            <td>6 个，有效 3 个</td>
+            <td>不动、左、右</td>
+        </tr>
+        <tr class="row-pos">
+            <td>目标网络</td>
+            <td>600→32→32→6</td>
+            <td><strong>20,486 个参数</strong></td>
+        </tr>
     </table>
-    <ul class="pts">
-        <li>评测时动作<strong>按概率抽样</strong>，不是取最大。所以同一份权重换个随机种子，分数会差出十来分。</li>
-        <li>另有 10% 的随机动作概率。接近一半的掉球源自这一项，而不是策略算错——这是规则给的上限。</li>
-    </ul>
 </div>
 
 <div class="slide" id="s5">
     <h3><b>2.2</b>　我们用什么来写权重<span class="q">换掉原报告的模型和框架，这条路还走得通吗？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>原报告用的是国外模型。我们把生成端换成 <strong>DeepSeek 的模型</strong>，编排端换成 <strong>DeepSeek Harness</strong>，其余设定尽量对齐。这是一次「换个模型还能不能成立」的检验。</div>
     <table>
-        <tr><th>角色</th><th>本项目</th><th>作用</th></tr>
-        <tr><td>生成端</td><td>DeepSeek-V4.1-Flash</td><td>写出权重与每轮的修改方案</td></tr>
-        <tr><td>编排端</td><td>DeepSeek Harness</td><td>分块写、跑对局、汇总反馈</td></tr>
-        <tr><td>前向预算</td><td>10 次或 50 次</td><td>每轮跑若干局，看统计结果再改</td></tr>
-        <tr><td>评测</td><td>1,000 局</td><td>与训练反馈分开，避免自证</td></tr>
+        <tr>
+            <th>角色</th>
+            <th>本项目</th>
+            <th>作用</th>
+        </tr>
+        <tr>
+            <td>生成端</td>
+            <td>DeepSeek-V4.1-Flash</td>
+            <td>写出权重与每轮的修改方案</td>
+        </tr>
+        <tr>
+            <td>编排端</td>
+            <td>DeepSeek Harness</td>
+            <td>分块写、跑对局、汇总反馈</td>
+        </tr>
+        <tr>
+            <td>前向预算</td>
+            <td>10 次或 50 次</td>
+            <td>每轮跑若干局，看统计结果再改</td>
+        </tr>
+        <tr>
+            <td>评测</td>
+            <td>1,000 局</td>
+            <td>与训练反馈分开，避免自证</td>
+        </tr>
     </table>
-    <ul class="pts">
-        <li>整个流程里<strong>没有任何梯度计算</strong>：每一个数字都是模型自己算的，不是优化器算的。</li>
-        <li>两条参照线：随机策略 0.512 分，手工设计的控制律 11.04 分。它们划定了「什么都没学到」和「人已经想明白」的位置。</li>
-    </ul>
-    <div class="warn-box"><strong>必须分开说的两件事：</strong>允许模型跑对局看结果，与完全不给反馈，是两个难度差很多的设定。原报告的 517.4 属于后者；我们大部分结果属于前者，后文会逐处标注。</div>
 </div>
 
 <!-- ==================== 叁 ==================== -->
 <div class="act-header" data-act="III">
-<h2><b>3</b> <span class="no" data-decor="07">叁</span>实例：50 轮前向如何一步步改好权重</h2>
+    <h2><b>3</b> <span class="no" data-decor="07">叁</span>实例：50 轮前向如何一步步改好权重</h2>
     <div class="sub">一次真实会话的逐轮记录</div>
 </div>
 
 <div class="slide" id="s6">
     <h3><b>3.1</b>　会话的起点：初始给了模型什么<span class="q">模型动手改权重之前，任务书里先写死了什么？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>这一章的会话主角是 <strong>600→128→128→6（94,214 参数）</strong>，起点是一份一次性给全的任务书：八条信息写死了做什么、怎么量、怎么记，<strong>唯独没给任何一局的分数</strong>。</div>
+    <div class="key-box"><strong>核心信息：</strong>这一章的会话主角是 <strong>600→128→128→6（94,214 参数）</strong>，起点是一份一次性给全的任务书：八条信息写死了做什么、怎么量、怎么记，<strong>唯独没给任何一局的分数</strong>。
+    </div>
     <div class="info-grid">
-        <div class="info-card"><b>① 任务定位</b>补全 w128 缺的三处构造（相位例外、方向墙修正、回弹族接线），看 128 单元能否超过 96 单元的 287.894</div>
-        <div class="info-card"><b>② 诊断起点</b>w128 只有 58.593，三条原因都是构造缺失不是容量：缺相位例外 −183.445、缺方向墙修正 −214.900、回弹族建了没接进输出层</div>
+        <div class="info-card"><b>① 任务定位</b>补全 w128 缺的三处构造（相位例外、方向墙修正、回弹族接线），看 128 单元能否超过
+            96 单元的 287.894
+        </div>
+        <div class="info-card"><b>② 诊断起点</b>w128 只有 58.593，三条原因都是构造缺失不是容量：缺相位例外 −183.445、缺方向墙修正
+            −214.900、回弹族建了没接进输出层
+        </div>
         <div class="info-card"><b>③ 网络与输入</b>600→128→128→6，94,214 参数</div>
-        <div class="info-card"><b>④ 评测口径</b>50 次前向 × 每次 200 局，seed 1000+k，sticky 0.1，上限 10,000 步，噪声带按当轮分数现场估计</div>
-        <div class="info-card"><b>⑤ 逐轮记录</b>六项 before / after / noise_band / diagnosis / change / separable，另加第八项触顶统计</div>
-        <div class="info-card"><b>⑥ 自证四项</b>落点 R² &gt; 0.5、回弹 R² &gt; 0.4、w3 回弹 L1 &gt; 0、一致率 &gt; 0.9</div>
-        <div class="info-card"><b>⑦ 单元分配建议</b>下降相 40 + 挡板 9 + 方向 2 + 相位 1 + 上升相 24 + 回弹 12 + 判别 9 + 常数 1</div>
-        <div class="info-card"><b>⑧ 硬纪律</b>不训练不梯度不搜索、不改既有 npz 与 encode6.py、前向 ≤ 50 次留痕、没超过 287.894 如实报</div>
+        <div class="info-card"><b>④ 评测口径</b>50 次前向 × 每次 200 局，seed 1000+k，sticky 0.1，上限 10,000
+            步，噪声带按当轮分数现场估计
+        </div>
+        <div class="info-card"><b>⑤ 逐轮记录</b>六项 before / after / noise_band / diagnosis / change /
+            separable，另加第八项触顶统计
+        </div>
+        <div class="info-card"><b>⑥ 自证四项</b>落点 R² &gt; 0.5、回弹 R² &gt; 0.4、w3 回弹 L1 &gt; 0、一致率 &gt; 0.9
+        </div>
+        <div class="info-card"><b>⑦ 单元分配建议</b>下降相 40 + 挡板 9 + 方向 2 + 相位 1 + 上升相 24 + 回弹 12 + 判别 9
+            + 常数 1
+        </div>
+        <div class="info-card"><b>⑧ 硬纪律</b>不训练不梯度不搜索、不改既有 npz 与 encode6.py、前向 ≤ 50 次留痕、没超过
+            287.894 如实报
+        </div>
     </div>
     <div class="lead-in">八条逐字取自该会话的初始任务书（results\w128b_initial_task.md 原文）。</div>
 </div>
 
 <div class="slide">
     <h3><b>3.2</b>　50 轮完整轨迹<span class="q">50 轮前向，分数是一步步涨上去的吗？</span></h3>
-    <div class="fig-block"><a class="fig-zoom" href="../figs/fig_w128b_50rounds.png" target="_blank" title="点击查看原图（fig_w128b_50rounds.png）"><img src="../figs/fig_w128b_50rounds.png" alt="w128b（600→128→128→6，94,214 参数）50 轮前向的得分轨迹。横轴 = 前向轮次（第 0 轮 = 补全版初建，第 49 轮 = 定案），纵轴 = 该轮 200 局平均得分，带引线的标注 = 该轮的主要修改；蓝色虚线为严格同配置 PPO（600→128→128→6、94,214 参数、1 亿步、3 个训练 seed 取最优）的 1,000 局评测均值 20.120；灰色虚线为末段候选 A 的 10 次重复读数均值 346.9，这些端点读数落在 309.9~379.3 之间，标准 1,000 局终评 349.288（大表口径）；黑色三角 = 三处对照消融轮（关掉一项构造看掉多少分）。数据读自 results/weights/w128b_rounds.json 与 results/baseline/ppo_600_wide.json，图由 code/make_fig_line_chart.py 生成（同数据重跑字节级一致）。"></a><div class="fig-cap">图 3　w128b（600→128→128→6，94,214 参数）50 轮前向的得分轨迹。横轴 = 前向轮次（第 0 轮 = 补全版初建，第 49 轮 = 定案），纵轴 = 该轮 200 局平均得分，带引线的标注 = 该轮的主要修改；蓝色虚线为<strong>严格同配置 PPO</strong>（600→128→128→6、94,214 参数、1 亿步、3 个训练 seed 取最优）的 1,000 局评测均值 20.120；灰色虚线为末段候选 A 的 10 次重复读数均值 346.9，这些端点读数落在 309.9~379.3 之间，标准 1,000 局终评 349.288（大表口径）；黑色三角 = 三处对照消融轮（关掉一项构造看掉多少分）。数据读自 results/weights/w128b_rounds.json 与 results/baseline/ppo_600_wide.json，图由 code/make_fig_line_chart.py 生成（同数据重跑字节级一致）。</div></div>
+    <div class="fig-block"><a class="fig-zoom" href="../figs/fig_w128b_50rounds.png" target="_blank"
+                              title="点击查看原图（fig_w128b_50rounds.png）"><img
+            alt="w128b（600→128→128→6，94,214 参数）50 轮前向的得分轨迹。横轴 = 前向轮次（第 0 轮 = 补全版初建，第 49 轮 = 定案），纵轴 = 该轮 200 局平均得分，带引线的标注 = 该轮的主要修改；蓝色虚线为严格同配置 PPO（600→128→128→6、94,214 参数、1 亿步、3 个训练 seed 取最优）的 1,000 局评测均值 20.120；灰色虚线为末段候选 A 的 10 次重复读数均值 346.9，这些端点读数落在 309.9~379.3 之间，标准 1,000 局终评 349.288（大表口径）；黑色三角 = 三处对照消融轮（关掉一项构造看掉多少分）。数据读自 results/weights/w128b_rounds.json 与 results/baseline/ppo_600_wide.json，图由 code/make_fig_line_chart.py 生成（同数据重跑字节级一致）。"
+            src="../figs/fig_w128b_50rounds.png"></a>
+        <div class="fig-cap">图 3　w128b（600→128→128→6，94,214 参数）50 轮前向的得分轨迹。横轴 = 前向轮次（第 0 轮 = 补全版初建，第
+            49 轮 = 定案），纵轴 = 该轮 200 局平均得分，带引线的标注 = 该轮的主要修改；蓝色虚线为<strong>严格同配置
+                PPO</strong>（600→128→128→6、94,214 参数、1 亿步、3 个训练 seed 取最优）的 1,000 局评测均值 20.120；灰色虚线为末段候选
+            A 的 10 次重复读数均值 346.9，这些端点读数落在 309.9~379.3 之间，标准 1,000 局终评 349.288（大表口径）；黑色三角
+            = 三处对照消融轮（关掉一项构造看掉多少分）。数据读自 results/weights/w128b_rounds.json 与
+            results/baseline/ppo_600_wide.json，图由 code/make_fig_line_chart.py 生成（同数据重跑字节级一致）。
+        </div>
+    </div>
     <ul class="pts">
-        <li><strong>只有一次大跃迁</strong>：第 1 轮把合取从软改硬（K_c 1.0 → 6、K_off 40 → 150），11.940 → <strong>325.935</strong>。诊断出第 0 轮 <strong>94.5% 的掉球只差一列</strong>、88% 掉在 0 列——软合取在折返边界只饱和到 −0.95，读数偏 0.36 列，正好被死区吞掉。此后 49 轮都在这个台阶上精修。</li>
-        <li><strong>一次弯路，模型自己撤回</strong>：第 2 轮瞄准领先 0.25 列直接崩到 33.060（200 局全部掉球、98 次掉在 0 列），第 3 轮撤回后回到 351.805。高分区同一份权重的重复读数本身就会差二三十到五十分，而当轮噪声带就有 ±32 到 ±40——所以这张图上「差三十多分」不能当改进读。</li>
-        <li><strong>消融三连证明每项构造都在扛分</strong>：关相位例外 256.130 → 119.540、再关方向墙修正 → 64.330、关上升相四族 328.460 → 3.320，每一项都塌。末段不再改结构，只重复读数，定版候选 A 的 10 次读数均值 <strong>346.9</strong>，1,000 局终评 <strong>349.288</strong>。</li>
+        <li><strong>只有一次大跃迁</strong>：第 1 轮把合取从软改硬（K_c 1.0 → 6、K_off 40 → 150），11.940 →
+            <strong>325.935</strong>。诊断出第 0 轮 <strong>94.5% 的掉球只差一列</strong>、88% 掉在 0 列——软合取在折返边界只饱和到
+            −0.95，读数偏 0.36 列，正好被死区吞掉。此后 49 轮都在这个台阶上精修。
+        </li>
+        <li><strong>一次弯路，模型自己撤回</strong>：第 2 轮瞄准领先 0.25 列直接崩到 33.060（200 局全部掉球、98 次掉在 0
+            列），第 3 轮撤回后回到 351.805。高分区同一份权重的重复读数本身就会差二三十到五十分，而当轮噪声带就有 ±32 到
+            ±40——所以这张图上「差三十多分」不能当改进读。
+        </li>
+        <li><strong>消融三连证明每项构造都在扛分</strong>：关相位例外 256.130 → 119.540、再关方向墙修正 → 64.330、关上升相四族
+            328.460 → 3.320，每一项都塌。末段不再改结构，只重复读数，定版候选 A 的 10 次读数均值 <strong>346.9</strong>，1,000
+            局终评 <strong>349.288</strong>。
+        </li>
     </ul>
 </div>
 
-<div class="slide" id="s9a2" data-secsub="1">
-    <h3><b>3.3-1</b>　关键几轮：模型在想什么（1）它看到什么<span class="q">第 1 轮之前，它从画面上看到的最刺眼的数字是什么？</span></h3>
-    <div class="lead-in">这一节三页都用打砖块的画面说法写，括号里留着日志原术语（第 0 列 / 折返帧 / 落点读数 / 死区）；文字说到哪张图，就看同一屏里那张图。</div>
-    <div class="fig-text-row">
-    <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_minatar_grid.png" target="_blank" title="点击查看原图（fig_minatar_grid.png）"><img src="../figs/fig_minatar_grid.png" alt="解释「第 0 列」：10×10 画面里最左边那一列。球落在这一列、挡板又不在，就是从最左边漏掉。"></a><div class="fig-cap sub-cap">图 3-1　解释「第 0 列」：10×10 画面里最左边那一列。球落在这一列、挡板又不在，就是从最左边漏掉。</div></div>
-    <div class="side-text">
-        <ul class="pts">
-            <li><strong>它看到：</strong>第 0 轮跑 200 局只拿到 <strong>11.940</strong> 分，200 局<strong>全部掉球</strong>。</li>
-            <li>掉球集中得反常：其中 <strong>176 球（88%）</strong> 是从画面最左边那一列（第 0 列）漏下去的。</li>
-            <li><strong>看左图：</strong>红色标注指出的就是第 0 列——画面最左边那一列；球落在这一列、挡板又不在这一列上，就是从最左边漏掉（挡板只有站到第 0 列才接得住）。</li>
-        </ul>
+<div class="slide" data-secsub="1" id="s9a2">
+    <h3><b>3.3-1</b>　关键几轮：模型在想什么（1）它看到什么<span
+            class="q">第 1 轮之前，它从画面上看到的最刺眼的数字是什么？</span></h3>
+    <div class="lead-in">这一节三页都用打砖块的画面说法写，括号里留着日志原术语（第 0 列 / 折返帧 / 落点读数 /
+        死区）；文字说到哪张图，就看同一屏里那张图。
     </div>
+    <div class="fig-text-row">
+        <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_minatar_grid.png" target="_blank"
+                                          title="点击查看原图（fig_minatar_grid.png）"><img
+                alt="解释「第 0 列」：10×10 画面里最左边那一列。球落在这一列、挡板又不在，就是从最左边漏掉。"
+                src="../figs/fig_minatar_grid.png"></a>
+            <div class="fig-cap sub-cap">图 3-1　解释「第 0 列」：10×10
+                画面里最左边那一列。球落在这一列、挡板又不在，就是从最左边漏掉。
+            </div>
+        </div>
+        <div class="side-text">
+            <ul class="pts">
+                <li><strong>它看到：</strong>第 0 轮跑 200 局只拿到 <strong>11.940</strong> 分，200
+                    局<strong>全部掉球</strong>。
+                </li>
+                <li>掉球集中得反常：其中 <strong>176 球（88%）</strong> 是从画面最左边那一列（第 0 列）漏下去的。</li>
+                <li><strong>看左图：</strong>红色标注指出的就是第 0 列——画面最左边那一列；球落在这一列、挡板又不在这一列上，就是从最左边漏掉（挡板只有站到第
+                    0 列才接得住）。
+                </li>
+            </ul>
+        </div>
     </div>
 </div>
 
-<div class="slide" id="s9a2b" data-secsub="2">
-    <h3><b>3.3-2</b>　关键几轮：模型在想什么（2）它怎么判断、改了什么<span class="q">同一批掉球，它凭什么断定只差一列？改完之后读数为什么能翻三十倍？</span></h3>
+<div class="slide" data-secsub="2" id="s9a2b">
+    <h3><b>3.3-2</b>　关键几轮：模型在想什么（2）它怎么判断、改了什么<span
+            class="q">同一批掉球，它凭什么断定只差一列？改完之后读数为什么能翻三十倍？</span></h3>
     <div class="fig-text-row fig-duo">
-    <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_minatar_landing.png" target="_blank" title="点击查看原图（fig_minatar_landing.png）"><img src="../figs/fig_minatar_landing.png" alt="解释「落点读数」：落点 = 球现在第几列 + 还要飞几帧（撞墙要先折返），再与挡板当前列比。"></a><div class="fig-cap sub-cap">图 3-3　解释「落点读数」：落点 = 球现在第几列 + 还要飞几帧（撞墙要先折返），再与挡板当前列比。</div></div>
-    <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_minatar_deadzone.png" target="_blank" title="点击查看原图（fig_minatar_deadzone.png）"><img src="../figs/fig_minatar_deadzone.png" alt="解释「死区」与「决策裕度」：0.36 列读数偏差 + 0.75 列死区半宽 = 1.11 列 > 1 列，本该挪的那一步被吃掉。"></a><div class="fig-cap sub-cap">图 3-4　解释「死区」与「决策裕度」：0.36 列读数偏差 + 0.75 列死区半宽 = 1.11 列 > 1 列，本该挪的那一步被吃掉。</div></div>
+        <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_minatar_landing.png" target="_blank"
+                                          title="点击查看原图（fig_minatar_landing.png）"><img
+                alt="解释「落点读数」：落点 = 球现在第几列 + 还要飞几帧（撞墙要先折返），再与挡板当前列比。"
+                src="../figs/fig_minatar_landing.png"></a>
+            <div class="fig-cap sub-cap">图 3-3　解释「落点读数」：落点 = 球现在第几列 +
+                还要飞几帧（撞墙要先折返），再与挡板当前列比。
+            </div>
+        </div>
+        <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_minatar_deadzone.png" target="_blank"
+                                          title="点击查看原图（fig_minatar_deadzone.png）"><img
+                alt="解释「死区」与「决策裕度」：0.36 列读数偏差 + 0.75 列死区半宽 = 1.11 列 > 1 列，本该挪的那一步被吃掉。"
+                src="../figs/fig_minatar_deadzone.png"></a>
+            <div class="fig-cap sub-cap">图 3-4　解释「死区」与「决策裕度」：0.36 列读数偏差 + 0.75 列死区半宽 = 1.11 列 > 1
+                列，本该挪的那一步被吃掉。
+            </div>
+        </div>
     </div>
     <ul class="pts">
-        <li><strong>它怎么判断：</strong>94.5% 的掉球都是「挡板差 1 列没挪」。<strong>看左图：</strong>落点读数 = 球现在第几列 + 还要飞几帧（撞墙要先折返），图上这一帧读第 8 列 + 4 帧 = 第 7 列，而挡板在第 5 列——差 2 列、该往右挪，比的就是这两个数。</li>
-        <li>它在球撞左墙掉头那几帧（折返帧）上的列读偏了 <strong>+0.36</strong>。<strong>看右图：</strong>读数 5.64 列、真实落点第 6 列，偏的就是这 0.36；而挡板「误差小于 0.75 列就不动」的死区半宽正好 0.75 列——0.36 + 0.75 = 1.11 列 &gt; 1 列，本该做的那 1 列修正被整块吃掉。</li>
+        <li><strong>它怎么判断：</strong>94.5% 的掉球都是「挡板差 1 列没挪」。<strong>看左图：</strong>落点读数 = 球现在第几列
+            + 还要飞几帧（撞墙要先折返），图上这一帧读第 8 列 + 4 帧 = 第 7 列，而挡板在第 5 列——差 2 列、该往右挪，比的就是这两个数。
+        </li>
+        <li>它在球撞左墙掉头那几帧（折返帧）上的列读偏了 <strong>+0.36</strong>。<strong>看右图：</strong>读数 5.64 列、真实落点第
+            6 列，偏的就是这 0.36；而挡板「误差小于 0.75 列就不动」的死区半宽正好 0.75 列——0.36 + 0.75 = 1.11 列 &gt; 1
+            列，本该做的那 1 列修正被整块吃掉。
+        </li>
         <li>偏的源头是合取太软：沿用 1.0，撞墙掉头那几帧只压到 <strong>−0.95</strong>，24 个单元累出这 0.36。</li>
-        <li><strong>它改了什么：</strong>合取尺度 1.0 → 6.0、选通 40 → 150；同一批折返帧上的读数偏差降到 <strong>0.00</strong> 列，读数 <strong>11.940 → 325.935</strong>。</li>
+        <li><strong>它改了什么：</strong>合取尺度 1.0 → 6.0、选通 40 → 150；同一批折返帧上的读数偏差降到
+            <strong>0.00</strong> 列，读数 <strong>11.940 → 325.935</strong>。
+        </li>
     </ul>
 </div>
 
-<div class="slide" id="s9a2c" data-secsub="3">
-    <h3><b>3.3-3</b>　关键几轮：模型在想什么（3）第 2–3 轮与消融轮<span class="q">既然只差一列，为什么补 0.25 反而崩了？后来又怎么证明每一项构造都在扛分？</span></h3>
+<div class="slide" data-secsub="3" id="s9a2c">
+    <h3><b>3.3-3</b>　关键几轮：模型在想什么（3）第 2–3 轮与消融轮<span class="q">既然只差一列，为什么补 0.25 反而崩了？后来又怎么证明每一项构造都在扛分？</span>
+    </h3>
     <div class="fig-text-row">
-    <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_minatar_wall.png" target="_blank" title="点击查看原图（fig_minatar_wall.png）"><img src="../figs/fig_minatar_wall.png" alt="解释「折返帧」：球撞到左墙、掉头的那几帧。相邻两帧球都停在第 0 列，只看单帧判断不出下一步往左还是往右。"></a><div class="fig-cap sub-cap">图 3-2　解释「折返帧」：球撞到左墙、掉头的那几帧。相邻两帧球都停在第 0 列，只看单帧判断不出下一步往左还是往右。</div></div>
-    <div class="side-text">
-        <div class="info-card">
-            <b>第 2–3 轮：瞄准领先 0.25 列，加了又撤（351.805 → 33.060 → 351.805）</b>
-            它看到：掉球归因里「挡板已站到接球位、却被最后一帧的动作挪开」占 <strong>34.8%</strong>，最后一帧被 10% 的重复动作粘住占 <strong>47.2%</strong>。<br>
-            它怎么判断：容错余量（决策裕度）太薄——10% 的重复动作就能把挡板挤出接球范围，于是想让瞄准点按方向提前偏 <strong>0.25</strong> 列。<br>
-            它改了什么：偏 0.25 后崩到 <strong>33.060</strong>（200 局全掉、<strong>98</strong> 球从第 0 列漏掉）；下轮诊断「只抬一侧、只压另一侧，等于整体偏右」，第 3 轮撤回回到 <strong>351.805</strong>。
+        <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_minatar_wall.png" target="_blank"
+                                          title="点击查看原图（fig_minatar_wall.png）"><img
+                alt="解释「折返帧」：球撞到左墙、掉头的那几帧。相邻两帧球都停在第 0 列，只看单帧判断不出下一步往左还是往右。"
+                src="../figs/fig_minatar_wall.png"></a>
+            <div class="fig-cap sub-cap">图 3-2　解释「折返帧」：球撞到左墙、掉头的那几帧。相邻两帧球都停在第 0
+                列，只看单帧判断不出下一步往左还是往右。
+            </div>
         </div>
-        <div class="info-card">
-            <b>第 9 / 10 / 25 轮：三处对照消融（119.540 / 64.330 / 3.320）</b>
-            它看到：分数到 250–350 一带，但每个 200 局读数自带 ±32 到 ±40，「涨了三十分」不算涨。<br>
-            它怎么判断：与其追着噪声调参数，不如把已补上的构造一件件关掉——真在扛分的，关掉就该塌。<br>
-            它改了什么：关相位例外 <strong>256.130 → 119.540</strong>，再关方向墙修正 → <strong>64.330</strong>，关上升相四族（<strong>48</strong> 个单元归零、参数仍 <strong>94,214</strong>）<strong>328.460 → 3.320</strong>。<br>
-            <strong>看左图：</strong>「方向墙修正」拆的就是左图那三帧——球贴左墙、方向从「左上」翻「右上」；不按折返修正，落点会算成墙的镜像位置。
+        <div class="side-text">
+            <div class="info-card">
+                <b>第 2–3 轮：瞄准领先 0.25 列，加了又撤（351.805 → 33.060 → 351.805）</b>
+                它看到：掉球归因里「挡板已站到接球位、却被最后一帧的动作挪开」占 <strong>34.8%</strong>，最后一帧被 10%
+                的重复动作粘住占 <strong>47.2%</strong>。<br>
+                它怎么判断：容错余量（决策裕度）太薄——10% 的重复动作就能把挡板挤出接球范围，于是想让瞄准点按方向提前偏
+                <strong>0.25</strong> 列。<br>
+                它改了什么：偏 0.25 后崩到 <strong>33.060</strong>（200 局全掉、<strong>98</strong> 球从第 0
+                列漏掉）；下轮诊断「只抬一侧、只压另一侧，等于整体偏右」，第 3 轮撤回回到 <strong>351.805</strong>。
+            </div>
+            <div class="info-card">
+                <b>第 9 / 10 / 25 轮：三处对照消融（119.540 / 64.330 / 3.320）</b>
+                它看到：分数到 250–350 一带，但每个 200 局读数自带 ±32 到 ±40，「涨了三十分」不算涨。<br>
+                它怎么判断：与其追着噪声调参数，不如把已补上的构造一件件关掉——真在扛分的，关掉就该塌。<br>
+                它改了什么：关相位例外 <strong>256.130 → 119.540</strong>，再关方向墙修正 → <strong>64.330</strong>，关上升相四族（<strong>48</strong>
+                个单元归零、参数仍 <strong>94,214</strong>）<strong>328.460 → 3.320</strong>。<br>
+                <strong>看左图：</strong>「方向墙修正」拆的就是左图那三帧——球贴左墙、方向从「左上」翻「右上」；不按折返修正，落点会算成墙的镜像位置。
+            </div>
         </div>
-    </div>
     </div>
 </div>
 
 <div class="slide">
     <h3><b>3.4</b>　写出来的权重真的会打球<span class="q">说了这么多结构，落到画面上是什么样？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>下面这段动图，是用模型写出的权重<strong>直接跑出来的对局</strong>，中间没有训练、没有微调、没有额外搜索。每一帧的动作都是那 94,214 个数字算出来的。</div>
-    <div class="video-wrap">
-        <img src="demo_breakout.gif" alt="权重直接打游戏的实录">
+    <div class="key-box"><strong>核心信息：</strong>下面这段动图，是用模型写出的权重<strong>直接跑出来的对局</strong>，中间没有训练、没有微调、没有额外搜索。每一帧的动作都是那
+        94,214 个数字算出来的。
     </div>
-    <div class="fig-cap">图 4　600→128→128→6（94,214 参数）的实录。红色为挡板，黑色为球，浅色为轨迹，砖块在顶部。左上角实时显示得分与步数。</div>
+    <div class="video-wrap">
+        <img alt="权重直接打游戏的实录" src="demo_breakout.gif">
+    </div>
+    <div class="fig-cap">图 4　600→128→128→6（94,214
+        参数）的实录。红色为挡板，黑色为球，浅色为轨迹，砖块在顶部。左上角实时显示得分与步数。
+    </div>
     <table>
-        <tr><th>项目</th><th>值</th></tr>
-        <tr><td>网络规模</td><td>600→128→128→6，94,214 个参数</td></tr>
-        <tr><td>经验来源</td><td>50 次前向，共一万局</td></tr>
-        <tr class="row-pos"><td>千局评测均值</td><td><strong>349.29</strong></td></tr>
+        <tr>
+            <th>项目</th>
+            <th>值</th>
+        </tr>
+        <tr>
+            <td>网络规模</td>
+            <td>600→128→128→6，94,214 个参数</td>
+        </tr>
+        <tr>
+            <td>经验来源</td>
+            <td>50 次前向，共一万局</td>
+        </tr>
+        <tr class="row-pos">
+            <td>千局评测均值</td>
+            <td><strong>349.29</strong></td>
+        </tr>
     </table>
     <ul class="pts">
         <li>能看出挡板会提前往落点方向移动，而不是追着球跑——这正是「落点 = 球列 + 帧数」那个结构在起作用。</li>
@@ -980,70 +1642,210 @@
 </div>
 
 <div class="slide" id="s9b">
-    <h3><b>3.5</b>　汇总：一亿步 PPO vs LLM 直写<span class="q">同一把尺子上，梯度训练与直接写权重各值多少分、各花多少时间？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>十行读数同一口径并排：一亿步 PPO 三档宽度都没到 50 分；LLM 直写在前向预算内随宽度爬升，128 宽拿到 <strong>349.288</strong>——同配置 PPO 只有 20.120。</div>
+    <h3><b>3.5</b>　汇总：一亿步 PPO vs LLM 直写<span
+            class="q">同一把尺子上，梯度训练与直接写权重各值多少分、各花多少时间？</span></h3>
+    <div class="key-box"><strong>核心信息：</strong>十行读数同一口径并排：一亿步 PPO 三档宽度都没到 50 分；LLM
+        直写在前向预算内随宽度爬升，128 宽拿到 <strong>349.288</strong>——同配置 PPO 只有 20.120。
+    </div>
     <table>
-        <tr><th>方法</th><th>宽度</th><th>经验量</th><th>1,000 局平均得分</th><th>耗时</th></tr>
-        <tr><td>随机策略</td><td>—</td><td>0</td><td>0.512</td><td>分钟级（一次千局评测）</td></tr>
-        <tr><td>LLM 零前向</td><td>32</td><td>0</td><td>2.030</td><td>分钟级（一次千局评测）</td></tr>
-        <tr><td>PPO 1 亿步</td><td>32</td><td>1 亿步</td><td>无（未训练）</td><td>—</td></tr>
-        <tr><td>PPO 1 亿步</td><td>64</td><td>1 亿步</td><td>25.883</td><td>每臂约 5.24 小时（3 臂并发）</td></tr>
-        <tr><td>PPO 1 亿步</td><td>96</td><td>1 亿步</td><td>47.420</td><td>每臂约 5.24 小时（3 臂并发）</td></tr>
-        <tr><td>PPO 1 亿步</td><td>128</td><td>1 亿步</td><td>20.120</td><td>每臂约 5.24 小时（3 臂并发）</td></tr>
-        <tr><td>LLM 前向直写</td><td>32</td><td>50 轮 × 200 局 = 1 万局</td><td>119.176</td><td rowspan="4">四档并发墙钟约 44.1 分钟</td></tr>
-        <tr><td>LLM 前向直写</td><td>64</td><td>50 轮 × 200 局 = 1 万局</td><td>38.374</td></tr>
-        <tr class="row-pos"><td>LLM 前向直写</td><td>96</td><td>50 轮 × 200 局 = 1 万局</td><td>323.166</td></tr>
-        <tr class="row-pos"><td>LLM 前向直写</td><td>128</td><td>50 轮 × 200 局 = 1 万局</td><td><strong>349.288</strong></td></tr>
+        <tr>
+            <th>方法</th>
+            <th>宽度</th>
+            <th>经验量</th>
+            <th>1,000 局平均得分</th>
+            <th>耗时</th>
+        </tr>
+        <tr>
+            <td>随机策略</td>
+            <td>—</td>
+            <td>0</td>
+            <td>0.512</td>
+            <td>分钟级（一次千局评测）</td>
+        </tr>
+        <tr>
+            <td>LLM 零前向</td>
+            <td>32</td>
+            <td>0</td>
+            <td>2.030</td>
+            <td>分钟级（一次千局评测）</td>
+        </tr>
+        <tr>
+            <td>PPO 1 亿步</td>
+            <td>32</td>
+            <td>1 亿步</td>
+            <td>无（未训练）</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>PPO 1 亿步</td>
+            <td>64</td>
+            <td>1 亿步</td>
+            <td>25.883</td>
+            <td>每臂约 5.24 小时（3 臂并发）</td>
+        </tr>
+        <tr>
+            <td>PPO 1 亿步</td>
+            <td>96</td>
+            <td>1 亿步</td>
+            <td>47.420</td>
+            <td>每臂约 5.24 小时（3 臂并发）</td>
+        </tr>
+        <tr>
+            <td>PPO 1 亿步</td>
+            <td>128</td>
+            <td>1 亿步</td>
+            <td>20.120</td>
+            <td>每臂约 5.24 小时（3 臂并发）</td>
+        </tr>
+        <tr>
+            <td>LLM 前向直写</td>
+            <td>32</td>
+            <td>50 轮 × 200 局 = 1 万局</td>
+            <td>119.176</td>
+            <td rowspan="4">四档并发墙钟约 44.1 分钟</td>
+        </tr>
+        <tr>
+            <td>LLM 前向直写</td>
+            <td>64</td>
+            <td>50 轮 × 200 局 = 1 万局</td>
+            <td>38.374</td>
+        </tr>
+        <tr class="row-pos">
+            <td>LLM 前向直写</td>
+            <td>96</td>
+            <td>50 轮 × 200 局 = 1 万局</td>
+            <td>323.166</td>
+        </tr>
+        <tr class="row-pos">
+            <td>LLM 前向直写</td>
+            <td>128</td>
+            <td>50 轮 × 200 局 = 1 万局</td>
+            <td><strong>349.288</strong></td>
+        </tr>
     </table>
-    <div class="warn-box"><strong>统计口径：</strong>1,000 局 = 5 个 seed × 200 局，env.reset(seed=1000+k)、softmax 采样、sticky 0.1、单局上限 10,000 步；PPO 为 1 亿步训练后按同口径评测、每档 3 个训练 seed 取最优；LLM 直写为 50 轮前向（每轮 200 局）后的终评；随机与零前向不跑任何对局。<strong>博客 517.4 属零前向口径，与前向预算结果不得混比。</strong></div>
+    <div class="warn-box"><strong>统计口径：</strong>1,000 局 = 5 个 seed × 200 局，env.reset(seed=1000+k)、softmax
+        采样、sticky 0.1、单局上限 10,000 步；PPO 为 1 亿步训练后按同口径评测、每档 3 个训练 seed 取最优；LLM 直写为 50
+        轮前向（每轮 200 局）后的终评；随机与零前向不跑任何对局。<strong>博客 517.4
+            属零前向口径，与前向预算结果不得混比。</strong></div>
     <ul class="pts">
-        <li>耗时列口径：PPO 每臂约 5.24 小时（3 臂并发）与 LLM 四档并发墙钟约 44.1 分钟（台账 15:04→15:48）取自实验台账，没有对应的 JSON 字段；随机与零前向各是一次 1,000 局评测，分钟级。</li>
-        <li>算式（从表里两行直接做）：349.288 ÷ 20.120 = 17.4 倍；323.166 ÷ 47.420 = 6.8 倍。经验量却是 1 万局 对 1 亿步——差四个数量级。</li>
-        <li>宽度不是单调的：LLM 直写 32 宽 119.176 明显高于 64 宽 38.374；PPO 96 宽 47.420 反而高于 128 宽 20.120。决定分数的不是容量大小，而是权重里装了哪种构造。</li>
+        <li>耗时列口径：PPO 每臂约 5.24 小时（3 臂并发）与 LLM 四档并发墙钟约 44.1 分钟（台账 15:04→15:48）取自实验台账，没有对应的
+            JSON 字段；随机与零前向各是一次 1,000 局评测，分钟级。
+        </li>
+        <li>算式（从表里两行直接做）：349.288 ÷ 20.120 = 17.4 倍；323.166 ÷ 47.420 = 6.8 倍。经验量却是 1 万局 对 1
+            亿步——差四个数量级。
+        </li>
+        <li>宽度不是单调的：LLM 直写 32 宽 119.176 明显高于 64 宽 38.374；PPO 96 宽 47.420 反而高于 128 宽
+            20.120。决定分数的不是容量大小，而是权重里装了哪种构造。
+        </li>
     </ul>
 </div>
 
 <!-- ==================== 肆 ==================== -->
 <div class="act-header" data-act="IV">
-<h2><b>4</b> <span class="no" data-decor="07">肆</span>拓展：把同一把尺子用到别的模型上</h2>
+    <h2><b>4</b> <span class="no" data-decor="07">肆</span>拓展：把同一把尺子用到别的模型上</h2>
     <div class="sub">游戏之外，读写权重还能做什么</div>
 </div>
 
 <div class="slide" id="s12">
     <h3><b>4.1</b>　三个更贴近实际的问题<span class="q">如果只会写游戏权重，这项技术就没什么用。换成真实模型呢？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>我们把同一个思路用到三个场景：<strong>训练数据被污染后能不能查出并修好</strong>、<strong>真实图像分类模型被污染后能不能修</strong>、<strong>视频生成模型坏掉后能不能诊断并修复</strong>。每一格的点开全文（读数、图、结论）都收在下面四个下拉框里。</div>
+    <div class="key-box">
+        <strong>核心信息：</strong>我们把同一个思路用到三个场景：<strong>训练数据被污染后能不能查出并修好</strong>、<strong>真实图像分类模型被污染后能不能修</strong>、<strong>视频生成模型坏掉后能不能诊断并修复</strong>。每一格的点开全文（读数、图、结论）都收在下面四个下拉框里。
+    </div>
     <table>
-        <tr><th>场景</th><th>数据集</th><th>怎么弄坏的</th><th>规模</th></tr>
-        <tr><td>二维数据</td><td>二维高斯三团（猫 / 非猫 / 狗，σ = 0.6）</td><td>把一部分「狗」标成了「猫」</td><td>337 个参数</td></tr>
-        <tr><td>真实图像</td><td>CIFAR-10（ResNet-18 / 小 CNN）＋ MNIST 数字对（0v1 / 3v8 / 6v9）</td><td>同样把一类错标成另一类</td><td>1,117 万 / 32 万</td></tr>
-        <tr class="row-pos"><td>视频生成</td><td>程序化 sprite 短剧（12 帧 64×64，验证 300 条）</td><td>把某层的缩放系数改小十倍</td><td>完整生成模型</td></tr>
+        <tr>
+            <th>场景</th>
+            <th>数据集</th>
+            <th>怎么弄坏的</th>
+            <th>规模</th>
+        </tr>
+        <tr>
+            <td>二维数据</td>
+            <td>二维高斯三团（猫 / 非猫 / 狗，σ = 0.6）</td>
+            <td>把一部分「狗」标成了「猫」</td>
+            <td>337 个参数</td>
+        </tr>
+        <tr>
+            <td>真实图像</td>
+            <td>CIFAR-10（ResNet-18 / 小 CNN）＋ MNIST 数字对（0v1 / 3v8 / 6v9）</td>
+            <td>同样把一类错标成另一类</td>
+            <td>1,117 万 / 32 万</td>
+        </tr>
+        <tr class="row-pos">
+            <td>视频生成</td>
+            <td>程序化 sprite 短剧（12 帧 64×64，验证 300 条）</td>
+            <td>把某层的缩放系数改小十倍</td>
+            <td>完整生成模型</td>
+        </tr>
     </table>
     <ul class="pts">
-        <li>每个场景都设了<strong>三条对照线</strong>：什么都不做、随机改、以及「知道正确答案能到多好」。中间那条最关键——它排除「改了就有用」的错觉。</li>
+        <li>每个场景都设了<strong>三条对照线</strong>：什么都不做、随机改、以及「知道正确答案能到多好」。中间那条最关键——它排除「改了就有用」的错觉。
+        </li>
     </ul>
     <details class="case-fold">
         <summary>二维数据 · 展开案例（图 6）</summary>
         <div class="fold-body">
-            <p>污染现场：狗整团被划进「猫」，dog_fp 0.4600 → 0.9920，acc_hard 0.8845 → 0.7500。模型做的手术把 dog_fp 只拉回 <strong>0.8080</strong>（A5 实测），只补回这处伤害的 <strong>34.6%</strong>（(0.9920 − 0.8080)/(0.9920 − 0.4600)）。</p>
-            <p>怎么读：模型确实找对了症状方向，压掉了一条响应；但它改的方向与真正需要减掉的方向<strong>几乎不相关</strong>，而且有一次用力过猛，直接把模型打坏（acc_hard 掉到 0.7500）。</p>
-            <div class="fig-block"><a class="fig-zoom" href="../figs/fig_gauss_surgery.png" target="_blank" title="点击查看原图（fig_gauss_surgery.png）"><img src="../figs/fig_gauss_surgery.png" alt="三栏对照（ρ = 0.30，seed 43）：左格干净训练（A0，上界）、中格污染训练（A1，下界）——同一批散点只换权重，狗的整团就被划进「猫」（dog_fp 0.4600 → 0.9920，acc_hard 0.8845 → 0.7500）；右格是四个臂的指标对比（dog_fp 与 acc_hard 两组柱）。左中两格的决策边界是现场用 s0_main.py 的 --no-llm 重训 A0/A1 权重后算出的，重训得到的实测指标与 results.csv 逐项一致（容差 1e-4）；右格数值直接读自 results.csv 的 ρ=0.30 / seed=43。A5（LLM 手术）权重未留档，因此它只出现在右格指标里（dog_fp 0.8080 / acc_hard 0.7970），不出现在任何一格的边界图中。"></a><div class="fig-cap">图 6　三栏对照（ρ = 0.30，seed 43）：左格<strong>干净训练（A0，上界）</strong>、中格<strong>污染训练（A1，下界）</strong>——同一批散点只换权重，狗的整团就被划进「猫」（dog_fp 0.4600 → 0.9920，acc_hard 0.8845 → 0.7500）；右格是四个臂的指标对比（dog_fp 与 acc_hard 两组柱）。左中两格的决策边界是现场用 s0_main.py 的 --no-llm 重训 A0/A1 权重后算出的，重训得到的实测指标与 results.csv 逐项一致（容差 1e-4）；右格数值直接读自 results.csv 的 ρ=0.30 / seed=43。<strong>A5（LLM 手术）权重未留档</strong>，因此它只出现在右格指标里（dog_fp 0.8080 / acc_hard 0.7970），不出现在任何一格的边界图中。</div></div>
+            <p>污染现场：狗整团被划进「猫」，dog_fp 0.4600 → 0.9920，acc_hard 0.8845 → 0.7500。模型做的手术把 dog_fp 只拉回
+                <strong>0.8080</strong>（A5 实测），只补回这处伤害的 <strong>34.6%</strong>（(0.9920 − 0.8080)/(0.9920 −
+                0.4600)）。</p>
+            <p>怎么读：模型确实找对了症状方向，压掉了一条响应；但它改的方向与真正需要减掉的方向<strong>几乎不相关</strong>，而且有一次用力过猛，直接把模型打坏（acc_hard
+                掉到 0.7500）。</p>
+            <div class="fig-block"><a class="fig-zoom" href="../figs/fig_gauss_surgery.png" target="_blank"
+                                      title="点击查看原图（fig_gauss_surgery.png）"><img
+                    alt="三栏对照（ρ = 0.30，seed 43）：左格干净训练（A0，上界）、中格污染训练（A1，下界）——同一批散点只换权重，狗的整团就被划进「猫」（dog_fp 0.4600 → 0.9920，acc_hard 0.8845 → 0.7500）；右格是四个臂的指标对比（dog_fp 与 acc_hard 两组柱）。左中两格的决策边界是现场用 s0_main.py 的 --no-llm 重训 A0/A1 权重后算出的，重训得到的实测指标与 results.csv 逐项一致（容差 1e-4）；右格数值直接读自 results.csv 的 ρ=0.30 / seed=43。A5（LLM 手术）权重未留档，因此它只出现在右格指标里（dog_fp 0.8080 / acc_hard 0.7970），不出现在任何一格的边界图中。"
+                    src="../figs/fig_gauss_surgery.png"></a>
+                <div class="fig-cap">图 6　三栏对照（ρ = 0.30，seed 43）：左格<strong>干净训练（A0，上界）</strong>、中格<strong>污染训练（A1，下界）</strong>——同一批散点只换权重，狗的整团就被划进「猫」（dog_fp
+                    0.4600 → 0.9920，acc_hard 0.8845 → 0.7500）；右格是四个臂的指标对比（dog_fp 与 acc_hard
+                    两组柱）。左中两格的决策边界是现场用 s0_main.py 的 --no-llm 重训 A0/A1 权重后算出的，重训得到的实测指标与
+                    results.csv 逐项一致（容差 1e-4）；右格数值直接读自 results.csv 的 ρ=0.30 / seed=43。<strong>A5（LLM
+                        手术）权重未留档</strong>，因此它只出现在右格指标里（dog_fp 0.8080 / acc_hard
+                    0.7970），不出现在任何一格的边界图中。
+                </div>
+            </div>
         </div>
     </details>
     <details class="case-fold">
         <summary>真实图像 · 展开案例（图 7）</summary>
         <div class="fold-body">
-            <p>三对数字（0v1 / 3v8 / 6v9）的 LLM 均值 0.4949 / 0.6802 / 0.6206，随机线 0.4949 / 0.5066 / 0.4893，监督基线（最近类均值）0.9864 / 0.8810 / 0.9668、（逻辑回归）0.9965 / 0.9524 / 0.9913。</p>
-            <p>怎么读：方向对了——十类方向余弦 0.8792，说明权重差的方向确实指向正确类别；但准确率仍只有 0.4989，几乎贴着随机。这一格是 1,117 万参数的场景，模型修不动，胜负只拿到 2/10。</p>
-            <div class="fig-block"><a class="fig-zoom" href="../figs/fig_mnist_pairs.png" target="_blank" title="点击查看原图（fig_mnist_pairs.png）"><img src="../figs/fig_mnist_pairs.png" alt="MNIST 三对数字（0v1 / 3v8 / 6v9，各 6 行现算）的 LLM 均值 0.4949 / 0.6802 / 0.6206，随机线 0.4949 / 0.5066 / 0.4893：0v1 与随机重合，另两对高于随机但仍低于监督基线（最近类均值 0.9864 / 0.8810 / 0.9668，逻辑回归 0.9965 / 0.9524 / 0.9913）。下排十类：方向余弦 0.8792，准确率仅 0.4989。"></a><div class="fig-cap">图 7　MNIST 三对数字（0v1 / 3v8 / 6v9，各 6 行现算）的 LLM 均值 0.4949 / 0.6802 / 0.6206，随机线 0.4949 / 0.5066 / 0.4893：<strong>0v1 与随机重合</strong>，另两对<strong>高于随机但仍低于监督基线</strong>（最近类均值 0.9864 / 0.8810 / 0.9668，逻辑回归 0.9965 / 0.9524 / 0.9913）。下排十类：方向余弦 0.8792，准确率仅 0.4989。</div></div>
+            <p>三对数字（0v1 / 3v8 / 6v9）的 LLM 均值 0.4949 / 0.6802 / 0.6206，随机线 0.4949 / 0.5066 /
+                0.4893，监督基线（最近类均值）0.9864 / 0.8810 / 0.9668、（逻辑回归）0.9965 / 0.9524 / 0.9913。</p>
+            <p>怎么读：方向对了——十类方向余弦 0.8792，说明权重差的方向确实指向正确类别；但准确率仍只有 0.4989，几乎贴着随机。这一格是
+                1,117 万参数的场景，模型修不动，胜负只拿到 2/10。</p>
+            <div class="fig-block"><a class="fig-zoom" href="../figs/fig_mnist_pairs.png" target="_blank"
+                                      title="点击查看原图（fig_mnist_pairs.png）"><img
+                    alt="MNIST 三对数字（0v1 / 3v8 / 6v9，各 6 行现算）的 LLM 均值 0.4949 / 0.6802 / 0.6206，随机线 0.4949 / 0.5066 / 0.4893：0v1 与随机重合，另两对高于随机但仍低于监督基线（最近类均值 0.9864 / 0.8810 / 0.9668，逻辑回归 0.9965 / 0.9524 / 0.9913）。下排十类：方向余弦 0.8792，准确率仅 0.4989。"
+                    src="../figs/fig_mnist_pairs.png"></a>
+                <div class="fig-cap">图 7　MNIST 三对数字（0v1 / 3v8 / 6v9，各 6 行现算）的 LLM 均值 0.4949 / 0.6802 /
+                    0.6206，随机线 0.4949 / 0.5066 / 0.4893：<strong>0v1
+                        与随机重合</strong>，另两对<strong>高于随机但仍低于监督基线</strong>（最近类均值 0.9864 / 0.8810 /
+                    0.9668，逻辑回归 0.9965 / 0.9524 / 0.9913）。下排十类：方向余弦 0.8792，准确率仅 0.4989。
+                </div>
+            </div>
         </div>
     </details>
     <details class="case-fold">
         <summary>视频生成 · 展开案例（图 5 + 图 8）</summary>
         <div class="fold-body">
-            <p>损坏方式是把某层缩放系数改小十倍。MSE：clean 0.007581 / damaged 0.040315 / 随机 0.040325 / <strong>LLM 0.007581</strong> / oracle 0.007581；SSIM：0.9229 / 0.2515 / 0.2515 / 0.9229 / 0.9229。</p>
-            <p>怎么读：坏得干净，也修得干净——LLM 修后与 oracle、与 clean 三者在数值上是同一个数（只差 4e-10），逐帧画面对比也难分。</p>
-            <div class="fig-block fig-tall"><a class="fig-zoom" href="../figs/fig_video_contact.png" target="_blank" title="点击查看原图（fig_video_contact.png）"><img src="../figs/fig_video_contact.png" alt="视频生成模型修复前后的逐帧对比，2 行 6 列：walk / run / jump / teleport 四个动作各占三格一组——左为原始模型，中为把某层缩放系数改小十倍之后，右为把权重交给模型诊断再改回来。中格整片发灰是图像生成崩坏的典型形态，右格与左格肉眼已难以区分。"></a><div class="fig-cap">图 5　视频生成模型修复前后的逐帧对比，2 行 6 列：walk / run / jump / teleport 四个动作各占三格一组——左为原始模型，中为把某层缩放系数改小十倍之后，右为把权重交给模型诊断再改回来。中格整片发灰是图像生成崩坏的典型形态，右格与左格肉眼已难以区分。</div></div>
-            <div class="fig-block"><a class="fig-zoom" href="../figs/fig_video_repair.png" target="_blank" title="点击查看原图（fig_video_repair.png）"><img src="../figs/fig_video_repair.png" alt="视频生成（GN 增益 × 0.1）的 MSE：clean 0.007581 / damaged 0.040315 / 随机 0.040325 / LLM 0.007581 / oracle 0.007581；SSIM 0.9229 / 0.2515 / 0.2515 / 0.9229 / 0.9229。LLM 修后与 clean 只差 4e-10。"></a><div class="fig-cap">图 8　视频生成（GN 增益 × 0.1）的 MSE：clean 0.007581 / damaged 0.040315 / 随机 0.040325 / <strong>LLM 0.007581</strong> / oracle 0.007581；SSIM 0.9229 / 0.2515 / 0.2515 / 0.9229 / 0.9229。<strong>LLM 修后与 clean 只差 4e-10</strong>。</div></div>
+            <p>损坏方式是把某层缩放系数改小十倍。MSE：clean 0.007581 / damaged 0.040315 / 随机 0.040325 / <strong>LLM
+                0.007581</strong> / oracle 0.007581；SSIM：0.9229 / 0.2515 / 0.2515 / 0.9229 / 0.9229。</p>
+            <p>怎么读：坏得干净，也修得干净——LLM 修后与 oracle、与 clean 三者在数值上是同一个数（只差
+                4e-10），逐帧画面对比也难分。</p>
+            <div class="fig-block fig-tall"><a class="fig-zoom" href="../figs/fig_video_contact.png" target="_blank"
+                                               title="点击查看原图（fig_video_contact.png）"><img
+                    alt="视频生成模型修复前后的逐帧对比，2 行 6 列：walk / run / jump / teleport 四个动作各占三格一组——左为原始模型，中为把某层缩放系数改小十倍之后，右为把权重交给模型诊断再改回来。中格整片发灰是图像生成崩坏的典型形态，右格与左格肉眼已难以区分。"
+                    src="../figs/fig_video_contact.png"></a>
+                <div class="fig-cap">图 5　视频生成模型修复前后的逐帧对比，2 行 6 列：walk / run / jump / teleport
+                    四个动作各占三格一组——左为原始模型，中为把某层缩放系数改小十倍之后，右为把权重交给模型诊断再改回来。中格整片发灰是图像生成崩坏的典型形态，右格与左格肉眼已难以区分。
+                </div>
+            </div>
+            <div class="fig-block"><a class="fig-zoom" href="../figs/fig_video_repair.png" target="_blank"
+                                      title="点击查看原图（fig_video_repair.png）"><img
+                    alt="视频生成（GN 增益 × 0.1）的 MSE：clean 0.007581 / damaged 0.040315 / 随机 0.040325 / LLM 0.007581 / oracle 0.007581；SSIM 0.9229 / 0.2515 / 0.2515 / 0.9229 / 0.9229。LLM 修后与 clean 只差 4e-10。"
+                    src="../figs/fig_video_repair.png"></a>
+                <div class="fig-cap">图 8　视频生成（GN 增益 × 0.1）的 MSE：clean 0.007581 / damaged 0.040315 / 随机
+                    0.040325 / <strong>LLM 0.007581</strong> / oracle 0.007581；SSIM 0.9229 / 0.2515 / 0.2515 / 0.9229 /
+                    0.9229。<strong>LLM 修后与 clean 只差 4e-10</strong>。
+                </div>
+            </div>
         </div>
     </details>
     <details class="case-fold">
@@ -1051,44 +1853,125 @@
         <div class="fold-body">
             <p>同一套口径下的完整 Atari 读数（含 PPO 同编码器对照），给全表便于现场逐格对。</p>
             <table>
-                <tr><th>策略</th><th>sticky 0.10（1,000 局）</th><th>sticky 0.25（1,000 局）</th><th>说明</th></tr>
-                <tr><td>随机基线</td><td>1.1500</td><td>1.2890</td><td>动作均匀采样</td></tr>
-                <tr><td>B1 从零（无解析构造，50 轮）</td><td>29.2930</td><td>26.5030</td><td>模型自己摸到「跟列 + 1 步延迟补偿」</td></tr>
-                <tr><td>A+ 解析构造（人设计）</td><td>69.6450</td><td>41.4770</td><td>LLM 直写的上限，也作瞄准实验的防守锚点</td></tr>
-                <tr class="row-pos"><td><strong>PPO 1 亿帧（best-of-3 = seed 2）</strong></td><td><strong>54.3400</strong></td><td><strong>44.2630</strong></td><td>同编码器同网络尺寸 600→128→128→4；主干+策略头 93,956 参数</td></tr>
-                <tr><td>PPO · seed 0</td><td>49.3220</td><td>—</td><td>训练墙钟 10.93 小时</td></tr>
-                <tr><td>PPO · seed 1</td><td>47.0160</td><td>—</td><td>训练墙钟 10.88 小时</td></tr>
-                <tr><td>PPO · seed 2（best）</td><td>54.3400</td><td>—</td><td>训练墙钟 10.85 小时</td></tr>
+                <tr>
+                    <th>策略</th>
+                    <th>sticky 0.10（1,000 局）</th>
+                    <th>sticky 0.25（1,000 局）</th>
+                    <th>说明</th>
+                </tr>
+                <tr>
+                    <td>随机基线</td>
+                    <td>1.1500</td>
+                    <td>1.2890</td>
+                    <td>动作均匀采样</td>
+                </tr>
+                <tr>
+                    <td>B1 从零（无解析构造，50 轮）</td>
+                    <td>29.2930</td>
+                    <td>26.5030</td>
+                    <td>模型自己摸到「跟列 + 1 步延迟补偿」</td>
+                </tr>
+                <tr>
+                    <td>A+ 解析构造（人设计）</td>
+                    <td>69.6450</td>
+                    <td>41.4770</td>
+                    <td>LLM 直写的上限，也作瞄准实验的防守锚点</td>
+                </tr>
+                <tr class="row-pos">
+                    <td><strong>PPO 1 亿帧（best-of-3 = seed 2）</strong></td>
+                    <td><strong>54.3400</strong></td>
+                    <td><strong>44.2630</strong></td>
+                    <td>同编码器同网络尺寸 600→128→128→4；主干+策略头 93,956 参数</td>
+                </tr>
+                <tr>
+                    <td>PPO · seed 0</td>
+                    <td>49.3220</td>
+                    <td>—</td>
+                    <td>训练墙钟 10.93 小时</td>
+                </tr>
+                <tr>
+                    <td>PPO · seed 1</td>
+                    <td>47.0160</td>
+                    <td>—</td>
+                    <td>训练墙钟 10.88 小时</td>
+                </tr>
+                <tr>
+                    <td>PPO · seed 2（best）</td>
+                    <td>54.3400</td>
+                    <td>—</td>
+                    <td>训练墙钟 10.85 小时</td>
+                </tr>
             </table>
-            <p>PPO 口径：同编码器同网络尺寸（600 维语义状态 + 600→128→128→4，主干+策略头 93,956 参数，值头另计），<strong>不是文献里像素 CNN 的 Atari 口径</strong>，不能与文献 DQN / PPO 直接比；每档 best-of-3 取最优；1,000 局 = 5 seed × 200；25M agent 步 = 1 亿 ALE 帧。</p>
+            <p>PPO 口径：同编码器同网络尺寸（600 维语义状态 + 600→128→128→4，主干+策略头 93,956 参数，值头另计），<strong>不是文献里像素
+                CNN 的 Atari 口径</strong>，不能与文献 DQN / PPO 直接比；每档 best-of-3 取最优；1,000 局 = 5 seed × 200；25M
+                agent 步 = 1 亿 ALE 帧。</p>
         </div>
     </details>
 </div>
 
 <div class="slide" id="s12b">
     <h3><b>4.2</b>　工具与局限<span class="q">这些结论靠什么工具支撑，又只在什么条件下成立？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>四件工具把「像不像」变成「对不对」；四条局限把结论的适用范围画清楚。两半合起来，才是这套结果的完整交代。</div>
+    <div class="key-box"><strong>核心信息：</strong>四件工具把「像不像」变成「对不对」；四条局限把结论的适用范围画清楚。两半合起来，才是这套结果的完整交代。
+    </div>
     <table>
-        <tr><th>工具</th><th>用在哪</th><th>解决什么问题</th></tr>
-        <tr><td>强化学习基线</td><td>游戏权重</td><td>给出「训练一亿步能到多少」的参照线</td></tr>
-        <tr><td>奇异值分解</td><td>污染诊断</td><td>判断污染造成的权重差是否集中在少数方向</td></tr>
-        <tr><td>逐项消融</td><td>全部实验</td><td>关掉一项看掉多少分，判断它是否在扛分</td></tr>
-        <tr><td>重复读数</td><td>全部实验</td><td>量出噪声，避免把偶然当改进</td></tr>
+        <tr>
+            <th>工具</th>
+            <th>用在哪</th>
+            <th>解决什么问题</th>
+        </tr>
+        <tr>
+            <td>强化学习基线</td>
+            <td>游戏权重</td>
+            <td>给出「训练一亿步能到多少」的参照线</td>
+        </tr>
+        <tr>
+            <td>奇异值分解</td>
+            <td>污染诊断</td>
+            <td>判断污染造成的权重差是否集中在少数方向</td>
+        </tr>
+        <tr>
+            <td>逐项消融</td>
+            <td>全部实验</td>
+            <td>关掉一项看掉多少分，判断它是否在扛分</td>
+        </tr>
+        <tr>
+            <td>重复读数</td>
+            <td>全部实验</td>
+            <td>量出噪声，避免把偶然当改进</td>
+        </tr>
     </table>
-    <p class="lead-in">奇异值分解把污染前后的权重差拆成若干方向，看前几个方向占多少能量：若前一个方向就占九成以上，说明污染是<strong>可分离的低秩结构</strong>，理论上可以直接减掉——二维数据上确实如此。但低秩只说明「理论上可修」，不说明「模型能找到那个方向」。重复读数最容易被忽视，却是全部结论的地基：7.9 分时重复跑只差一分多，320 分时同样跑法能差三十多分。</p>
+    <p class="lead-in">奇异值分解把污染前后的权重差拆成若干方向，看前几个方向占多少能量：若前一个方向就占九成以上，说明污染是<strong>可分离的低秩结构</strong>，理论上可以直接减掉——二维数据上确实如此。但低秩只说明「理论上可修」，不说明「模型能找到那个方向」。重复读数最容易被忽视，却是全部结论的地基：7.9
+        分时重复跑只差一分多，320 分时同样跑法能差三十多分。</p>
     <table>
-        <tr><th>局限</th><th>一句话</th></tr>
-        <tr><td>前向预算口径</td><td>高分全部来自「给了前向预算」的设定，零前向最好只有 2.030——不能用 349.288 论证零前向能力。</td></tr>
-        <tr><td>600 维编码器</td><td>六通道语义布局是人工设计的，不是原版布局，与 517.4 只能读作「布局相似条件下的复刻」。</td></tr>
-        <tr><td>Atari 感知增强</td><td>v2 编码器方向可观测率 99.3%，分数未超 v1；跟列防守在约 70 分处饱和，瞄准实验 50 轮 0 接受、未突破 69.6450。</td></tr>
-        <tr><td>构造由人设计</td><td>不给解析构造、从零迭代 50 轮（B1）实测 29.2930 分，同口径 A+ 解析构造 69.6450 分，只有后者的 42.1%。</td></tr>
+        <tr>
+            <th>局限</th>
+            <th>一句话</th>
+        </tr>
+        <tr>
+            <td>前向预算口径</td>
+            <td>高分全部来自「给了前向预算」的设定，零前向最好只有 2.030——不能用 349.288 论证零前向能力。</td>
+        </tr>
+        <tr>
+            <td>600 维编码器</td>
+            <td>六通道语义布局是人工设计的，不是原版布局，与 517.4 只能读作「布局相似条件下的复刻」。</td>
+        </tr>
+        <tr>
+            <td>Atari 感知增强</td>
+            <td>v2 编码器方向可观测率 99.3%，分数未超 v1；跟列防守在约 70 分处饱和，瞄准实验 50 轮 0 接受、未突破 69.6450。
+            </td>
+        </tr>
+        <tr>
+            <td>构造由人设计</td>
+            <td>不给解析构造、从零迭代 50 轮（B1）实测 29.2930 分，同口径 A+ 解析构造 69.6450 分，只有后者的 42.1%。</td>
+        </tr>
     </table>
-    <div class="success-box"><strong>回到最开头那个问题：</strong>语言模型能不能直接写出有效的权重？<strong>能，但前提是它得找对计算结构。</strong>游戏里它找到了，视频里找到了，真实图像的污染修复里没找到。这条分界线的位置，比任何一个单独的分数都更有价值。</div>
+    <div class="success-box"><strong>回到最开头那个问题：</strong>语言模型能不能直接写出有效的权重？<strong>能，但前提是它得找对计算结构。</strong>游戏里它找到了，视频里找到了，真实图像的污染修复里没找到。这条分界线的位置，比任何一个单独的分数都更有价值。
+    </div>
 </div>
 
 <footer>
     <p class="brand" data-decor="13">基于LLM的小模型权重空间编程探索</p>
-    <p style="margin-top:10px;" class="exit" data-decor="10">[ 会话结束 ] — 感谢观看</p>
+    <p class="exit" data-decor="10" style="margin-top:10px;">[ 会话结束 ] — 感谢观看</p>
 </footer>
 
 
@@ -1143,7 +2026,10 @@
                 var best = null, bt = Infinity;
                 vis.forEach(function (id) {
                     var r = document.getElementById(id).getBoundingClientRect();
-                    if (r.top < bt) { bt = r.top; best = id; }
+                    if (r.top < bt) {
+                        bt = r.top;
+                        best = id;
+                    }
                 });
                 if (best) {
                     Object.keys(linkMap).forEach(function (id) {
@@ -1154,22 +2040,24 @@
                     else if (r.bottom > nr.bottom) navEl.scrollTop += (r.bottom - nr.bottom + 4);
                 }
             }, {rootMargin: '-20% 0px -70% 0px'});
-            document.querySelectorAll('.act-header, .slide').forEach(function (el) { obs.observe(el); });
+            document.querySelectorAll('.act-header, .slide').forEach(function (el) {
+                obs.observe(el);
+            });
         }
     })();
 </script>
 <!-- ============ 主题切换方块（方块按钮 + 面板；JS 渲染选项，勿改结构） ============ -->
-<button id="themeSwitcher" class="ts-btn" type="button" aria-label="切换主题" aria-expanded="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+<button aria-expanded="false" aria-label="切换主题" class="ts-btn" id="themeSwitcher" type="button">
+    <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="9"/>
-        <circle cx="7.5" cy="9.5" r="1.3" fill="currentColor" stroke="none"/>
-        <circle cx="13.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/>
-        <circle cx="16.5" cy="11.5" r="1.3" fill="currentColor" stroke="none"/>
-        <circle cx="15" cy="16" r="1.3" fill="currentColor" stroke="none"/>
-        <circle cx="9" cy="15" r="1.3" fill="currentColor" stroke="none"/>
+        <circle cx="7.5" cy="9.5" fill="currentColor" r="1.3" stroke="none"/>
+        <circle cx="13.5" cy="7.5" fill="currentColor" r="1.3" stroke="none"/>
+        <circle cx="16.5" cy="11.5" fill="currentColor" r="1.3" stroke="none"/>
+        <circle cx="15" cy="16" fill="currentColor" r="1.3" stroke="none"/>
+        <circle cx="9" cy="15" fill="currentColor" r="1.3" stroke="none"/>
     </svg>
 </button>
-<div id="themeSwitcherPanel" class="ts-panel" hidden>
+<div class="ts-panel" hidden id="themeSwitcherPanel">
     <div class="ts-head"><span data-zh>主题</span></div>
     <div class="ts-grid" id="themeSwitcherGrid"></div>
 </div>
@@ -1185,6 +2073,7 @@
         if (!btn || !panel || !grid) return;
         var defTheme = document.body.getAttribute('data-default-theme') || 'default';
         var assetPrefix = document.body.getAttribute('data-asset-prefix') || '';
+
         function findEntry(id) {
             if (id === 'default') return window.LECTURE_THEME_PACK.DEFAULT_THEME;
             for (var i = 0; i < window.LECTURE_THEME_PACK.THEMES.length; i++) {
@@ -1192,12 +2081,14 @@
             }
             return null;
         }
+
         function applyFonts(fonts) {
             var link = document.getElementById('theme-fonts');
             if (!link) return;
             if (fonts) link.setAttribute('href', fonts);
             else link.removeAttribute('href');
         }
+
         function applyTheme(id, save) {
             var entry = findEntry(id);
             if (!entry) return;
@@ -1214,13 +2105,24 @@
             for (var i = 0; i < opts.length; i++) {
                 opts[i].classList.toggle('sel', opts[i].getAttribute('data-id') === id);
             }
-            document.dispatchEvent(new CustomEvent('lecture-themechange', { detail: { id: id } }));
-            if (save) { try { localStorage.setItem(KEY, id); localStorage.setItem(KEY + '-set', '1'); } catch (e) {} }
+            document.dispatchEvent(new CustomEvent('lecture-themechange', {detail: {id: id}}));
+            if (save) {
+                try {
+                    localStorage.setItem(KEY, id);
+                    localStorage.setItem(KEY + '-set', '1');
+                } catch (e) {
+                }
+            }
         }
+
         /* 选项：默认主题 + 16 主题 */
-        var entries = [{ id: 'default', name: window.LECTURE_THEME_PACK.DEFAULT_THEME.name, swatch: window.LECTURE_THEME_PACK.DEFAULT_THEME.swatch }]
+        var entries = [{
+            id: 'default',
+            name: window.LECTURE_THEME_PACK.DEFAULT_THEME.name,
+            swatch: window.LECTURE_THEME_PACK.DEFAULT_THEME.swatch
+        }]
             .concat(window.LECTURE_THEME_PACK.THEMES.map(function (t) {
-                return { id: t.id, name: t.name, swatch: t.swatch };
+                return {id: t.id, name: t.name, swatch: t.swatch};
             }));
         entries.forEach(function (e) {
             var b = document.createElement('button');
@@ -1239,59 +2141,90 @@
             nm.textContent = e.name;
             b.appendChild(dots);
             b.appendChild(nm);
-            b.addEventListener('click', function () { applyTheme(e.id, true); });
+            b.addEventListener('click', function () {
+                applyTheme(e.id, true);
+            });
             grid.appendChild(b);
         });
+
         /* 开合 + 外部点击 / Esc 关闭 */
         function setOpen(open) {
             if (open) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', '');
             btn.setAttribute('aria-expanded', String(open));
         }
-        btn.addEventListener('click', function () { setOpen(panel.hasAttribute('hidden')); });
+
+        btn.addEventListener('click', function () {
+            setOpen(panel.hasAttribute('hidden'));
+        });
         document.addEventListener('click', function (ev) {
             /* 点击按钮内部图标时事件目标是 svg，须用 btn.contains 判定，否则面板开完即关 */
             if (!panel.hasAttribute('hidden') && !panel.contains(ev.target) && !btn.contains(ev.target)) setOpen(false);
         });
         document.addEventListener('keydown', function (ev) {
-            if (ev.key === 'Escape' && !panel.hasAttribute('hidden')) { setOpen(false); btn.focus(); }
+            if (ev.key === 'Escape' && !panel.hasAttribute('hidden')) {
+                setOpen(false);
+                btn.focus();
+            }
         });
         /* 恢复顺序：localStorage 优先（校验合法性）→ 页面默认。
            旧版默认 'default' 无主动选择标记时视为遗留记忆，回落新默认 */
         var saved = null;
-        try { saved = localStorage.getItem(KEY); } catch (e) {}
+        try {
+            saved = localStorage.getItem(KEY);
+        } catch (e) {
+        }
         if (saved === 'default') {
-            try { if (!localStorage.getItem(KEY + '-set')) saved = null; } catch (e) { saved = null; }
+            try {
+                if (!localStorage.getItem(KEY + '-set')) saved = null;
+            } catch (e) {
+                saved = null;
+            }
         }
         if (saved && saved !== 'default' && !findEntry(saved)) saved = null;
         applyTheme(saved || defTheme, false);
     })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4c5536bc4f8d4dc4875257aec2d32936","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script crossorigin="anonymous"
+        data-cf-beacon='{"version":"2024.11.0","token":"4c5536bc4f8d4dc4875257aec2d32936","r":1,"spa":2}'
+        integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw=="
+        src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+        type="module"></script>
 
 <!-- 侧栏折叠（纯外观）：状态存在 localStorage 的 lecture-nav-collapsed，刷新后保持 -->
 <script>
-(function () {
-    var KEY = 'lecture-nav-collapsed';
-    var root = document.documentElement;
-    var nav = document.getElementById('sideNav');
-    var btn = document.getElementById('navToggle');
-    if (!nav || !btn) return;
-    function apply(collapsed) {
-        if (collapsed) { root.classList.add('nav-collapsed'); }
-        else { root.classList.remove('nav-collapsed'); }
-        btn.textContent = collapsed ? '\u25B6' : '\u25C0';   /* ▶ / ◀ */
-        btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-        btn.title = collapsed ? '展开左侧导航' : '折叠左侧导航';
-    }
-    var saved = false;
-    try { saved = localStorage.getItem(KEY) === 'true'; } catch (e) {}
-    apply(saved);
-    btn.addEventListener('click', function () {
-        var collapsed = !root.classList.contains('nav-collapsed');
-        apply(collapsed);
-        try { localStorage.setItem(KEY, collapsed ? 'true' : 'false'); } catch (e) {}
-    });
-})();
+    (function () {
+        var KEY = 'lecture-nav-collapsed';
+        var root = document.documentElement;
+        var nav = document.getElementById('sideNav');
+        var btn = document.getElementById('navToggle');
+        if (!nav || !btn) return;
+
+        function apply(collapsed) {
+            if (collapsed) {
+                root.classList.add('nav-collapsed');
+            } else {
+                root.classList.remove('nav-collapsed');
+            }
+            btn.textContent = collapsed ? '\u25B6' : '\u25C0';   /* ▶ / ◀ */
+            btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            btn.title = collapsed ? '展开左侧导航' : '折叠左侧导航';
+        }
+
+        var saved = false;
+        try {
+            saved = localStorage.getItem(KEY) === 'true';
+        } catch (e) {
+        }
+        apply(saved);
+        btn.addEventListener('click', function () {
+            var collapsed = !root.classList.contains('nav-collapsed');
+            apply(collapsed);
+            try {
+                localStorage.setItem(KEY, collapsed ? 'true' : 'false');
+            } catch (e) {
+            }
+        });
+    })();
 </script>
 </body>
 </html>
