@@ -391,7 +391,7 @@ def fig_deadzone():
     ax.annotate("", xy=(true_landing, 0.62), xytext=(readout, 0.62),
                 arrowprops=dict(arrowstyle="<|-|>", color="#e67e22", lw=1.3,
                                 mutation_scale=11))
-    ax.text(readout + 0.12, 0.62, "读数偏 0.36 列", ha="left", va="center",
+    ax.text(readout + 0.10, 0.95, "读数偏 0.36 列", ha="left", va="center",
             fontsize=FS_SMALL, color="#d35400")
     # 差 1 列该挪一步
     ax.annotate("", xy=(true_landing, 2.62), xytext=(paddle_col, 2.62),
@@ -413,7 +413,7 @@ def fig_deadzone():
         s.set_visible(False)
 
     fig.text(0.5, 0.235,
-             "0.36 列读数偏差 + 0.75 列死区半宽 = 1.11 列，已经超过 1 列",
+             "挡板到真实落点差 1 列，读数又偏了 0.36 列：1 − 0.36 = 0.64 列 < 死区半宽 0.75 列",
              ha="center", va="center", fontsize=FS + 0.5, color="#a93226")
     fig.text(0.5, 0.185,
              "所以读数 %.2f 落在死区里，挡板判定「不值得动」——本该挪的那 1 列被死区吃掉，球落在第 %d 列，掉球。"
