@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <!--
 ================================================================================
   通用演示讲演 HTML 模板 (Generic Slide Deck Template)
@@ -1450,29 +1450,24 @@
 <div class="slide" id="s6">
     <h3><b>3.1</b>　给LLM模型什么提示？<span class="q"></span></h3>
     <div class="info-grid">
-        <div class="info-card"><b>① 任务定位</b>补全 w128 缺的三处构造（相位例外、方向墙修正、回弹族接线），看 128 单元能否超过
-            96 单元的 287.894
+        <div class="info-card"><b>① 任务定位</b>按给定的神经网络骨架，在权重空间里直接编写权重，使网络具备目标行为，全程不经过训练、不经过梯度。
         </div>
-        <div class="info-card"><b>② 诊断起点</b>w128 只有 58.593，三条原因都是构造缺失不是容量：缺相位例外 −183.445、缺方向墙修正
-            −214.900、回弹族建了没接进输出层
+        <div class="info-card"><b>② 诊断起点</b>给一份带缺陷的既有权重作起点：先定位「哪里不对」再动手改，不是从零写。
         </div>
-        <div class="info-card"><b>③ 网络与输入</b>600→128→128→6，94,214 参数</div>
-        <div class="info-card"><b>④ 评测口径</b>50 次前向 × 每次 200 局，seed 1000+k，sticky 0.1，上限 10,000
-            步，噪声带按当轮分数现场估计
+        <div class="info-card"><b>③ 网络与输入</b>给出网络的层结构与输入编码方式，即游戏状态怎么变成网络输入。
         </div>
-        <div class="info-card"><b>⑤ 逐轮记录</b>六项 before / after / noise_band / diagnosis / change /
-            separable，另加第八项触顶统计
+        <div class="info-card"><b>④ 评测口径</b>规定每轮评测用多少局、采样与随机动作怎么设，并要求按当轮分数水平现场估计噪声带。
         </div>
-        <div class="info-card"><b>⑥ 自证四项</b>落点 R² &gt; 0.5、回弹 R² &gt; 0.4、w3 回弹 L1 &gt; 0、一致率 &gt; 0.9
+        <div class="info-card"><b>⑤ 逐轮记录</b>规定每轮必须留档的记录项与判据：改动前后的读数、噪声带、诊断、改动内容、是否可分，另加对局触顶统计。
         </div>
-        <div class="info-card"><b>⑦ 单元分配建议</b>下降相 40 + 挡板 9 + 方向 2 + 相位 1 + 上升相 24 + 回弹 12 + 判别 9
-            + 常数 1
+        <div class="info-card"><b>⑥ 自证要求</b>要求模型自证中间表示确实编码了目标物理量，用相关性阈值与合成状态一致率作为门槛。
         </div>
-        <div class="info-card"><b>⑧ 硬纪律</b>不训练不梯度不搜索、不改既有 npz 与 encode6.py、前向 ≤ 50 次留痕、没超过
-            287.894 如实报
+        <div class="info-card"><b>⑦ 单元分配</b>按功能给出一份单元分配建议，并为稳定化预留余量。
+        </div>
+        <div class="info-card"><b>⑧ 硬纪律</b>禁止训练、梯度与随机搜索；前向预算严格受限且逐次留痕；未达到目标须如实报告。
         </div>
     </div>
-    <div class="lead-in">八条逐字取自该会话的初始任务书（results\w128b_initial_task.md 原文）。</div>
+    <div class="lead-in">以上八条是对该会话初始任务书的抽象概括：只保留信息类别与约束性质，不回显具体的网络尺寸、局数、阈值与文件名。</div>
 </div>
 
 <div class="slide">
