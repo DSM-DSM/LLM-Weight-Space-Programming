@@ -1448,8 +1448,7 @@
 </div>
 
 <div class="slide" id="s5b">
-    <h3><b>2.3</b>　作为对照的 PPO 是怎么训的<span class="q">拿什么标准来量「LLM 直接写权重」到底算不算好？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>比对的强化学习基线是本项目<strong>自己训的 PPO</strong>，两套环境（MinAtar 侧与 Atari 侧）<strong>共用同一组超参数</strong>；唯一的差别是训练预算按「帧」折算的方式不同，折下来两侧都是 <strong>1 亿帧</strong>。</div>
+    <h3><b>2.3</b> PPO训练对比基线超参数</h3>
     <table>
         <tr>
             <th>超参数</th>
@@ -1518,9 +1517,9 @@
         </tr>
     </table>
     <ul class="pts">
-        <li>两套环境的超参数<strong>逐项相同</strong>，所以 MinAtar 与 Atari 的 PPO 读数之间可比；差别只在「一帧怎么算」——MinAtar 每个动作推进 1 帧，Atari 每个动作推进 4 帧（frameskip = 4）。</li>
-        <li>这套 PPO <strong>不是博客里那两条 15.8 / 25.3</strong>，是本项目自己训练的：硬件与随机种子都不同，与博客数字只能读作「同一量级」，不能逐点比较。</li>
-        <li>每档宽度训 3 个随机种子、取评测最好者，是刻意<strong>把有利条件给到基线</strong>：这样 LLM 直写赢下来的分，才不含「基线没训好」的成分。</li>
+        <li>两套环境的超参数<strong>逐项相同</strong>，每档宽度训 3 个随机种子、取评测最好者</li>
+        <li>MinAtar 每个动作推进 1 帧，Atari 每个动作推进 4 帧（frameskip = 4）。
+        </li?
     </ul>
 </div>
 
@@ -1587,7 +1586,10 @@
                 <li><strong>它看到：</strong>第 0 轮跑 200 局只拿到 <strong>11.940</strong> 分，200
                     局<strong>全部掉球</strong>。
                 </li>
-                <li>掉球集中得反常：其中 <strong>176 球（88%）</strong> 从画面最左边那一列（第 0 列）漏掉，另有 <strong>16 球（8%）</strong> 从最右边那一列（第 9 列）漏掉——<strong>两侧合计 96%</strong>，中间八列加起来只有 8 球；两头都是球贴墙掉头的那几帧（后面图 3-4 讲的就是这件事）。</li>
+                <li>掉球集中得反常：其中 <strong>176 球（88%）</strong> 从画面最左边那一列（第 0 列）漏掉，另有 <strong>16
+                    球（8%）</strong> 从最右边那一列（第 9 列）漏掉——<strong>两侧合计 96%</strong>，中间八列加起来只有 8
+                    球；两头都是球贴墙掉头的那几帧（后面图 3-4 讲的就是这件事）。
+                </li>
                 <li><strong>看左图：</strong>红色标注指出的就是第 0 列——画面最左边那一列；球落在这一列、挡板又不在这一列上，就是从最左边漏掉（挡板只有站到第
                     0 列才接得住）。
                 </li>
@@ -1617,21 +1619,16 @@
         </div>
     </div>
     <ul class="pts">
-        <li><strong>它怎么判断：</strong>94.5% 的掉球都是「挡板差 1 列没挪」。<strong>看左图：</strong>落点读数 = 球现在第几列
-            + 还要飞几帧（撞墙要先折返），图上这一帧在第 1 列、飞 3 帧（撞左墙折返 1 次）= 落点第 1 列，而挡板在第 0 列——差 1 列、该往右挪，比的就是这两个数。
-        </li>
-        <li>它在球撞左墙掉头那几帧（折返帧）上的列读偏了 <strong>+0.36</strong>。<strong>看右图：</strong>读数 0.64 列、真实落点第
-            1 列，偏的就是这 0.36；而挡板在第 0 列，「误差小于 0.75 列就不动」的死区半宽正好 0.75 列——1 − 0.36 = 0.64 &lt; 0.75，
-            读数落在死区里，本该做的那 1 列修正被整块吃掉。
-        </li>
-        <li><strong>它改了什么：</strong>合取尺度 1.0 → 6.0、选通 40 → 150；同一批折返帧上的读数偏差降到
-            <strong>0.00</strong> 列，读数 <strong>11.940 → 325.935</strong>。
-        </li>
+        <li><strong>它怎么判断：</strong>94.5% 的掉球都是「挡板差 1 列没挪」——差得不多，但就差这一步。</li>
+        <li><strong>看左图：</strong>落点读数 = 球现在第几列 + 还要飞几帧（撞墙要先折返）。图上这一帧在第 1 列、飞 3 帧（撞左墙折返 1 次）= 落点第 1 列，而挡板在第 0 列——差 1 列，该往右挪一步。</li>
+        <li><strong>LLM 权重里的规则：</strong>它在球撞左墙掉头那几帧（折返帧）上的列读偏了 <strong>+0.36</strong>。<strong>看右图：</strong>读数 0.64 列、真实落点第 1 列，偏的就是这 0.36。</li>
+        <li>挡板在第 0 列，而权重里写死的规则是<strong>误差小于 0.75 列就不动</strong>：1 − 0.36 = <strong>0.64 &lt; 0.75</strong>，读数落进死区，挡板不往右移，球从第 1 列漏掉。</li>
+        <li><strong>LLM 改了什么：</strong>合取尺度 1.0 → 6.0、选通 40 → 150；同一批折返帧上的读数偏差降到 <strong>0.00</strong> 列，读数 <strong>11.940 → 325.935</strong>。</li>
     </ul>
 </div>
 
 <div class="slide" data-secsub="3" id="s9a2c">
-    <h3><b>3.3-3</b>　后续轮次：LLM如何试错找到解决方案？<span class="q">既然只差一列，为什么补 0.25 反而崩了？后来又怎么证明每一项构造都在扛分？</span>
+    <h3><b>3.3-3</b>　后续轮次：LLM如何试错找到解决方案？
     </h3>
     <div class="fig-text-row">
         <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_minatar_wall.png" target="_blank"
