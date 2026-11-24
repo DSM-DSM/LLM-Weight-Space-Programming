@@ -1447,6 +1447,83 @@
     </table>
 </div>
 
+<div class="slide" id="s5b">
+    <h3><b>2.3</b>　作为对照的 PPO 是怎么训的<span class="q">拿什么标准来量「LLM 直接写权重」到底算不算好？</span></h3>
+    <div class="key-box"><strong>核心信息：</strong>比对的强化学习基线是本项目<strong>自己训的 PPO</strong>，两套环境（MinAtar 侧与 Atari 侧）<strong>共用同一组超参数</strong>；唯一的差别是训练预算按「帧」折算的方式不同，折下来两侧都是 <strong>1 亿帧</strong>。</div>
+    <table>
+        <tr>
+            <th>超参数</th>
+            <th>取值</th>
+            <th>说明</th>
+        </tr>
+        <tr>
+            <td>折扣因子 γ</td>
+            <td>0.99</td>
+            <td>看多远未来回报</td>
+        </tr>
+        <tr>
+            <td>GAE λ</td>
+            <td>0.95</td>
+            <td>优势估计的偏差—方差折中</td>
+        </tr>
+        <tr>
+            <td>策略裁剪 clip</td>
+            <td>0.2</td>
+            <td>每轮策略最多改这么多比例</td>
+        </tr>
+        <tr>
+            <td>熵系数</td>
+            <td>0.01</td>
+            <td>鼓励探索</td>
+        </tr>
+        <tr>
+            <td>值函数系数</td>
+            <td>0.5</td>
+            <td>价值损失在总损失里的权重</td>
+        </tr>
+        <tr>
+            <td>学习率</td>
+            <td>2.5e-4</td>
+            <td>全程恒定</td>
+        </tr>
+        <tr>
+            <td>rollout 长度 × minibatch</td>
+            <td>2,048 × 256</td>
+            <td>每轮采样 2,048 步，分 8 个小批</td>
+        </tr>
+        <tr>
+            <td>每轮训练 epoch</td>
+            <td>4</td>
+            <td>同一批数据反复用 4 遍</td>
+        </tr>
+        <tr>
+            <td>sticky 动作概率</td>
+            <td>0.1</td>
+            <td>与评测口径一致</td>
+        </tr>
+        <tr>
+            <td>单局步数上限</td>
+            <td>10,000</td>
+            <td>与评测口径一致</td>
+        </tr>
+        <tr class="row-pos">
+            <td>训练预算</td>
+            <td>MinAtar 1 亿步 / Atari 25M agent 步</td>
+            <td>Atari frameskip = 4，25M × 4 = <strong>1 亿 ALE 帧</strong>，两侧同帧数</td>
+        </tr>
+        <tr>
+            <td>每档训练种子</td>
+            <td>3 个</td>
+            <td>取评测最好者上报，不给基线留「运气差」的借口</td>
+        </tr>
+    </table>
+    <ul class="pts">
+        <li>两套环境的超参数<strong>逐项相同</strong>，所以 MinAtar 与 Atari 的 PPO 读数之间可比；差别只在「一帧怎么算」——MinAtar 每个动作推进 1 帧，Atari 每个动作推进 4 帧（frameskip = 4）。</li>
+        <li>这套 PPO <strong>不是博客里那两条 15.8 / 25.3</strong>，是本项目自己训练的：硬件与随机种子都不同，与博客数字只能读作「同一量级」，不能逐点比较。</li>
+        <li>每档宽度训 3 个随机种子、取评测最好者，是刻意<strong>把有利条件给到基线</strong>：这样 LLM 直写赢下来的分，才不含「基线没训好」的成分。</li>
+    </ul>
+</div>
+
 <!-- ==================== 叁 ==================== -->
 <div class="act-header" data-act="III">
     <h2><b>3</b> <span class="no" data-decor="07">叁</span>实例：50 轮前向如何一步步改好权重</h2>
