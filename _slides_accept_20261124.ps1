@@ -1,12 +1,16 @@
-﻿# 演示页第四轮改动（第三章术语大众化 + 第四章重排）· 独立验收脚本
-# 2026-11-24 演示日当天 · 对应工单 972e4b741b1e282026a3c4205c69b808 的 ACCEPTANCE COMMANDS 十五条
+﻿# 演示页第七轮改动（第四章精简 + 图 6 重绘）· 独立验收脚本
+# 2026-11-24 演示日当天 · 对应本工单 ACCEPTANCE COMMANDS 的十三条命令
 #
-# 本脚本逐条落成工单那十五条命令（判定表达式与工单一致），全部 exit 0 才算通过；
-# 上一轮（第二轮 w128b 主角版）的十三条已并入 git 历史，本文件按工单要求就地更新为本轮十五条。
+# 本脚本逐条落成工单那十三条命令（判定表达式与工单一致），全部 exit 0 才算通过；
+# 上一轮（第四轮：第三章术语大众化 + 第四章重排）的十五条已并入 git 历史，
+# 本文件按工单要求就地更新为本轮十三条。
 #
 # 用法（任意目录均可，脚本内全部绝对路径）：
 #   pwsh -NoProfile -File D:\LLM-Weight-Space-Programming\_slides_accept_20261124.ps1
-# 结果：十五条逐条打印 PASS/FAIL，汇总后 exit 0 / exit 1。
+# 结果：十三条逐条打印 PASS/FAIL，汇总后 exit 0 / exit 1。
+#
+# 注意：第 9 条与第 11 条会各重跑一次生成器/绘图脚本（用来验证字节级幂等），
+# 那两次重跑必须不改动任何文件，否则第 13 条的「工作区干净」会失败。
 
 $ErrorActionPreference = 'Continue'
 
@@ -15,7 +19,9 @@ $Html = 'D:\LLM-Weight-Space-Programming\breakout-minatar\slides\SLIDES_weight_s
 $Slides = 'D:\LLM-Weight-Space-Programming\breakout-minatar\slides'
 $Figs = 'D:\LLM-Weight-Space-Programming\breakout-minatar\figs'
 $Build = 'D:\LLM-Weight-Space-Programming\breakout-minatar\code\build_slides.py'
-$Illus = 'D:\LLM-Weight-Space-Programming\breakout-minatar\code\make_minatar_illustrations.py'
+$FigScript = 'D:\LLM-Weight-Space-Programming\breakout-minatar\code\make_fig_gauss_surgery.py'
+$FigPng = 'D:\LLM-Weight-Space-Programming\breakout-minatar\figs\fig_gauss_surgery.png'
+$Csv = 'D:\LLM-Weight-Space-Programming\gaussian-contamination\results\results.csv'
 $Py = 'D:\Anaconda\python.exe'
 
 $script:fail = 0
@@ -38,94 +44,93 @@ if (-not (Test-Path $Html)) {
     exit 1
 }
 
-# ---------- 1. 3.3 的标题是「关键几轮：模型在想什么」（A1 换序） ----------
-$line = (Select-String -Path $Html -Pattern '<b>3\.3</b>').Line
-Report 1 '3.3 = 关键几轮：模型在想什么' ($line -match '模型在想什么') ("命中行：$line")
+# ---------- 1. 4.2「Atari 结果」整节已删（标题零命中；4.1 的完整表格不受影响） ----------
+$n = Hits '<b>4\.2</b>　Atari 结果'
+Report 1 '4.2「Atari 结果」标题零命中' ($n -eq 0) ("命中 $n 处")
 
-# ---------- 2. 3.4 的标题是「写出来的权重真的会打球」（A1 换序） ----------
-$line = (Select-String -Path $Html -Pattern '<b>3\.4</b>').Line
-Report 2 '3.4 = 写出来的权重真的会打球' ($line -match '会打球') ("命中行：$line")
+# ---------- 2. 报告信息已移到 <footer> 之前（封面区） ----------
+$c = Get-Content $Html -Raw
+$i = $c.IndexOf('报告时间')
+$f = $c.IndexOf('<footer>')
+Report 2 '「报告时间」出现在 <footer> 之前' (($i -gt 0) -and ($f -gt 0) -and ($i -lt $f)) `
+    ("报告时间@$i / <footer>@$f")
 
-# ---------- 3. A2：来源说明整句已删（全篇不得残留） ----------
-$n = Hits '不是事后给模型补的内心独白'
-Report 3 '「不是事后给模型补的内心独白」零命中' ($n -eq 0) ("命中 $n 处")
+# ---------- 3. 1.1 末尾的原始博客链接（URL 逐字） ----------
+$n = Hits 'https://rikiyat\.github\.io/blog/weight-space-programming/'
+Report 3 '原始博客链接 URL 逐字命中 ≥1' ($n -ge 1) ("命中 $n 处")
 
-# ---------- 4. A4：四张 MinAtar 讲解图已落盘 ----------
-$paths = @(
-    (Join-Path $Figs 'fig_minatar_grid.png'),
-    (Join-Path $Figs 'fig_minatar_wall.png'),
-    (Join-Path $Figs 'fig_minatar_landing.png'),
-    (Join-Path $Figs 'fig_minatar_deadzone.png')
-)
-$missing = @($paths | Where-Object { -not (Test-Path $_) })
-Report 4 '四张讲解图 PNG 均已落盘' ($missing.Count -eq 0) ($missing -join ' ; ')
+# ---------- 4. 图 6 换成新图的 PNG，且页面已引用 ----------
+$ok = (Test-Path $FigPng) -and ((Hits 'fig_gauss_surgery\.png') -ge 1)
+Report 4 'fig_gauss_surgery.png 落盘且被页面引用' $ok `
+    ("PNG 存在 $(Test-Path $FigPng)；页面命中 $(Hits 'fig_gauss_surgery\.png') 处")
 
-# ---------- 5. A4：四张图都被页面引用 ----------
-$n = Hits 'fig_minatar_grid\.png|fig_minatar_wall\.png|fig_minatar_landing\.png|fig_minatar_deadzone\.png'
-Report 5 '页面引用四张讲解图（≥4 行）' ($n -ge 4) ("命中 $n 行")
+# ---------- 5. 4.1 表格删「展开」列、增「数据集」列 ----------
+$noExpand = Hits '>展开<'
+$hasDs = Hits '>数据集<'
+Report 5 '表格无「展开」列且已有「数据集」列' (($noExpand -eq 0) -and ($hasDs -ge 1)) `
+    ("折叠列 $noExpand 处（须 0）；数据集列 $hasDs 处")
 
-# ---------- 6. A3：游戏语言术语已写进页面 ----------
-$a = Hits '最左边'
-$b = Hits '撞墙'
-Report 6 '术语改写到位（最左边 / 撞墙）' (($a -ge 1) -and ($b -ge 1)) ("最左边 $a 处，撞墙 $b 处")
+# ---------- 6. 「难度递增」那条要点已删 ----------
+$n = Hits '难度递增：参数从三百多个'
+Report 6 '「难度递增」要点零命中' ($n -eq 0) ("命中 $n 处")
 
-# ---------- 7. B2：4.5「复现入口」整节已删（全篇不得残留） ----------
-$n = Hits '复现入口'
-Report 7 '「复现入口」零命中' ($n -eq 0) ("命中 $n 处")
+# ---------- 7. 「三行怎么读」那段已删 ----------
+$n = Hits '三行怎么读'
+Report 7 '「三行怎么读」零命中' ($n -eq 0) ("命中 $n 处")
 
-# ---------- 8. B5：4.8「AI 使用声明」整节已删 ----------
-$n = Hits 'AI 使用声明'
-Report 8 '「AI 使用声明」零命中' ($n -eq 0) ("命中 $n 处")
+# ---------- 8. 节号顺延：4.3 消失、4.2 变「工具与局限」、3.5 仍在 ----------
+$n43 = Hits '<b>4\.3</b>'
+$n42 = Hits '<b>4\.2</b>　工具与局限'
+$n35 = Hits '<b>3\.5</b>'
+Report 8 '4.3 清零 / 4.2 = 工具与局限 / 3.5 仍各 1 处' `
+    (($n43 -eq 0) -and ($n42 -eq 1) -and ($n35 -eq 1)) `
+    ("4.3=$n43（须 0），4.2 工具与局限=$n42（须 1），3.5=$n35（须 1）")
 
-# ---------- 9. B3：4.2 / 4.3 两节标题已删 ----------
-$n = Hits '结果：一次成功，两次失败|三张图看清三次诊断'
-Report 9 '原 4.2 / 4.3 标题零命中' ($n -eq 0) ("命中 $n 处")
+# ---------- 9. 重绘脚本重跑后 PNG 字节不变（幂等；脚本内含重训复现自检） ----------
+$m1 = (Get-FileHash $FigPng -Algorithm MD5).Hash
+& $Py $FigScript | Out-Host
+$c9 = $LASTEXITCODE
+$m2 = (Get-FileHash $FigPng -Algorithm MD5).Hash
+Report 9 'make_fig_gauss_surgery.py 重跑后 PNG md5 不变' (($m1 -eq $m2) -and ($c9 -eq 0)) `
+    ("md5 前 $m1 / 后 $m2，绘图脚本退出码 $c9")
 
-# ---------- 10. B3/B4：4.1 的四个原生下拉框 ----------
-$n = Hits '<details'
-Report 10 '4.1 下拉框 ≥4（三个案例 + Atari 完整表）' ($n -ge 4) ("命中 $n 行")
+# ---------- 10. results.csv 里 ρ=0.30 / seed=43 的四臂读数与工单给定值一致 ----------
+$code = "import csv,sys; p=r'$Csv'; rows=list(csv.DictReader(open(p,encoding='utf-8'))); " +
+        "sel=[r for r in rows if r['rho']=='0.30' and r['seed']=='43' and r['arm'] in ('A0','A1','A5','A10')]; " +
+        "d={r['arm']:r for r in sel}; " +
+        "ok = abs(float(d['A0']['acc_hard'])-0.8845)<1e-4 and abs(float(d['A0']['dog_fp'])-0.4600)<1e-4 and " +
+        "abs(float(d['A1']['acc_hard'])-0.7500)<1e-4 and abs(float(d['A1']['dog_fp'])-0.9920)<1e-4 and " +
+        "abs(float(d['A5']['acc_hard'])-0.7970)<1e-4 and abs(float(d['A5']['dog_fp'])-0.8080)<1e-4; " +
+        "print('A0 %.4f/%.4f A1 %.4f/%.4f A5 %.4f/%.4f A10 %.4f/%.4f' % (float(d['A0']['acc_hard']),float(d['A0']['dog_fp']),float(d['A1']['acc_hard']),float(d['A1']['dog_fp']),float(d['A5']['acc_hard']),float(d['A5']['dog_fp']),float(d['A10']['acc_hard']),float(d['A10']['dog_fp']))); sys.exit(0 if ok else 1)"
+& $Py -c $code | Out-Host
+$c10 = $LASTEXITCODE
+Report 10 'results.csv 四臂读数与工单给定值逐项一致' ($c10 -eq 0) ("核对脚本退出码 $c10")
 
-# ---------- 11. B1：PPO 四行关键读数在页面上 ----------
-$bad = @()
-foreach ($k in @('54\.3400', '44\.2630', '49\.3220', '47\.0160')) {
-    if ((Hits $k) -lt 1) { $bad += "$k=0" }
-}
-Report 11 'PPO 读数齐全（54.3400 / 44.2630 / 49.3220 / 47.0160）' ($bad.Count -eq 0) ($bad -join '，')
-
-# ---------- 12. B6：第四章只剩 4.1–4.3 ----------
-$n41 = Hits '<b>4\.1</b>'
-$gone = @()
-foreach ($k in @('4\.4', '4\.5', '4\.6', '4\.7', '4\.8')) {
-    $c = Hits "<b>$k</b>"
-    if ($c -ne 0) { $gone += "$k=$c" }
-}
-Report 12 '第四章 4.1 在、4.4–4.8 全部清零' (($n41 -ge 1) -and ($gone.Count -eq 0)) ("4.1=$n41；残留：$($gone -join ' ')")
-
-# ---------- 13. 生成器重跑后 HTML 字节不变（生成式 + 幂等） ----------
+# ---------- 11. 生成器重跑后 HTML 字节不变（生成式 + 幂等，走 build_slides.py） ----------
 $m1 = (Get-FileHash $Html -Algorithm MD5).Hash
 Push-Location $Slides
 & $Py $Build | Out-Host
-$c13 = $LASTEXITCODE
+$c11 = $LASTEXITCODE
 Pop-Location
 $m2 = (Get-FileHash $Html -Algorithm MD5).Hash
-Report 13 'build_slides.py 重跑后 HTML md5 不变' (($m1 -eq $m2) -and ($c13 -eq 0)) `
-    ("md5 前 $m1 / 后 $m2，生成器退出码 $c13")
+Report 11 'build_slides.py 重跑后 HTML md5 不变' (($m1 -eq $m2) -and ($c11 -eq 0)) `
+    ("md5 前 $m1 / 后 $m2，生成器退出码 $c11")
 
-# ---------- 14. 讲解图脚本重跑后 PNG 字节不变（幂等） ----------
-$p1 = (Get-FileHash (Join-Path $Figs 'fig_minatar_grid.png') -Algorithm MD5).Hash
-& $Py $Illus | Out-Host
-$c14 = $LASTEXITCODE
-$p2 = (Get-FileHash (Join-Path $Figs 'fig_minatar_grid.png') -Algorithm MD5).Hash
-Report 14 'make_minatar_illustrations.py 重跑后 PNG md5 不变' (($p1 -eq $p2) -and ($c14 -eq 0)) `
-    ("md5 前 $p1 / 后 $p2，绘图脚本退出码 $c14")
+# ---------- 12. Atari 数据没丢：4.1 的完整表格 + 口径说明 + 四个下拉框都还在 ----------
+$a = Hits '54\.3400'
+$b = Hits 'A\+ 解析构造'
+$d = Hits '<details'
+Report 12 'Atari 数据留存（54.3400 / A+ 解析构造 / details ≥4）' `
+    (($a -ge 1) -and ($b -ge 1) -and ($d -ge 4)) `
+    ("54.3400=$a 处，A+ 解析构造=$b 处，<details>=$d 处")
 
-# ---------- 15. 工作区干净（改动已按显式路径提交） ----------
+# ---------- 13. 工作区干净（改动已按显式路径提交） ----------
 $dirty = @(git -C $Repo status --porcelain)
-Report 15 'git 工作区干净（无未提交改动）' ($dirty.Count -eq 0) ($dirty -join ' | ')
+Report 13 'git 工作区干净（无未提交改动）' ($dirty.Count -eq 0) ($dirty -join ' | ')
 
 Write-Host ''
 if ($script:fail -eq 0) {
-    Write-Host '十五条验收全部通过（exit 0）。'
+    Write-Host '十三条验收全部通过（exit 0）。'
     exit 0
 }
 Write-Host ("验收失败 {0} 条（exit 1）。" -f $script:fail)

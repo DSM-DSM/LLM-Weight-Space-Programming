@@ -96,6 +96,16 @@ head_part = head_part.replace(
     /* 章节号：只把数字部分（<b>）加粗到 800，标题文字仍是标题自身字重 */
     h2 b, h3 b { font-weight: 800; }
 
+    /* 2026-11-24 第七轮：报告时间 / 主讲 / 学号 一行三段，从页脚移到封面（紧跟标题下方的日期行）。
+       封面是深蓝渐变 + 白字，所以这里只调字号/不透明度，让它落在封面的字号体系里。 */
+    header .cover-report {
+        font-size: 0.92em;
+        opacity: 0.92;
+        margin-top: 10px;
+        letter-spacing: 0.02em;
+    }
+    header .cover-report strong { font-weight: 700; }
+
     /* ===== 左侧导航折叠（纯外观，不改模板生成目录的那段 JS） =====
        展开：按钮在导航右上角「◀」。折叠：导航左移 180px，留 28px 竖条，
        按钮变满高一竖条「▶」，点它展开；状态存 localStorage 的
@@ -279,12 +289,17 @@ FIGS = {
         "fig-tall",
         5,
     ),
-    "fig_gauss_boundary.png": (
-        "四格横排（ρ = 0.30，seed 43，边界现场重算）：①<strong>干净训练</strong>；②<strong>污染训练</strong>——"
-        "狗整团被划进「猫」（dog_fp 0.4600 → 0.9920，acc_hard 0.8845 → 0.7500）；③<strong>LLM 手术</strong>——"
-        "dog_fp 只拉回 0.8080，<strong>只补回这处伤害的 34.6%</strong>（(0.9920 − 0.8080)/(0.9920 − 0.4600)）；"
-        "④<strong>oracle</strong>——权重精确还原（‖ΔW‖ = 0.000000），边界与①重合。A5 权重未留档：③底色为实算 A1、"
-        "红虚线为实算 A0，而<strong>③面板下方横带里的 acc_hard 0.7970 / dog_fp 0.8080 才是 A5 的实测值</strong>。",
+    # 2026-11-24 第七轮：图 6 由旧的四格图 fig_gauss_boundary.png（2 行 2 列）换成 1 行 3 列的
+    # fig_gauss_surgery.png（code/make_fig_gauss_surgery.py 生成，边界用现场重训的 A0/A1 权重）。
+    # 旧 PNG 保留在 figs/ 里归档（不删），只是不再登记进本表、页面也不再引用它。
+    "fig_gauss_surgery.png": (
+        "三栏对照（ρ = 0.30，seed 43）：左格<strong>干净训练（A0，上界）</strong>、中格<strong>污染训练（A1，下界）</strong>——"
+        "同一批散点只换权重，狗的整团就被划进「猫」（dog_fp 0.4600 → 0.9920，acc_hard 0.8845 → 0.7500）；"
+        "右格是四个臂的指标对比（dog_fp 与 acc_hard 两组柱）。"
+        "左中两格的决策边界是现场用 s0_main.py 的 --no-llm 重训 A0/A1 权重后算出的，"
+        "重训得到的实测指标与 results.csv 逐项一致（容差 1e-4）；右格数值直接读自 results.csv 的 ρ=0.30 / seed=43。"
+        "<strong>A5（LLM 手术）权重未留档</strong>，因此它只出现在右格指标里（dog_fp 0.8080 / acc_hard 0.7970），"
+        "不出现在任何一格的边界图中。",
         None,
         "",
         6,
@@ -788,8 +803,9 @@ def fill_numbers(body):
 
 # ===================== 两级章节号 =====================
 # 编号方案（工单给定，改这里就等于改全文的章/节号）：
-#   章：act-header 的 h2 最前面写「1 」..「4 」，节：slide 的 h3 文字前写「1.1　」..「4.3　」。
-# 模板的侧边导航 JS 直接取 h2.innerHTML / h3.innerHTML 生成目录，所以号写进正文，导航就自动带号；
+#   章：act-header 的 h2 最前面写「1 」..「4 」，节：slide 的 h3 文字前写「1.1　」..「4.2　」。
+#   2026-11-24 第七轮删掉原 4.2「Atari 结果」整节，原 4.3「工具与局限」顺延为 4.2，全篇 13 → 12 节。
+#   模板的侧边导航 JS 直接取 h2.innerHTML / h3.innerHTML 生成目录，所以号写进正文，导航就自动带号；
 # span.no 是幕号装饰（data-decor="07"，只有主题 07 会显示），原样保留，不删不改。
 OUTLINE = [
     ("缘起：语言模型能不能直接写出权重", [
@@ -810,7 +826,6 @@ OUTLINE = [
     ]),
     ("拓展：把同一把尺子用到别的模型上", [
         "三个更贴近实际的问题",
-        "Atari 结果",
         "工具与局限",
     ]),
 ]
@@ -873,6 +888,7 @@ BODY = r"""
     <h1>基于LLM的小模型权重空间编程探索</h1>
     <div class="sub">不训练、不梯度，让语言模型直接写出能打游戏的网络权重</div>
     <div class="meta">2026 年 11 月 24 日</div>
+    <div class="cover-report"><strong>报告时间：</strong>2026 年 11 月 24 日 · <strong>主讲：</strong>俞锦越 · <strong>学号：</strong>2026001411</div>
     <div class="stamp" data-decor="09">已解密</div>
     <div class="status" data-decor="10"><span class="prompt">$</span> <span class="path">~/权重实验</span> --运行 演示</div>
     <div class="titleblock" data-decor="11">
@@ -905,6 +921,7 @@ BODY = r"""
         <li>网络很小：600 维输入、两个 32 单元隐层、6 个输出，共 20,486 个参数。</li>
     </ul>
     <div class="success-box"><strong>这就是本报告要复现的对象：</strong>不是「模型能不能写出像权重的数字」，而是「写出来的权重能不能真的把游戏打好」。</div>
+    <p class="lead-in">原始工作：Sparks of Weight-Space Programming — <a href="https://rikiyat.github.io/blog/weight-space-programming/" target="_blank" rel="noopener">https://rikiyat.github.io/blog/weight-space-programming/</a></p>
 </div>
 
 <div class="slide" id="s2">
@@ -1092,13 +1109,12 @@ BODY = r"""
     <h3>三个更贴近实际的问题<span class="q">如果只会写游戏权重，这项技术就没什么用。换成真实模型呢？</span></h3>
     <div class="key-box"><strong>核心信息：</strong>我们把同一个思路用到三个场景：<strong>训练数据被污染后能不能查出并修好</strong>、<strong>真实图像分类模型被污染后能不能修</strong>、<strong>视频生成模型坏掉后能不能诊断并修复</strong>。每一格的点开全文（读数、图、结论）都收在下面四个下拉框里。</div>
     <table>
-        <tr><th>场景</th><th>怎么弄坏的</th><th>规模</th><th>展开</th></tr>
-        <tr><td>二维数据</td><td>把一部分「狗」标成了「猫」</td><td>337 个参数</td><td>下方「二维数据 · 展开案例（图 6）」</td></tr>
-        <tr><td>真实图像</td><td>同样把一类错标成另一类</td><td>1,117 万 / 32 万</td><td>下方「真实图像 · 展开案例（图 7）」</td></tr>
-        <tr class="row-pos"><td>视频生成</td><td>把某层的缩放系数改小十倍</td><td>完整生成模型</td><td>下方「视频生成 · 展开案例（图 5 + 图 8）」</td></tr>
+        <tr><th>场景</th><th>数据集</th><th>怎么弄坏的</th><th>规模</th></tr>
+        <tr><td>二维数据</td><td>二维高斯三团（猫 / 非猫 / 狗，σ = 0.6）</td><td>把一部分「狗」标成了「猫」</td><td>337 个参数</td></tr>
+        <tr><td>真实图像</td><td>CIFAR-10（ResNet-18 / 小 CNN）＋ MNIST 数字对（0v1 / 3v8 / 6v9）</td><td>同样把一类错标成另一类</td><td>1,117 万 / 32 万</td></tr>
+        <tr class="row-pos"><td>视频生成</td><td>程序化 sprite 短剧（12 帧 64×64，验证 300 条）</td><td>把某层的缩放系数改小十倍</td><td>完整生成模型</td></tr>
     </table>
     <ul class="pts">
-        <li>难度递增：参数从三百多个到上千万，从合成数据到真实图像再到视频。</li>
         <li>每个场景都设了<strong>三条对照线</strong>：什么都不做、随机改、以及「知道正确答案能到多好」。中间那条最关键——它排除「改了就有用」的错觉。</li>
     </ul>
     <details class="case-fold">
@@ -1106,7 +1122,7 @@ BODY = r"""
         <div class="fold-body">
             <p>污染现场：狗整团被划进「猫」，dog_fp 0.4600 → 0.9920，acc_hard 0.8845 → 0.7500。模型做的手术把 dog_fp 只拉回 <strong>0.8080</strong>（A5 实测），只补回这处伤害的 <strong>34.6%</strong>（(0.9920 − 0.8080)/(0.9920 − 0.4600)）。</p>
             <p>怎么读：模型确实找对了症状方向，压掉了一条响应；但它改的方向与真正需要减掉的方向<strong>几乎不相关</strong>，而且有一次用力过猛，直接把模型打坏（acc_hard 掉到 0.7500）。</p>
-            <!--FIG:fig_gauss_boundary.png-->
+            <!--FIG:fig_gauss_surgery.png-->
         </div>
     </details>
     <details class="case-fold">
@@ -1129,7 +1145,7 @@ BODY = r"""
     <details class="case-fold">
         <summary>Atari 完整表格 · 展开</summary>
         <div class="fold-body">
-            <p>同一套口径下的完整 Atari 读数（含 PPO 同编码器对照）。后面「Atari 结果」那一节用的就是这张表的同源数据，这里给全表便于现场逐格对。</p>
+            <p>同一套口径下的完整 Atari 读数（含 PPO 同编码器对照），给全表便于现场逐格对。</p>
             <table>
                 <tr><th>策略</th><th>sticky 0.10（{PPO_EP} 局）</th><th>sticky 0.25（{PPO_EP} 局）</th><th>说明</th></tr>
                 <tr><td>随机基线</td><td>{RAND010}</td><td>{RAND025}</td><td>动作均匀采样</td></tr>
@@ -1143,42 +1159,6 @@ BODY = r"""
             <p>PPO 口径：同编码器同网络尺寸（600 维语义状态 + 600→128→128→4，主干+策略头 93,956 参数，值头另计），<strong>不是文献里像素 CNN 的 Atari 口径</strong>，不能与文献 DQN / PPO 直接比；每档 best-of-3 取最优；1,000 局 = 5 seed × 200；25M agent 步 = 1 亿 ALE 帧。</p>
         </div>
     </details>
-    <div class="warn-box"><strong>三行怎么读：</strong>成功那次是因为<strong>损坏的方式是一个可读的标量</strong>——某层缩放系数变小了，把量级调回来就行。失败那两次需要的是一次方向性的权重手术，而模型给不出正确的方向。</div>
-</div>
-
-<div class="slide" id="s12atari">
-    <h3>Atari 结果<span class="q">同口径的 PPO、人设计的解析造与模型从零迭代，放在同一把尺子上各值多少分？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>三种做法被放到同一张表上：<strong>不提供任何解析构造、让模型从零迭代 50 轮</strong>只到 <strong>{B1_MEAN010}</strong>；<strong>人设计的解析构造</strong>是 <strong>{AIM_ANCHOR010}</strong>；同样 1 亿帧预算的 <strong>PPO 基线</strong>是 <strong>{PPO_BEST010}</strong>——仍低于 LLM 直写 A+，但在粘滞更重的 sticky 0.25 下反超到 <strong>{PPO_BEST025}</strong>。</div>
-    <table>
-        <tr><th>策略</th><th>sticky 0.10（{B1_EPISODES} 局）</th><th>sticky 0.25（{B1_EPISODES} 局）</th><th>说明</th></tr>
-        <tr><td>随机基线</td><td>{RAND010}</td><td>{RAND025}</td><td>动作均匀采样，同口径 {B1_EPISODES} 局</td></tr>
-        <tr class="row-pos"><td><strong>B1 从零</strong>（无解析构造，50 轮）</td><td><strong>{B1_MEAN010}</strong></td><td>{B1_MEAN025}</td><td>模型自己发现「跟列 + 1 步延迟补偿」；1,000 局标准差 {B1_STD010}，95% 置信区间 {B1_CI010}</td></tr>
-        <tr><td>A+ 解析构造（人设计）</td><td>{AIM_ANCHOR010}</td><td>{AIM_ANCHOR025}</td><td>LLM 直写的上限，瞄准实验的防守锚点</td></tr>
-        <tr class="row-pos"><td><strong>PPO 1 亿帧</strong>（best-of-3 = seed 2）</td><td><strong>{PPO_BEST010}</strong></td><td><strong>{PPO_BEST025}</strong></td><td>同编码器同网络尺寸 600→128→128→4；主干+策略头 <strong>93,956</strong> 参数；25M agent 步 = 1 亿 ALE 帧；含评测总墙钟约 12.1 小时（训练 10.93 / 10.88 / 10.85）</td></tr>
-    </table>
-    <table>
-        <tr><th>PPO 训练 seed（sticky 0.10）</th><th>1,000 局均值</th><th>训练墙钟</th><th>怎么读</th></tr>
-        <tr><td>seed 0</td><td>{PPO_S0}</td><td>10.93 小时</td><td rowspan="3">每档 best-of-3 取最优；三个 seed 都过 47 分，最优是 seed 2 的 {PPO_BEST010}</td></tr>
-        <tr><td>seed 1</td><td>{PPO_S1}</td><td>10.88 小时</td></tr>
-        <tr class="row-pos"><td><strong>seed 2（best）</strong></td><td><strong>{PPO_S2}</strong></td><td>10.85 小时</td></tr>
-    </table>
-    <div class="warn-box"><strong>PPO 口径（必须与文献分开读）：</strong>本表 PPO 用<strong>同编码器、同网络尺寸</strong>的对照——600 维语义状态 + 600→128→128→4，主干+策略头 93,956 参数（值头 129 另计，不导出），<strong>不是文献里像素 CNN 的 Atari 口径</strong>，不能与文献的 DQN / PPO 数字直接比；每档 3 个训练 seed 取最优（best-of-3），1,000 局 = 5 seed × 200 局；25M agent 步 = 1 亿 ALE 帧，与 MinAtar 侧 1 亿步同预算。</div>
-    <ul class="pts">
-        <li>算式一（B1 对随机基线）：{B1_MEAN010} ÷ {RAND010} = <strong>{RATIO_RAND} 倍</strong>。</li>
-        <li>算式二（B1 对 A+ 防守）：{B1_MEAN010} ÷ {AIM_ANCHOR010} = <strong>{RATIO_AIM}</strong>——从零迭代 50 轮，只走到人设计构造的四成。</li>
-        <li>算式三（PPO 对 LLM 直写 A+，sticky 0.10）：{PPO_BEST010} − {AIM_ANCHOR010} = <strong>{PPO_D010}</strong>，PPO 仍低一档；算式四（同一对照，sticky 0.25）：{PPO_BEST025} − {AIM_ANCHOR025} = <strong>+{PPO_D025}</strong>，PPO 反超。</li>
-        <li>算式五（PPO 对随机基线）：{PPO_BEST010} − {RAND010} = <strong>{PPO_DRAND}</strong>。</li>
-        <li>B1 自己找到的三处真实增益：修发球 <strong>+3.7</strong>（第 1→2 轮 21.25→24.90）、0.05·vx 的 1 步延迟补偿 <strong>+4.0</strong>（第 2→6 轮）、列差单元做硬 <strong>+5.7</strong>（第 6→13 轮 28.85→34.55）。</li>
-        <li>但它同时「极度脆」：球列单元斜率 0.178 / 0.22 / 0.26 / 0.30 分别给出 9.95 / 28.85 / 10.95 / 8.85 分，参数偏 20–30% 就掉掉三分之二的分数。</li>
-    </ul>
-    <table>
-        <tr><th>瞄准实验（在 A+ 防守上加偏心瞄准）</th><th>实测</th><th>怎么读</th></tr>
-        <tr><td>前向调优轮次</td><td><strong>{AIM_ROUNDS} 轮 {AIM_ACCEPTED} 接受</strong></td><td>每轮都越不过噪声带，最终权重仍是「瞄准关」的构造</td></tr>
-        <tr><td>终评 sticky 0.10</td><td>{AIM_ANCHOR010}，与锚点差 {AIM_D010}</td><td>噪声带 ±{AIM_BAND010}，差值不显著，没有突破 {AIM_ANCHOR010}</td></tr>
-        <tr><td>为什么推不动</td><td>1 列 = 14.4 px &gt; 挡板半宽 8 px</td><td>容差一半的 |δ| ≤ 0.3 列，在 10 列编码器上不可实现</td></tr>
-    </table>
-    <div class="success-box"><strong>一句话结论：</strong>同样 1 亿帧预算，PPO <strong>{PPO_BEST010}</strong> 仍低于 LLM 直写 A+ 的 <strong>{AIM_ANCHOR010}</strong>（{PPO_BEST010} − {AIM_ANCHOR010} = {PPO_D010}），但在更粘滞的 sticky 0.25 条件下 PPO <strong>{PPO_BEST025}</strong> 反超 {AIM_ANCHOR025}（{PPO_BEST025} − {AIM_ANCHOR025} = +{PPO_D025}）——两档结论分歧，既不能读成「LLM 全面胜出」，也不能读成「PPO 更好」。
-    <br><strong>另一句话定位：</strong>从零 {B1_MEAN010} 对解析构造 {AIM_ANCHOR010}——模型能把权重调好、也能自己摸到跟列结构，但构造本身仍由人设计。这一页就是「构造由人设计、模型只调参」的实测依据。</div>
 </div>
 
 <div class="slide" id="s12b">
@@ -1207,11 +1187,6 @@ FOOTER = """
 <footer>
     <p class="brand" data-decor="13">基于LLM的小模型权重空间编程探索</p>
     <p style="margin-top:10px;" class="exit" data-decor="10">[ 会话结束 ] — 感谢观看</p>
-    <p>
-        <strong>报告时间：</strong>2026 年 11 月 24 日 ·
-        <strong>主讲：</strong>俞锦越 ·
-        <strong>学号：</strong>2026001411
-    </p>
 </footer>
 """
 
@@ -1300,7 +1275,7 @@ _vh = [float(x) for x in re.findall(r"max-height:\s*([\d.]+)vh", out)]
 print("图高上限：%d 条 max-height 规则，最大 %svh（须 ≤62vh）"
       % (len(_vh), max(_vh) if _vh else "无"))
 print("待出占位：%d 处（应为 0：B1 / 瞄准 / PPO 读数均已落盘）" % out.count("待出"))
-print("Atari 结果页读数（读自 JSON 原文）：B1 %s（95%% CI %s）/ %s；A+ 锚点 %s；瞄准 %s 轮 %s 接受；随机 %s"
+print("Atari 读数（读自 JSON 原文，页面上只剩 4.1 的完整表格）：B1 %s（95%% CI %s）/ %s；A+ 锚点 %s；瞄准 %s 轮 %s 接受；随机 %s"
       % (ATARI["B1_MEAN010"], ATARI["B1_CI010"], ATARI["B1_MEAN025"],
          ATARI["AIM_ANCHOR010"], ATARI["AIM_ROUNDS"], ATARI["AIM_ACCEPTED"], ATARI["RAND010"]))
 print("两算式：%s ÷ %s = %s 倍 / %s ÷ %s = %s"
