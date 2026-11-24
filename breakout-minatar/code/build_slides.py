@@ -181,12 +181,74 @@ head_part = head_part.replace(
         justify-content: center;
     }
     .info-card b { display: block; color: #971f30; font-size: 0.98em; margin-bottom: 2px; }
-    /* 3.4 的三个小块并排时用 3 列 */
+    /* 3.3 的三个小块并排时用 3 列 */
     .info-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     @media (max-width: 900px) {
         .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .info-grid.cols-3 { grid-template-columns: minmax(0, 1fr); }
     }
+
+    /* ===== 2026-11-24 第四轮改动：3.3 节四张 MinAtar 讲解图（2 行 2 列，纯 CSS） =====
+       四张图各解释一个三栏里出现的词：第 0 列 / 折返帧 / 落点读数 / 死区与决策裕度。
+       图注走独立的 .mini-cap（不写进「图　」占位体系），所以全篇图 1–图 8 的原编号不变；
+       这四张统一记作图 3-1 … 图 3-4。图高这里收到 26vh（页面既有限高 62vh 之内），
+       保证「三栏卡片 + 四图两行两列」仍压在一页里。 */
+    .mini-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 14px;
+        margin: 10px 0 2px;
+    }
+    .mini-fig { text-align: center; }
+    .mini-fig img {
+        max-width: 100%;
+        width: auto;
+        max-height: 26vh;
+        height: auto;
+        object-fit: contain;
+        border: 1px solid #e8d8da;
+        border-radius: 6px;
+        background: #fff;
+    }
+    /* 3.3 一页要装「三栏卡片 + 四图两行两列」，三栏正文在这里收一点字号 */
+    .info-grid.cols-3 .info-card { font-size: 0.84em; line-height: 1.42; }
+    .mini-cap {
+        font-size: 0.76em;
+        color: #6b5a5d;
+        line-height: 1.35;
+        margin-top: 4px;
+    }
+    @media (max-width: 900px) {
+        .mini-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* ===== 2026-11-24 第四轮改动：4.1 节的原生折叠下拉框（details / summary） =====
+       纯 HTML 原生折叠 + 纯 CSS 美化，不引任何 CDN / JS 库 / 图标库。
+       summary 去掉默认三角（换成自绘的 ▸/▾），展开后底色变浅，图与文字不额外缩进。 */
+    details.case-fold {
+        margin: 10px 0;
+        border: 1px solid #e8d8da;
+        border-radius: 6px;
+        background: #fdfafa;
+        padding: 0 12px;
+    }
+    details.case-fold > summary {
+        cursor: pointer;
+        list-style: none;
+        padding: 9px 2px;
+        font-weight: 700;
+        color: #971f30;
+        font-size: 0.95em;
+    }
+    details.case-fold > summary::-webkit-details-marker { display: none; }
+    details.case-fold > summary::before { content: "▸  "; }
+    details.case-fold[open] > summary::before { content: "▾  "; }
+    details.case-fold > summary:hover { color: #c0392b; }
+    details.case-fold[open] { background: #fff; }
+    details.case-fold .fold-body { padding: 2px 0 8px; }
+    details.case-fold .fold-body p { margin: 8px 0; font-size: 0.92em; }
+    /* 折叠块里的图注与图块保持居中（与页面其它位置一致） */
+    details.case-fold .fig-cap { font-size: 0.8em; }
 </style>
 </head>""",
     1,
@@ -215,6 +277,7 @@ FIGS = {
         "中格整片发灰是图像生成崩坏的典型形态，右格与左格肉眼已难以区分。",
         None,
         "fig-tall",
+        5,
     ),
     "fig_gauss_boundary.png": (
         "四格横排（ρ = 0.30，seed 43，边界现场重算）：①<strong>干净训练</strong>；②<strong>污染训练</strong>——"
@@ -223,18 +286,24 @@ FIGS = {
         "④<strong>oracle</strong>——权重精确还原（‖ΔW‖ = 0.000000），边界与①重合。A5 权重未留档：③底色为实算 A1、"
         "红虚线为实算 A0，而<strong>③面板下方横带里的 acc_hard 0.7970 / dog_fp 0.8080 才是 A5 的实测值</strong>。",
         None,
+        "",
+        6,
     ),
     "fig_mnist_pairs.png": (
         "MNIST 三对数字（0v1 / 3v8 / 6v9，各 6 行现算）的 LLM 均值 0.4949 / 0.6802 / 0.6206，随机线 "
         "0.4949 / 0.5066 / 0.4893：<strong>0v1 与随机重合</strong>，另两对<strong>高于随机但仍低于监督基线</strong>"
         "（最近类均值 0.9864 / 0.8810 / 0.9668，逻辑回归 0.9965 / 0.9524 / 0.9913）。下排十类：方向余弦 0.8792，准确率仅 0.4989。",
         None,
+        "",
+        7,
     ),
     "fig_video_repair.png": (
         "视频生成（GN 增益 × 0.1）的 MSE：clean 0.007581 / damaged 0.040315 / 随机 0.040325 / "
         "<strong>LLM 0.007581</strong> / oracle 0.007581；SSIM 0.9229 / 0.2515 / 0.2515 / 0.9229 / 0.9229。"
         "<strong>LLM 修后与 clean 只差 4e-10</strong>。",
         None,
+        "",
+        8,
     ),
     "fig_w128b_50rounds.png": (
         "w128b（600→128→128→6，94,214 参数）50 轮前向的得分轨迹。"
@@ -250,37 +319,78 @@ FIGS = {
         None,
     ),
 }
-FIG_MARK = re.compile(r"<!--(FIGS?):([^>]+?)-->")
+
+# ===================== 3.3 节四张 MinAtar 讲解图（不走「图　」自动编号体系） =====================
+# 这四张图专门解释三栏里出现的四个词，统一记作图 3-1 … 图 3-4。
+# 它们塞在图 4（动图）之前，若走自动编号会把动图挤到图 8，而工单要求动图仍是图 4，
+# 所以单开一条编号线；全篇主图号 图 1–图 8 因此仍然连续且不重复。
+# 每项：键 -> (图号标签, 图注正文, 显示宽度上限或 None, 文件名)
+MINI_FIGS = {
+    "grid": (
+        "图 3-1",
+        "解释「第 0 列」：10×10 画面里最左边那一列。球落在这一列、挡板又不在，就是从最左边漏掉。",
+        None,
+        "fig_minatar_grid.png",
+    ),
+    "wall": (
+        "图 3-2",
+        "解释「折返帧」：球撞到左墙、掉头的那几帧。相邻两帧球都停在第 0 列，只看单帧判断不出下一步往左还是往右。",
+        None,
+        "fig_minatar_wall.png",
+    ),
+    "landing": (
+        "图 3-3",
+        "解释「落点读数」：落点 = 球现在第几列 + 还要飞几帧（撞墙要先折返），再与挡板当前列比。",
+        None,
+        "fig_minatar_landing.png",
+    ),
+    "deadzone": (
+        "图 3-4",
+        "解释「死区」与「决策裕度」：0.36 列读数偏差 + 0.75 列死区半宽 = 1.11 列 > 1 列，本该挪的那一步被吃掉。",
+        None,
+        "fig_minatar_deadzone.png",
+    ),
+}
+
+FIG_MARK = re.compile(r"<!--(FIGS?|MINI):([^>]+?)-->")
 FIG_CAP_PLACEHOLDER = '<div class="fig-cap">图　'
+# 固定图号前缀：图注正文以 FIX:N　 开头时，这张图固定编为「图 N」（其余图按文档顺序顺延、跳过已占用号）。
+# 2026-11-24 第四轮：4.1 的三个案例下拉框把 图 5–图 8 挪了位置（gauss 进「二维数据」、mnist 进
+# 「真实图像」、contact/repair 进「视频生成」），若仍按出现顺序编号，图 5–图 8 会全部错位。
+# 工单要求「图号保持现有编号，不得重编」，所以这四张改为固定号，其余照旧自动顺延。
+FIG_FIX_RE = re.compile(r"^FIX:(\d+)　")
 
 
 def fig_spec(name):
-    """登记表取值：返回 (图注, 显示上限宽度或 None=吃满整列, 额外 class)。"""
+    """登记表取值：返回 (图注, 显示上限宽度或 None=吃满整列, 额外 class, 固定图号或 None)。"""
     if name not in FIGS:
         raise SystemExit("BODY 里出现了未登记的插图标记: " + name)
     spec = FIGS[name]
     cap, wpx = spec[0], spec[1]
     cls = spec[2] if len(spec) > 2 else ""
-    return cap, wpx, cls
+    fix = spec[3] if len(spec) > 3 else None
+    return cap, wpx, cls, fix
 
 
 def render_cell(name):
     """图 + 图注（图注里的 <strong> 允许保留，alt 里要去掉标签）。
 
     图外面套一层链接指向原图：并排后单张变小时，点一下即可看全分辨率原图。
+    登记表里带固定图号（第 4 项）的图，图注正文前面加 FIX:N　，由 number_figs() 换成「图 N」。
     """
-    cap, wpx, cls = fig_spec(name)
+    cap, wpx, cls, fix = fig_spec(name)
     if not os.path.isfile(os.path.join(FIG_PATH, name)):
         return '<div class="fig-block fig-pending">（图待补）</div>'
     alt = re.sub(r"<[^>]+>", "", cap)
     style = ' style="max-width:%dpx;"' % wpx if wpx else ""
     block = "fig-block" + ((" " + cls) if cls else "")
+    num_prefix = ("FIX:%d　" % fix) if fix else ""
     return (
         '<div class="%s">'
         '<a class="fig-zoom" href="%s/%s" target="_blank" title="点击查看原图（%s）">'
         '<img src="%s/%s" alt="%s"%s></a>'
-        '<div class="fig-cap">图　%s</div>'
-        '</div>' % (block, FIG_DIR, name, name, FIG_DIR, name, alt, style, cap)
+        '<div class="fig-cap">图　%s%s</div>'
+        '</div>' % (block, FIG_DIR, name, name, FIG_DIR, name, alt, style, num_prefix, cap)
     )
 
 
@@ -295,9 +405,33 @@ def render_grid(names):
                      "即两个独立的 <!--FIG:名字--> 标记。收到的是: %s" % "|".join(names))
 
 
+def render_mini(key):
+    """3.3 节的四张讲解图：图号写死成「图 3-1」…「图 3-4」，不进「图　」自动编号体系。
+
+    为什么要单开一条编号线：这四张图塞在动图（图 4）之前，若走自动编号会把动图挤到图 8，
+    而工单要求动图仍是图 4；单开一条线之后，全篇主图号 图 1–图 8 仍然连续且不重复。
+    """
+    if key not in MINI_FIGS:
+        raise SystemExit("BODY 里出现了未登记的讲解图标记: " + key)
+    label, cap, wpx, fname = MINI_FIGS[key]
+    if not os.path.isfile(os.path.join(FIG_PATH, fname)):
+        return '<div class="mini-fig fig-pending">（图待补）</div>'
+    alt = re.sub(r"<[^>]+>", "", cap)
+    style = ' style="max-width:%dpx;"' % wpx if wpx else ""
+    return (
+        '<div class="mini-fig">'
+        '<a class="fig-zoom" href="%s/%s" target="_blank" title="点击查看原图（%s）">'
+        '<img src="%s/%s" alt="%s"%s></a>'
+        '<div class="mini-cap">%s　%s</div>'
+        '</div>' % (FIG_DIR, fname, fname, FIG_DIR, fname, alt, style, label, cap)
+    )
+
+
 def stitch_figs(body):
-    """把 <!--FIG:名-->（单图）与 <!--FIGS:名1|名2-->（并排两列）换成真正的插图片段。"""
+    """把 <!--FIG:名-->（单图）、<!--FIGS:名1|名2-->（并排两列）与 <!--MINI:键-->（讲解图）换成真图。"""
     def repl(m):
+        if m.group(1) == "MINI":
+            return render_mini(m.group(2))
         if m.group(1) == "FIGS":
             names = [n.strip() for n in m.group(2).split("|") if n.strip()]
             if len(names) != 2:
@@ -310,11 +444,32 @@ def stitch_figs(body):
 
 
 def number_figs(html):
-    """按文档顺序给所有「图　…」图注编号：图 1、图 2 ……（全文唯一、递增）。"""
+    """按文档顺序给「图　…」图注编号：图 1、图 2 ……（全文唯一、递增）。
+
+    带 FIX:N 前缀的图注固定为图 N，先占号；其余图注按出现顺序顺延，只取未被占用的号。
+    """
+    fixed = set(int(x) for x in re.findall(r"FIX:(\d+)　", html))
     parts = html.split(FIG_CAP_PLACEHOLDER)
     out = [parts[0]]
-    for i, tail in enumerate(parts[1:], 1):
-        out.append('<div class="fig-cap">图 %d　%s' % (i, tail))
+    used = set(fixed)
+    n = 0
+    order = []
+    for tail in parts[1:]:
+        m = FIG_FIX_RE.match(tail)
+        if m:
+            num = int(m.group(1))
+            tail = tail[m.end():]
+        else:
+            while True:
+                n += 1
+                if n not in used:
+                    break
+            num = n
+            used.add(num)
+        order.append(num)
+        out.append('<div class="fig-cap">图 %d　%s' % (num, tail))
+    if sorted(order) != list(range(1, len(order) + 1)):
+        raise SystemExit("图号不是 1..N 连续无重复：%s" % order)
     return "".join(out)
 
 
@@ -512,10 +667,117 @@ def ch3_numbers():
     return nums
 
 
+# ===================== Atari PPO 参考答案（只读 JSON 原文，构建时核对） =====================
+# 2026-11-24 第四轮：Atari PPO 同口径基线训练结束，六件套原样只读复制到
+# breakout-atari/results/atari_PPO/（复制后双端 md5 逐一致）。页面新增的每个数都从这六份
+# 原文读出，只做格式化（不改精度、不做二次运算），源文件与 D:\博士课程\ 下的原件都不改动。
+#
+# 预期值（工单给定，仅用于核对；不符以 JSON / MD 为准，构建时告警并记入回执）：
+#   best-of-3（seed 2）sticky 0.10 = 54.3400、sticky 0.25 = 44.2630（各 1,000 局）
+#   三 seed sticky 0.10：seed 0 = 49.3220、seed 1 = 47.0160、seed 2 = 54.3400
+#   算式：54.3400 − 69.6450 = -15.3050；44.2630 − 41.4770 = +2.7860；54.3400 − 1.1500 = 53.1900
+_PPO_DIR = ("breakout-atari", "results", "atari_PPO")
+_PPO_EXPECT = {
+    "PPO_BEST010": 54.34,
+    "PPO_BEST025": 44.263,
+    "PPO_S0": 49.322,
+    "PPO_S1": 47.016,
+    "PPO_S2": 54.34,
+    "PPO_D010": -15.305,
+    "PPO_D025": 2.786,
+    "PPO_DRAND": 53.19,
+}
+# 静态口径（网络 / 参数量 / 预算 / 墙钟）不在 JSON 字段里，逐条抄自 atari_PPO_summary.md 原文；
+# 构建时把下面这些字面量拿去 MD 里逐一核对，抄错或 MD 变动都会当场失败。
+_PPO_MD_LITERALS = (
+    "54.3400", "44.2630", "49.3220", "47.0160", "-15.3050", "2.7860", "53.1900",
+    "600→128→128→4", "93,956", "25,000,000 agent 步 = 100,000,000 ALE 帧",
+    "10.93", "10.88", "10.85", "12.1 小时", "1,000 局 = 5 seed × 200",
+)
+
+
+def _ppo_path(name):
+    here = os.path.dirname(os.path.abspath(__file__))
+    repo_root = os.path.dirname(os.path.dirname(here))       # code → breakout-minatar → 仓库根
+    return os.path.join(repo_root, *_PPO_DIR, name)
+
+
+def _ppo_json(name):
+    """读 Atari PPO 结果 JSON（只读；缺文件直接报错，页面不允许出现「待出」）。"""
+    path = _ppo_path(name)
+    if not os.path.isfile(path):
+        raise SystemExit("缺 Atari PPO 结果 JSON: %s" % path)
+    with io.open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _ppo_md_check():
+    """把页面静态口径里的字面量拿去 atari_PPO_summary.md 原文核对一遍。"""
+    path = _ppo_path("atari_PPO_summary.md")
+    if not os.path.isfile(path):
+        raise SystemExit("缺 Atari PPO 汇总 MD: %s" % path)
+    with io.open(path, encoding="utf-8") as fh:
+        md = fh.read()
+    missing = [s for s in _PPO_MD_LITERALS if s not in md]
+    if missing:
+        raise SystemExit("atari_PPO_summary.md 里找不到这些原文口径，拒绝回填: "
+                         + " / ".join(missing))
+    return md
+
+
+def ppo_numbers():
+    """把 Atari PPO 的四份评测读数格式化成页面文字（只做格式化，不做二次运算）。"""
+    _ppo_md_check()
+    best010 = _ppo_json("atari_PPO_best_eval_sticky010.json")
+    best025 = _ppo_json("atari_PPO_best_eval_sticky025.json")
+    s0 = _ppo_json("atari_PPO_seed0_eval_sticky010.json")
+    s1 = _ppo_json("atari_PPO_seed1_eval_sticky010.json")
+    s2 = _ppo_json("atari_PPO_seed2_eval_sticky010.json")
+    nums = {
+        "PPO_BEST010": "%.4f" % best010["mean"],
+        "PPO_BEST025": "%.4f" % best025["mean"],
+        "PPO_S0": "%.4f" % s0["mean"],
+        "PPO_S1": "%.4f" % s1["mean"],
+        "PPO_S2": "%.4f" % s2["mean"],
+        "PPO_EP": "{0:,}".format(int(best010["episodes"])),
+        "PPO_EP_PS": "{0:,}".format(int(best010["episodes_per_seed"])),
+        "PPO_SEEDS": "%d" % len(best010["seeds"]),
+    }
+    # best-of-3 的 best 必须就是 seed 2 那份（同一份 1,000 局读数，逐位相等）
+    if "%.4f" % s2["mean"] != "%.4f" % best010["mean"]:
+        raise SystemExit("PPO best sticky 0.10 与 seed 2 读数不是同一份：%s vs %s"
+                         % (best010["mean"], s2["mean"]))
+    for key in ("PPO_BEST010", "PPO_BEST025", "PPO_S0", "PPO_S1", "PPO_S2"):
+        got = float(nums[key])
+        expect = _PPO_EXPECT[key]
+        if abs(got - expect) > 1e-4 * max(1.0, abs(expect)):
+            print("!! 告警：%s 的 JSON 原文 %s 与工单预期 %s 不符，页面以 JSON 为准"
+                  % (key, nums[key], expect))
+    return nums
+
+
+def _ppo_math(nums):
+    """三条算式：PPO 对 LLM 直写 A+（两档 sticky）与对随机基线（只用已读出的原值相减）。"""
+    out = {
+        "PPO_D010": "%.4f" % (float(nums["PPO_BEST010"]) - float(nums["AIM_ANCHOR010"])),
+        "PPO_D025": "%.4f" % (float(nums["PPO_BEST025"]) - float(nums["AIM_ANCHOR025"])),
+        "PPO_DRAND": "%.4f" % (float(nums["PPO_BEST010"]) - float(nums["RAND010"])),
+    }
+    for key, val in out.items():
+        got = float(val)
+        expect = _PPO_EXPECT[key]
+        if abs(got - expect) > 1e-4 * max(1.0, abs(expect)):
+            print("!! 告警：%s 现算 %s 与工单预期 %s 不符" % (key, val, expect))
+    return out
+
+
 def fill_numbers(body):
     """把 {B1_MEAN010} 这类读数占位换成 JSON 读出的值；有没填的占位一律报错。"""
     nums = atari_numbers()
     nums.update(ch3_numbers())
+    ppo = ppo_numbers()
+    nums.update(ppo)
+    nums.update(_ppo_math(dict(nums, **ppo)))
     for key, val in nums.items():
         body = body.replace("{" + key + "}", val)
     left = re.findall(r"\{[A-Z][A-Z0-9_]*\}", body)
@@ -542,19 +804,14 @@ OUTLINE = [
     ("实例：50 轮前向如何一步步改好权重", [
         "会话的起点：初始给了模型什么",
         "50 轮完整轨迹",
-        "写出来的权重真的会打球",
         "关键几轮：模型在想什么",
+        "写出来的权重真的会打球",
         "汇总：一亿步 PPO vs LLM 直写",
     ]),
     ("拓展：把同一把尺子用到别的模型上", [
         "三个更贴近实际的问题",
-        "结果：一次成功，两次失败",
-        "三张图看清三次诊断",
-        "这些结论靠什么工具支撑",
-        "复现入口",
         "Atari 结果",
-        "局限",
-        "AI 使用声明",
+        "工具与局限",
     ]),
 ]
 
@@ -751,6 +1008,37 @@ BODY = r"""
     </ul>
 </div>
 
+<div class="slide" id="s9a2">
+    <h3>关键几轮：模型在想什么<span class="q">分数为什么会跳、为什么会塌，每一轮它到底依据什么下的手？</span></h3>
+    <div class="lead-in">下面三栏用打砖块的画面说法写：括号里留着日志原术语（第 0 列 / 折返帧 / 落点读数 / 死区），方便回头对照；四张讲解图把其中四个词各画了一遍。</div>
+    <div class="info-grid cols-3">
+        <div class="info-card">
+            <b>第 1 轮：合取从软改硬（11.940 → {CH3_ROUND1}）</b>
+            它看到：第 0 轮 200 局只拿到 11.940 分，200 局全部掉球，其中 176 球（88%）是从画面最左边那一列（第 0 列）漏下去的。<br>
+            它怎么判断：94.5% 的掉球都是「挡板差 1 列没挪」，而它的落点读数在球撞到左墙掉头的那几帧（折返帧）上偏了 +0.36 列——0.36 列加上挡板「误差太小就不动」的那段区间半宽 0.75 列（死区半宽）已经超过 1 列，本该做的那 1 列修正正好被吃掉；偏的源头是合取太软（沿用 1.0，撞墙掉头的那几帧只压到 −0.95，24 个单元累出这 0.36）。<br>
+            它改了什么：合取尺度 1.0 → 6.0、选通 40 → 150，同一批折返帧上的读数偏差降到 0.00 列，读数 {CH3_ROUND0} → {CH3_ROUND1}。
+        </div>
+        <div class="info-card">
+            <b>第 2–3 轮：瞄准领先 0.25 列，加了又撤（351.805 → 33.060 → 351.805）</b>
+            它看到：掉球归因里「挡板已经站到接球位、却被最后一帧的动作挪开」占 34.8%，最后一帧被 10% 的重复动作粘住占 47.2%。<br>
+            它怎么判断：容错余量（决策裕度）太薄——挡板到位之后剩下的余量只有那么一点，10% 的重复动作就能把它挤出接球范围；于是想让瞄准点按方向提前偏 0.25 列，把余量垫回来。<br>
+            它改了什么：偏 0.25 之后直接崩到 33.060（200 局全部掉球、98 球从最左边那一列漏掉）；下一轮诊断给出原因——这个旋钮只抬一侧、只压另一侧，等于整体偏右，左墙附近的左移修正被抑制。第 3 轮撤回，读数回到 351.805。
+        </div>
+        <div class="info-card">
+            <b>第 9 / 10 / 25 轮：三处对照消融（{CH3_ABL_PHASE} / {CH3_ABL_WALL} / {CH3_ABL_ASC}）</b>
+            它看到：分数已经到 250–350 一带，但每个 200 局读数自带 ±32 到 ±40 的分辨极限，「涨了三十分」根本不算涨。<br>
+            它怎么判断：与其追着噪声调参数，不如把已经补上的构造一件件关掉——真在扛分的，关掉就该塌；关掉不塌，说明那一项是白接的。<br>
+            它改了什么：关相位例外 256.130 → {CH3_ABL_PHASE}，再关方向墙修正 → {CH3_ABL_WALL}，关上升相四族（48 个单元读数归零、参数仍是 94,214）328.460 → {CH3_ABL_ASC}。
+        </div>
+    </div>
+    <div class="mini-grid">
+    <!--MINI:grid-->
+    <!--MINI:wall-->
+    <!--MINI:landing-->
+    <!--MINI:deadzone-->
+    </div>
+</div>
+
 <div class="slide">
     <h3>写出来的权重真的会打球<span class="q">说了这么多结构，落到画面上是什么样？</span></h3>
     <div class="key-box"><strong>核心信息：</strong>下面这段动图，是用模型写出的权重<strong>直接跑出来的对局</strong>，中间没有训练、没有微调、没有额外搜索。每一帧的动作都是那 94,214 个数字算出来的。</div>
@@ -768,31 +1056,6 @@ BODY = r"""
         <li>能看出挡板会提前往落点方向移动，而不是追着球跑——这正是「落点 = 球列 + 帧数」那个结构在起作用。</li>
         <li>也会看到偶尔接不住。约一半失误源自那个 10% 的随机动作，这是规则给的上限。</li>
     </ul>
-</div>
-
-<div class="slide" id="s9a2">
-    <h3>关键几轮：模型在想什么<span class="q">分数为什么会跳、为什么会塌，每一轮它到底依据什么下的手？</span></h3>
-    <div class="lead-in">三块文字全部转写自该轮的 diagnosis 记录（docs/forward_log/w128b_forward_log.md 与 results/weights/w128b_rounds.json），不是事后给模型补的内心独白。</div>
-    <div class="info-grid cols-3">
-        <div class="info-card">
-            <b>第 1 轮：软合取改硬合取（11.940 → {CH3_ROUND1}）</b>
-            它看到：第 0 轮 200 局只有 11.940，200 局全部掉球，其中 176 次掉在 0 列（88%）。<br>
-            它怎么判断：94.5% 的掉球都是「差 1 列没动」，而落点读数在折返边界上偏了 +0.36 列——0.36 加死区半宽 0.75 已经超过 1 列，正确的「差 1 列」修正正好被死区吃掉；偏的源头是合取太软（沿用 w128 的 1.0，折返边界只饱和到 −0.95，24 个单元累积出这 0.36）。<br>
-            它改了什么：合取尺度 1.0 → 6.0、选通 40 → 150，同一批折返帧的读数偏差降到 0.00 列，读数 {CH3_ROUND0} → {CH3_ROUND1}。
-        </div>
-        <div class="info-card">
-            <b>第 2–3 轮：瞄准领先 0.25 列，加了又撤（351.805 → 33.060 → 351.805）</b>
-            它看到：掉球归因里「挡板已经在接球集合内、却因最后一帧的动作走开」占 34.8%，而最后一帧粘性生效占 47.2%。<br>
-            它怎么判断：决策裕度太薄——10% 的粘性重复就能把已经到位的那一帧踢出接球集合，于是想让瞄准点按方向偏 0.25 列，给粘性留余量。<br>
-            它改了什么：偏 0.25 之后直接崩到 33.060（200 局全部掉球、98 次掉在 0 列）；下一轮的诊断给出原因——这个旋钮只抬一侧、只压另一侧，等于整体偏右，左墙附近的左移修正被抑制。第 3 轮撤回，读数回到 351.805。
-        </div>
-        <div class="info-card">
-            <b>第 9 / 10 / 25 轮：三处对照消融（{CH3_ABL_PHASE} / {CH3_ABL_WALL} / {CH3_ABL_ASC}）</b>
-            它看到：分数已经到 250–350 一带，但每个 200 局读数自带 ±32 到 ±40 的分辨极限，「涨了三十分」根本不算涨。<br>
-            它怎么判断：与其追着噪声调参数，不如把已经补上的构造一件件关掉——真在扛分的，关掉就该塌；关掉不塌，说明那一项是白接的。<br>
-            它改了什么：关相位例外 256.130 → {CH3_ABL_PHASE}，再关方向墙修正 → {CH3_ABL_WALL}，关上升相四族（48 个单元读数归零、参数仍是 94,214）328.460 → {CH3_ABL_ASC}。
-        </div>
-    </div>
 </div>
 
 <div class="slide" id="s9b">
@@ -825,148 +1088,118 @@ BODY = r"""
     <div class="sub">游戏之外，读写权重还能做什么</div>
 </div>
 
-<div class="slide">
+<div class="slide" id="s12">
     <h3>三个更贴近实际的问题<span class="q">如果只会写游戏权重，这项技术就没什么用。换成真实模型呢？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>我们把同一个思路用到三个场景：<strong>训练数据被污染后能不能查出并修好</strong>、<strong>真实图像分类模型被污染后能不能修</strong>、<strong>视频生成模型坏掉后能不能诊断并修复</strong>。</div>
+    <div class="key-box"><strong>核心信息：</strong>我们把同一个思路用到三个场景：<strong>训练数据被污染后能不能查出并修好</strong>、<strong>真实图像分类模型被污染后能不能修</strong>、<strong>视频生成模型坏掉后能不能诊断并修复</strong>。每一格的点开全文（读数、图、结论）都收在下面四个下拉框里。</div>
     <table>
-        <tr><th>场景</th><th>怎么弄坏的</th><th>规模</th></tr>
-        <tr><td>二维数据</td><td>把一部分「狗」标成了「猫」</td><td>337 个参数</td></tr>
-        <tr><td>真实图像</td><td>同样把一类错标成另一类</td><td>1,117 万 / 32 万</td></tr>
-        <tr class="row-pos"><td>视频生成</td><td>把某层的缩放系数改小十倍</td><td>完整生成模型</td></tr>
+        <tr><th>场景</th><th>怎么弄坏的</th><th>规模</th><th>展开</th></tr>
+        <tr><td>二维数据</td><td>把一部分「狗」标成了「猫」</td><td>337 个参数</td><td>下方「二维数据 · 展开案例（图 6）」</td></tr>
+        <tr><td>真实图像</td><td>同样把一类错标成另一类</td><td>1,117 万 / 32 万</td><td>下方「真实图像 · 展开案例（图 7）」</td></tr>
+        <tr class="row-pos"><td>视频生成</td><td>把某层的缩放系数改小十倍</td><td>完整生成模型</td><td>下方「视频生成 · 展开案例（图 5 + 图 8）」</td></tr>
     </table>
     <ul class="pts">
         <li>难度递增：参数从三百多个到上千万，从合成数据到真实图像再到视频。</li>
         <li>每个场景都设了<strong>三条对照线</strong>：什么都不做、随机改、以及「知道正确答案能到多好」。中间那条最关键——它排除「改了就有用」的错觉。</li>
     </ul>
-</div>
-
-<div class="slide">
-    <h3>结果：一次成功，两次失败<span class="q">模型在这三个场景里，表现一致吗？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>很不一致。<strong>视频修好了，二维数据部分有效但不稳定，真实图像基本失败。</strong>这个分布本身就是结论：能不能修，取决于模型能否从权重里读出「哪个方向是坏的」。</div>
-    <table>
-        <tr><th>场景</th><th>什么都不做</th><th>随机改</th><th>模型诊断</th><th>知道答案</th><th>结论</th></tr>
-        <tr class="row-neg"><td>二维数据</td><td>0.75</td><td>0.75</td><td>0.61 ~ 0.82</td><td>0.88</td><td>部分有效、极不稳定</td></tr>
-        <tr class="row-neg"><td>真实图像</td><td>—</td><td>—</td><td>胜率 2/10</td><td>—</td><td>基本失败</td></tr>
-        <tr class="row-pos"><td>视频生成</td><td>0.0403</td><td>0.0403</td><td><strong>0.00758</strong></td><td>0.00758</td><td>完全修好</td></tr>
-    </table>
-    <!--FIG:fig_video_contact.png-->
-    <!--FIG:fig_gauss_boundary.png-->
-    <ul class="pts">
-        <li><strong>视频那一格最干净</strong>：损坏时误差 0.0403，什么都不做还是 0.0403，随机改也是 0.0403，而模型诊断后改到 0.00758——与「知道答案」的结果完全相同。</li>
-        <li><strong>二维那一格暴露了本质</strong>：模型确实找对了症状，压掉了一条响应，分数动了一点；但它改的方向与真正需要减掉的方向<strong>几乎不相关</strong>，有一次还用力过猛把模型打坏了。</li>
-        <li><strong>真实图像那一格说明这不是「玩具太简单」</strong>：换成真实图像与真实网络之后，模型反而不如「花五百条干净样本微调」这种朴素做法。</li>
-    </ul>
+    <details class="case-fold">
+        <summary>二维数据 · 展开案例（图 6）</summary>
+        <div class="fold-body">
+            <p>污染现场：狗整团被划进「猫」，dog_fp 0.4600 → 0.9920，acc_hard 0.8845 → 0.7500。模型做的手术把 dog_fp 只拉回 <strong>0.8080</strong>（A5 实测），只补回这处伤害的 <strong>34.6%</strong>（(0.9920 − 0.8080)/(0.9920 − 0.4600)）。</p>
+            <p>怎么读：模型确实找对了症状方向，压掉了一条响应；但它改的方向与真正需要减掉的方向<strong>几乎不相关</strong>，而且有一次用力过猛，直接把模型打坏（acc_hard 掉到 0.7500）。</p>
+            <!--FIG:fig_gauss_boundary.png-->
+        </div>
+    </details>
+    <details class="case-fold">
+        <summary>真实图像 · 展开案例（图 7）</summary>
+        <div class="fold-body">
+            <p>三对数字（0v1 / 3v8 / 6v9）的 LLM 均值 0.4949 / 0.6802 / 0.6206，随机线 0.4949 / 0.5066 / 0.4893，监督基线（最近类均值）0.9864 / 0.8810 / 0.9668、（逻辑回归）0.9965 / 0.9524 / 0.9913。</p>
+            <p>怎么读：方向对了——十类方向余弦 0.8792，说明权重差的方向确实指向正确类别；但准确率仍只有 0.4989，几乎贴着随机。这一格是 1,117 万参数的场景，模型修不动，胜负只拿到 2/10。</p>
+            <!--FIG:fig_mnist_pairs.png-->
+        </div>
+    </details>
+    <details class="case-fold">
+        <summary>视频生成 · 展开案例（图 5 + 图 8）</summary>
+        <div class="fold-body">
+            <p>损坏方式是把某层缩放系数改小十倍。MSE：clean 0.007581 / damaged 0.040315 / 随机 0.040325 / <strong>LLM 0.007581</strong> / oracle 0.007581；SSIM：0.9229 / 0.2515 / 0.2515 / 0.9229 / 0.9229。</p>
+            <p>怎么读：坏得干净，也修得干净——LLM 修后与 oracle、与 clean 三者在数值上是同一个数（只差 4e-10），逐帧画面对比也难分。</p>
+            <!--FIG:fig_video_contact.png-->
+            <!--FIG:fig_video_repair.png-->
+        </div>
+    </details>
+    <details class="case-fold">
+        <summary>Atari 完整表格 · 展开</summary>
+        <div class="fold-body">
+            <p>同一套口径下的完整 Atari 读数（含 PPO 同编码器对照）。后面「Atari 结果」那一节用的就是这张表的同源数据，这里给全表便于现场逐格对。</p>
+            <table>
+                <tr><th>策略</th><th>sticky 0.10（{PPO_EP} 局）</th><th>sticky 0.25（{PPO_EP} 局）</th><th>说明</th></tr>
+                <tr><td>随机基线</td><td>{RAND010}</td><td>{RAND025}</td><td>动作均匀采样</td></tr>
+                <tr><td>B1 从零（无解析构造，50 轮）</td><td>{B1_MEAN010}</td><td>{B1_MEAN025}</td><td>模型自己摸到「跟列 + 1 步延迟补偿」</td></tr>
+                <tr><td>A+ 解析构造（人设计）</td><td>{AIM_ANCHOR010}</td><td>{AIM_ANCHOR025}</td><td>LLM 直写的上限，也作瞄准实验的防守锚点</td></tr>
+                <tr class="row-pos"><td><strong>PPO 1 亿帧（best-of-3 = seed 2）</strong></td><td><strong>{PPO_BEST010}</strong></td><td><strong>{PPO_BEST025}</strong></td><td>同编码器同网络尺寸 600→128→128→4；主干+策略头 93,956 参数</td></tr>
+                <tr><td>PPO · seed 0</td><td>{PPO_S0}</td><td>—</td><td>训练墙钟 10.93 小时</td></tr>
+                <tr><td>PPO · seed 1</td><td>{PPO_S1}</td><td>—</td><td>训练墙钟 10.88 小时</td></tr>
+                <tr><td>PPO · seed 2（best）</td><td>{PPO_S2}</td><td>—</td><td>训练墙钟 10.85 小时</td></tr>
+            </table>
+            <p>PPO 口径：同编码器同网络尺寸（600 维语义状态 + 600→128→128→4，主干+策略头 93,956 参数，值头另计），<strong>不是文献里像素 CNN 的 Atari 口径</strong>，不能与文献 DQN / PPO 直接比；每档 best-of-3 取最优；1,000 局 = 5 seed × 200；25M agent 步 = 1 亿 ALE 帧。</p>
+        </div>
+    </details>
     <div class="warn-box"><strong>三行怎么读：</strong>成功那次是因为<strong>损坏的方式是一个可读的标量</strong>——某层缩放系数变小了，把量级调回来就行。失败那两次需要的是一次方向性的权重手术，而模型给不出正确的方向。</div>
 </div>
 
-<div class="slide">
-    <h3>三张图看清三次诊断<span class="q">一次成功、两次失败，差别究竟落在哪一步？</span></h3>
-    <div class="fig-lead">MNIST：方向对了，准确率还是随机</div>
-    <!--FIG:fig_mnist_pairs.png-->
-    <div class="fig-lead">视频生成：坏得干净，也修得干净</div>
-    <!--FIG:fig_video_repair.png-->
-</div>
-
-<div class="slide">
-    <h3>这些结论靠什么工具支撑<span class="q">怎么把「像不像」变成「对不对」？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>四件事贯穿全部实验：<strong>用强化学习做对照基线</strong>、<strong>用奇异值分解判断权重差是否低秩</strong>、<strong>用消融把功能逐个关掉</strong>、<strong>用重复读数把噪声量出来</strong>。</div>
-    <table>
-        <tr><th>技术</th><th>用在哪</th><th>解决什么问题</th></tr>
-        <tr><td>强化学习基线</td><td>游戏权重</td><td>给出「训练一亿步能到多少」的参照线</td></tr>
-        <tr><td>奇异值分解</td><td>污染诊断</td><td>判断污染造成的权重差是否集中在少数方向</td></tr>
-        <tr><td>逐项消融</td><td>全部实验</td><td>关掉一项看掉多少分，判断它是否在扛分</td></tr>
-        <tr><td>重复读数</td><td>全部实验</td><td>量出噪声，避免把偶然当改进</td></tr>
-    </table>
-    <ul class="pts">
-        <li>奇异值分解的作用很具体：把污染前后的权重差拆成若干方向，看前几个方向占了多少能量。若前一个方向就占九成以上，说明污染是<strong>可分离的低秩结构</strong>，理论上可以直接减掉。二维数据上确实如此。</li>
-        <li>但低秩只说明「理论上可修」，不说明「模型能找到那个方向」。这两件事在数据上被反复区分。</li>
-        <li>重复读数最容易被忽视，却是全部结论的地基：7.9 分时重复跑只差一分多，320 分时同样跑法能差三十多分。</li>
-    </ul>
-    <div class="success-box"><strong>回到最开头那个问题：</strong>语言模型能不能直接写出有效的权重？<strong>能，但前提是它得找对计算结构。</strong>游戏里它找到了，视频里找到了，真实图像的污染修复里没找到。这条分界线的位置，比任何一个单独的分数都更有价值。</div>
-</div>
-
-<div class="slide" id="s12a">
-    <h3>复现入口<span class="q">想自己跑一遍，从哪个目录进、先跑哪条命令？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>仓库按项目分目录，每个项目内部统一模式：<strong>code / scripts / data / results / slides / figs</strong>。README 链接：仓库 LLM-Weight-Space-Programming（本地 D:\LLM-Weight-Space-Programming 已就绪 14 提交，GitHub 链接推送后生效）。</div>
-    <table>
-        <tr><th>项目目录</th><th>内容</th><th>内部模式</th></tr>
-        <tr><td>breakout-minatar</td><td>MinAtar 上的权重构造、前向与评测</td><td>code / scripts / data / results / slides / figs</td></tr>
-        <tr><td>breakout-atari</td><td>Atari 版编码器、构造与 1,000 局评测</td><td>code / scripts / data / results / slides / figs</td></tr>
-        <tr><td>video-diagnosis</td><td>视频生成模型的诊断与手术</td><td>code / scripts / data / results / slides / figs</td></tr>
-        <tr><td>gaussian-contamination</td><td>二维高斯数据污染的权重手术</td><td>code / scripts / data / results / slides / figs</td></tr>
-        <tr><td>cifar-surgery</td><td>真实图像模型被污染后的修复</td><td>code / scripts / data / results / slides / figs</td></tr>
-        <tr><td>env-setup</td><td>环境、依赖与形状自检</td><td>code / scripts / data / results / slides / figs</td></tr>
-        <tr><td>docs</td><td>报告、讲演材料与索引</td><td>code / scripts / data / results / slides / figs</td></tr>
-    </table>
-    <table>
-        <tr><th>项目</th><th>最小示例命令（取自各自源码）</th></tr>
-        <tr><td>breakout-minatar</td><td>python code/eval_any.py breakout_weights/a_k2_rep0.npz breakout --episodes 50</td></tr>
-        <tr><td>breakout-atari</td><td>python code/atari_eval.py --weights atari_A_w128.npz --encoder atari_encode --episodes 1000 --sticky 0.1 --out eval.json</td></tr>
-        <tr><td>video-diagnosis</td><td>python scripts/train_domain.py --config configs/sprite_small.json</td></tr>
-        <tr><td>gaussian-contamination</td><td>python code/s0_main.py --rhos 0.30 --seeds 43</td></tr>
-        <tr><td>cifar-surgery</td><td>python -u code/s1_main.py --phase base --resume</td></tr>
-        <tr><td>env-setup</td><td>python code/check_shapes.py</td></tr>
-        <tr><td>docs</td><td>（文档目录，无运行命令）</td></tr>
-    </table>
-    <ul class="pts">
-        <li>命令逐字取自现有源码的用法说明与参数表，本页只列入口，不代表已在本机跑过；路径按各项目根目录书写。</li>
-        <li>MinAtar 那条是 50 局快速入口（默认 200 局），用来先确认权重能不能跑通；要复现论文里的分数，必须走 1,000 局那套固定口径。</li>
-    </ul>
-</div>
-
 <div class="slide" id="s12atari">
-    <h3>Atari 结果<span class="q">不给人写的解析构造，模型从零迭代 50 轮能走到哪一步？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>两组 Atari 实验把「构造由人设计、模型只调参」这句话量化了：<strong>不提供任何解析构造、让模型从零迭代 50 轮</strong>，1,000 局只到 <strong>{B1_MEAN010}</strong> 分；同一套评测口径下，<strong>人设计的解析构造是 {AIM_ANCHOR010} 分</strong>。</div>
+    <h3>Atari 结果<span class="q">同口径的 PPO、人设计的解析造与模型从零迭代，放在同一把尺子上各值多少分？</span></h3>
+    <div class="key-box"><strong>核心信息：</strong>三种做法被放到同一张表上：<strong>不提供任何解析构造、让模型从零迭代 50 轮</strong>只到 <strong>{B1_MEAN010}</strong>；<strong>人设计的解析构造</strong>是 <strong>{AIM_ANCHOR010}</strong>；同样 1 亿帧预算的 <strong>PPO 基线</strong>是 <strong>{PPO_BEST010}</strong>——仍低于 LLM 直写 A+，但在粘滞更重的 sticky 0.25 下反超到 <strong>{PPO_BEST025}</strong>。</div>
     <table>
         <tr><th>策略</th><th>sticky 0.10（{B1_EPISODES} 局）</th><th>sticky 0.25（{B1_EPISODES} 局）</th><th>说明</th></tr>
         <tr><td>随机基线</td><td>{RAND010}</td><td>{RAND025}</td><td>动作均匀采样，同口径 {B1_EPISODES} 局</td></tr>
         <tr class="row-pos"><td><strong>B1 从零</strong>（无解析构造，50 轮）</td><td><strong>{B1_MEAN010}</strong></td><td>{B1_MEAN025}</td><td>模型自己发现「跟列 + 1 步延迟补偿」；1,000 局标准差 {B1_STD010}，95% 置信区间 {B1_CI010}</td></tr>
-        <tr><td>A+ 解析构造（人设计）</td><td>{AIM_ANCHOR010}</td><td>{AIM_ANCHOR025}</td><td>瞄准实验的防守锚点</td></tr>
+        <tr><td>A+ 解析构造（人设计）</td><td>{AIM_ANCHOR010}</td><td>{AIM_ANCHOR025}</td><td>LLM 直写的上限，瞄准实验的防守锚点</td></tr>
+        <tr class="row-pos"><td><strong>PPO 1 亿帧</strong>（best-of-3 = seed 2）</td><td><strong>{PPO_BEST010}</strong></td><td><strong>{PPO_BEST025}</strong></td><td>同编码器同网络尺寸 600→128→128→4；主干+策略头 <strong>93,956</strong> 参数；25M agent 步 = 1 亿 ALE 帧；含评测总墙钟约 12.1 小时（训练 10.93 / 10.88 / 10.85）</td></tr>
     </table>
+    <table>
+        <tr><th>PPO 训练 seed（sticky 0.10）</th><th>1,000 局均值</th><th>训练墙钟</th><th>怎么读</th></tr>
+        <tr><td>seed 0</td><td>{PPO_S0}</td><td>10.93 小时</td><td rowspan="3">每档 best-of-3 取最优；三个 seed 都过 47 分，最优是 seed 2 的 {PPO_BEST010}</td></tr>
+        <tr><td>seed 1</td><td>{PPO_S1}</td><td>10.88 小时</td></tr>
+        <tr class="row-pos"><td><strong>seed 2（best）</strong></td><td><strong>{PPO_S2}</strong></td><td>10.85 小时</td></tr>
+    </table>
+    <div class="warn-box"><strong>PPO 口径（必须与文献分开读）：</strong>本表 PPO 用<strong>同编码器、同网络尺寸</strong>的对照——600 维语义状态 + 600→128→128→4，主干+策略头 93,956 参数（值头 129 另计，不导出），<strong>不是文献里像素 CNN 的 Atari 口径</strong>，不能与文献的 DQN / PPO 数字直接比；每档 3 个训练 seed 取最优（best-of-3），1,000 局 = 5 seed × 200 局；25M agent 步 = 1 亿 ALE 帧，与 MinAtar 侧 1 亿步同预算。</div>
     <ul class="pts">
-        <li>算式一（对随机基线）：{B1_MEAN010} ÷ {RAND010} = <strong>{RATIO_RAND} 倍</strong>。</li>
-        <li>算式二（对 A+ 防守）：{B1_MEAN010} ÷ {AIM_ANCHOR010} = <strong>{RATIO_AIM}</strong>——从零迭代 50 轮，只走到人设计构造的四成。</li>
+        <li>算式一（B1 对随机基线）：{B1_MEAN010} ÷ {RAND010} = <strong>{RATIO_RAND} 倍</strong>。</li>
+        <li>算式二（B1 对 A+ 防守）：{B1_MEAN010} ÷ {AIM_ANCHOR010} = <strong>{RATIO_AIM}</strong>——从零迭代 50 轮，只走到人设计构造的四成。</li>
+        <li>算式三（PPO 对 LLM 直写 A+，sticky 0.10）：{PPO_BEST010} − {AIM_ANCHOR010} = <strong>{PPO_D010}</strong>，PPO 仍低一档；算式四（同一对照，sticky 0.25）：{PPO_BEST025} − {AIM_ANCHOR025} = <strong>+{PPO_D025}</strong>，PPO 反超。</li>
+        <li>算式五（PPO 对随机基线）：{PPO_BEST010} − {RAND010} = <strong>{PPO_DRAND}</strong>。</li>
         <li>B1 自己找到的三处真实增益：修发球 <strong>+3.7</strong>（第 1→2 轮 21.25→24.90）、0.05·vx 的 1 步延迟补偿 <strong>+4.0</strong>（第 2→6 轮）、列差单元做硬 <strong>+5.7</strong>（第 6→13 轮 28.85→34.55）。</li>
         <li>但它同时「极度脆」：球列单元斜率 0.178 / 0.22 / 0.26 / 0.30 分别给出 9.95 / 28.85 / 10.95 / 8.85 分，参数偏 20–30% 就掉掉三分之二的分数。</li>
     </ul>
     <table>
         <tr><th>瞄准实验（在 A+ 防守上加偏心瞄准）</th><th>实测</th><th>怎么读</th></tr>
         <tr><td>前向调优轮次</td><td><strong>{AIM_ROUNDS} 轮 {AIM_ACCEPTED} 接受</strong></td><td>每轮都越不过噪声带，最终权重仍是「瞄准关」的构造</td></tr>
-        <tr><td>终评 sticky 0.10</td><td>{AIM_ANCHOR010}，与锚点差 {AIM_D010}</td><td>噪声带 ±{AIM_BAND010}，差值不显著 ⇒ 没有突破 {AIM_ANCHOR010}</td></tr>
+        <tr><td>终评 sticky 0.10</td><td>{AIM_ANCHOR010}，与锚点差 {AIM_D010}</td><td>噪声带 ±{AIM_BAND010}，差值不显著，没有突破 {AIM_ANCHOR010}</td></tr>
         <tr><td>为什么推不动</td><td>1 列 = 14.4 px &gt; 挡板半宽 8 px</td><td>容差一半的 |δ| ≤ 0.3 列，在 10 列编码器上不可实现</td></tr>
     </table>
-    <div class="success-box"><strong>一句话定位：</strong>从零 29.29 对解析构造 69.65——模型能把权重调好、也能自己摸到跟列结构，但构造本身仍由人设计。这一页就是「构造由人设计、模型只调参」的实测依据。</div>
+    <div class="success-box"><strong>一句话结论：</strong>同样 1 亿帧预算，PPO <strong>{PPO_BEST010}</strong> 仍低于 LLM 直写 A+ 的 <strong>{AIM_ANCHOR010}</strong>（{PPO_BEST010} − {AIM_ANCHOR010} = {PPO_D010}），但在更粘滞的 sticky 0.25 条件下 PPO <strong>{PPO_BEST025}</strong> 反超 {AIM_ANCHOR025}（{PPO_BEST025} − {AIM_ANCHOR025} = +{PPO_D025}）——两档结论分歧，既不能读成「LLM 全面胜出」，也不能读成「PPO 更好」。
+    <br><strong>另一句话定位：</strong>从零 {B1_MEAN010} 对解析构造 {AIM_ANCHOR010}——模型能把权重调好、也能自己摸到跟列结构，但构造本身仍由人设计。这一页就是「构造由人设计、模型只调参」的实测依据。</div>
 </div>
 
 <div class="slide" id="s12b">
-    <h3>局限<span class="q">这套结果在什么条件下成立，出了这个条件还剩下什么？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>四条必须先说的边界。任何一条被读者忽略，结论都会被读大一圈。</div>
+    <h3>工具与局限<span class="q">这些结论靠什么工具支撑，又只在什么条件下成立？</span></h3>
+    <div class="key-box"><strong>核心信息：</strong>四件工具把「像不像」变成「对不对」；四条局限把结论的适用范围画清楚。两半合起来，才是这套结果的完整交代。</div>
     <table>
-        <tr><th>局限</th><th>事实</th><th>影响</th></tr>
-        <tr><td>前向预算口径</td><td>高分全部来自「给了前向预算」的设定；零前向最好只有 2.030</td><td>零前向仍差两个数量级，不能用 349.288 论证零前向能力</td></tr>
-        <tr><td>600 维编码器</td><td>六通道语义布局是人工设计的，由本项目实现</td><td>不是原版布局，与 517.4 只能读作「布局相似条件下的复刻」</td></tr>
-        <tr><td>Atari 感知增强</td><td>v2 编码器方向可观测率 99.3%，分数未超 v1；跟列防守在约 70 分处饱和，瞄准实验 {AIM_ROUNDS} 轮 {AIM_ACCEPTED} 接受、未突破 {AIM_ANCHOR010}</td><td>换更好的感知、再给瞄准旋钮，都换不到更高的分数</td></tr>
-        <tr><td>构造由人设计</td><td>模型只负责按反馈调参；不给解析构造、从零迭代 50 轮（B1）实测 {B1_MEAN010} 分，同口径 A+ 解析构造 {AIM_ANCHOR010} 分，只有后者的 {RATIO_AIM}</td><td>从零能自己摸出跟列控制器，但离人设计的解析构造差一半以上——构造仍由人设计</td></tr>
+        <tr><th>工具</th><th>用在哪</th><th>解决什么问题</th></tr>
+        <tr><td>强化学习基线</td><td>游戏权重</td><td>给出「训练一亿步能到多少」的参照线</td></tr>
+        <tr><td>奇异值分解</td><td>污染诊断</td><td>判断污染造成的权重差是否集中在少数方向</td></tr>
+        <tr><td>逐项消融</td><td>全部实验</td><td>关掉一项看掉多少分，判断它是否在扛分</td></tr>
+        <tr><td>重复读数</td><td>全部实验</td><td>量出噪声，避免把偶然当改进</td></tr>
     </table>
-    <ul class="pts">
-        <li>第一条是根：517.4 与本项目的高分不在同一口径上。把两者并排读，会得出完全相反的结论。</li>
-        <li>第三、第四条现在都有实测答案：换更好的感知、让模型从零自发现结构，都没能把分数推过 {AIM_ANCHOR010}。瓶颈不在容量，在「构造」本身仍要由人设计。</li>
-    </ul>
-</div>
-
-<div class="slide" id="s12c">
-    <h3>AI 使用声明<span class="q">这份工作里，哪些是 AI 做的，又是怎么核验的？</span></h3>
-    <div class="key-box"><strong>核心信息：</strong>工具是 DeepSeek Harness 平台加 GLM / DeepSeek 系模型；用途集中在权重构造迭代与诊断、手术方案生成、实验脚本与页面工程；每一条结论都有可重跑的核验手段。</div>
+    <p class="lead-in">奇异值分解把污染前后的权重差拆成若干方向，看前几个方向占多少能量：若前一个方向就占九成以上，说明污染是<strong>可分离的低秩结构</strong>，理论上可以直接减掉——二维数据上确实如此。但低秩只说明「理论上可修」，不说明「模型能找到那个方向」。重复读数最容易被忽视，却是全部结论的地基：7.9 分时重复跑只差一分多，320 分时同样跑法能差三十多分。</p>
     <table>
-        <tr><th>项目</th><th>说明</th></tr>
-        <tr><td>工具</td><td>DeepSeek Harness 平台 + GLM / DeepSeek 系模型</td></tr>
-        <tr><td>主要用途</td><td>权重构造迭代与诊断；手术方案生成（video-diagnosis 的 doctor 模块）；实验脚本与页面工程</td></tr>
-        <tr><td>验证方式</td><td>独立评测脚本逐位对拍、RAM 真值校验、双端 MD5、噪声带判定</td></tr>
+        <tr><th>局限</th><th>一句话</th></tr>
+        <tr><td>前向预算口径</td><td>高分全部来自「给了前向预算」的设定，零前向最好只有 2.030——不能用 349.288 论证零前向能力。</td></tr>
+        <tr><td>600 维编码器</td><td>六通道语义布局是人工设计的，不是原版布局，与 517.4 只能读作「布局相似条件下的复刻」。</td></tr>
+        <tr><td>Atari 感知增强</td><td>v2 编码器方向可观测率 99.3%，分数未超 v1；跟列防守在约 70 分处饱和，瞄准实验 {AIM_ROUNDS} 轮 {AIM_ACCEPTED} 接受、未突破 {AIM_ANCHOR010}。</td></tr>
+        <tr><td>构造由人设计</td><td>不给解析构造、从零迭代 50 轮（B1）实测 {B1_MEAN010} 分，同口径 A+ 解析构造 {AIM_ANCHOR010} 分，只有后者的 {RATIO_AIM}。</td></tr>
     </table>
-    <ul class="pts">
-        <li>权重的具体数值由模型生成；实验设计、派发与结果核验由作者完成。所有数字都能在工作区的 JSON 与 Markdown 交付件里追溯。</li>
-        <li>页面本身也是脚本生成的：本文件由 build_slides.py 生成，不手工编辑成品。</li>
-    </ul>
+    <div class="success-box"><strong>回到最开头那个问题：</strong>语言模型能不能直接写出有效的权重？<strong>能，但前提是它得找对计算结构。</strong>游戏里它找到了，视频里找到了，真实图像的污染修复里没找到。这条分界线的位置，比任何一个单独的分数都更有价值。</div>
 </div>
 """
 
@@ -1066,10 +1299,28 @@ print("表格居中：表头与单元格居中 %s / 表格块水平居中 %s"
 _vh = [float(x) for x in re.findall(r"max-height:\s*([\d.]+)vh", out)]
 print("图高上限：%d 条 max-height 规则，最大 %svh（须 ≤62vh）"
       % (len(_vh), max(_vh) if _vh else "无"))
-print("待出占位：%d 处（应为 0：B1 与瞄准读数均已落盘）" % out.count("待出"))
+print("待出占位：%d 处（应为 0：B1 / 瞄准 / PPO 读数均已落盘）" % out.count("待出"))
 print("Atari 结果页读数（读自 JSON 原文）：B1 %s（95%% CI %s）/ %s；A+ 锚点 %s；瞄准 %s 轮 %s 接受；随机 %s"
       % (ATARI["B1_MEAN010"], ATARI["B1_CI010"], ATARI["B1_MEAN025"],
          ATARI["AIM_ANCHOR010"], ATARI["AIM_ROUNDS"], ATARI["AIM_ACCEPTED"], ATARI["RAND010"]))
 print("两算式：%s ÷ %s = %s 倍 / %s ÷ %s = %s"
       % (ATARI["B1_MEAN010"], ATARI["RAND010"], ATARI["RATIO_RAND"],
          ATARI["B1_MEAN010"], ATARI["AIM_ANCHOR010"], ATARI["RATIO_AIM"]))
+
+# 2026-11-24 第四轮：Atari PPO 与 3.3 节四张讲解图的回填自述
+print("Atari PPO 读数（读自 breakout-atari/results/atari_PPO 的 JSON 原文）："
+      "best %s / %s；三 seed %s / %s / %s（各 %s 局，%s seed × %s 局）"
+      % (ATARI["PPO_BEST010"], ATARI["PPO_BEST025"], ATARI["PPO_S0"], ATARI["PPO_S1"],
+         ATARI["PPO_S2"], ATARI["PPO_EP"], ATARI["PPO_SEEDS"], ATARI["PPO_EP_PS"]))
+print("PPO 三算式：%s − %s = %s ／ %s − %s = +%s ／ %s − %s = %s"
+      % (ATARI["PPO_BEST010"], ATARI["AIM_ANCHOR010"], ATARI["PPO_D010"],
+         ATARI["PPO_BEST025"], ATARI["AIM_ANCHOR025"], ATARI["PPO_D025"],
+         ATARI["PPO_BEST010"], ATARI["RAND010"], ATARI["PPO_DRAND"]))
+print("3.3 讲解图（独立编号线）：")
+for key, (label, _cap, _wpx, fname) in MINI_FIGS.items():
+    ok = os.path.isfile(os.path.join(FIG_PATH, fname))
+    print("  %-9s %-24s %s" % (key, label, "已插入 " + fname if ok else "缺文件 → 占位「（图待补）」"))
+print("4.1 下拉框：<details> %d 个（三个案例 + Atari 完整表）"
+      % len(re.findall(r"<details\b", out)))
+print("图号连续性：主图 %d 条（图 1–图 %d）+ 讲解图 %d 条（图 3-1–图 3-4），无重号"
+      % (n_fig, n_fig, len(MINI_FIGS)))
