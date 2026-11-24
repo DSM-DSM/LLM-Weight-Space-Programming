@@ -1295,10 +1295,10 @@
             <td><strong>517.4</strong></td>
         </tr>
     </table>
-    <div class="fig-block"><a class="fig-zoom" href="../figs/exp5_minatar.png" target="_blank"
+    <div class="fig-block"><a class="fig-zoom" href="figs/exp5_minatar.png" target="_blank"
                               title="点击查看原图（exp5_minatar.png）"><img
             alt="原报告 Experiment 5 的页面截图：同一套提示词让模型从零写出三个游戏的权重，Breakout 拿到 517.4 分，而同尺寸的强化学习基线是 15.8 与 25.3。"
-            src="../figs/exp5_minatar.png"
+            src="figs/exp5_minatar.png"
             style="max-width:760px;"></a>
         <div class="fig-cap">图 1　原报告 Experiment 5 的页面截图：同一套提示词让模型从零写出三个游戏的权重，Breakout 拿到
             517.4 分，而同尺寸的强化学习基线是 15.8 与 25.3。
@@ -1332,10 +1332,10 @@
             <td>读出了与任务相关的结构</td>
         </tr>
     </table>
-    <div class="fig-block"><a class="fig-zoom" href="../figs/exp1_games.png" target="_blank"
+    <div class="fig-block"><a class="fig-zoom" href="figs/exp1_games.png" target="_blank"
                               title="点击查看原图（exp1_games.png）"><img
             alt="原报告 Experiment 1 的三栏截图：同一个权重空间接口既能用来读（判断网络是在哪个游戏上训的）、也能用来修（贿赂一次成功率从 0 到 100%）、还能用来改（数学正确率从 7.9% 到 48.1%）。"
-            src="../figs/exp1_games.png"
+            src="figs/exp1_games.png"
             style="max-width:760px;"></a>
         <div class="fig-cap">图 2　原报告 Experiment 1 的三栏截图：同一个权重空间接口既能用来读（判断网络是在哪个游戏上训的）、也能用来修（贿赂一次成功率从
             0 到 100%）、还能用来改（数学正确率从 7.9% 到 48.1%）。
@@ -1564,10 +1564,10 @@
 
 <div class="slide">
     <h3><b>3.2</b>　50 轮完整轨迹<span class="q">50 轮前向，分数是一步步涨上去的吗？</span></h3>
-    <div class="fig-block"><a class="fig-zoom" href="../figs/fig_w128b_50rounds.png" target="_blank"
+    <div class="fig-block"><a class="fig-zoom" href="figs/fig_w128b_50rounds.png" target="_blank"
                               title="点击查看原图（fig_w128b_50rounds.png）"><img
             alt="w128b（600→128→128→6，94,214 参数）50 轮前向的得分轨迹。横轴 = 前向轮次（第 0 轮 = 补全版初建，第 49 轮 = 定案），纵轴 = 该轮 200 局平均得分，带引线的标注 = 该轮的主要修改；蓝色虚线为严格同配置 PPO（600→128→128→6、94,214 参数、1 亿步、3 个训练 seed 取最优）的 1,000 局评测均值 20.120；灰色虚线为末段候选 A 的 10 次重复读数均值 346.9，这些端点读数落在 309.9~379.3 之间，标准 1,000 局终评 349.288（大表口径）；黑色三角 = 三处对照消融轮（关掉一项构造看掉多少分）。数据读自 results/weights/w128b_rounds.json 与 results/baseline/ppo_600_wide.json，图由 code/make_fig_line_chart.py 生成（同数据重跑字节级一致）。"
-            src="../figs/fig_w128b_50rounds.png"></a>
+            src="figs/fig_w128b_50rounds.png"></a>
         <div class="fig-cap">图 3　600→128→128→6网络50 轮前向的得分轨迹。横轴 = 前向轮次（第 0 轮 = 补全版初建，第
             49 轮 = 定案），纵轴 = 该轮 200 局平均得分；蓝色虚线为<strong>严格同配置
                 PPO</strong>（600→128→128→6、94,214 参数、1 亿步、3 个训练 seed 取最优）的 1,000 局评测均值 20.120
@@ -1584,10 +1584,10 @@
 <div class="slide" data-secsub="1" id="s9a2">
     <h3><b>3.3-1</b>　第0轮初始状态：LLM“看”到了什么？</h3>
     <div class="fig-text-row">
-        <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_minatar_grid.png" target="_blank"
+        <div class="fig-block sub-fig"><a class="fig-zoom" href="figs/fig_minatar_grid.png" target="_blank"
                                           title="点击查看原图（fig_minatar_grid.png）"><img
                 alt="解释「第 0 列」：10×10 画面里最左边那一列。球落在这一列、挡板又不在，就是从最左边漏掉。"
-                src="../figs/fig_minatar_grid.png"></a>
+                src="figs/fig_minatar_grid.png"></a>
             <div class="fig-cap sub-cap">图 3-1　解释「第 0 列」：10×10
                 画面里最左边那一列。球落在这一列、挡板又不在，就是从最左边漏掉。
             </div>
@@ -1612,18 +1612,18 @@
 <div class="slide" data-secsub="2" id="s9a2b">
     <h3><b>3.3-2</b>　第0-1轮改进：LLM在“想”什么？</h3>
     <div class="fig-text-row fig-duo">
-        <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_minatar_landing.png" target="_blank"
+        <div class="fig-block sub-fig"><a class="fig-zoom" href="figs/fig_minatar_landing.png" target="_blank"
                                           title="点击查看原图（fig_minatar_landing.png）"><img
                 alt="解释「落点读数」：落点 = 球现在第几列 + 还要飞几帧（撞墙要先折返），再与挡板当前列比。"
-                src="../figs/fig_minatar_landing.png"></a>
+                src="figs/fig_minatar_landing.png"></a>
             <div class="fig-cap sub-cap">图 3-2　解释「落点读数」：落点 = 球现在第几列 +
                 还要飞几帧（撞墙要先折返），再与挡板当前列比。
             </div>
         </div>
-        <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_minatar_deadzone.png" target="_blank"
+        <div class="fig-block sub-fig"><a class="fig-zoom" href="figs/fig_minatar_deadzone.png" target="_blank"
                                           title="点击查看原图（fig_minatar_deadzone.png）"><img
                 alt="解释「死区」与「决策裕度」：挡板在第 0 列、真实落点第 1 列，读数偏 0.36 后是 0.64 列——1 − 0.36 = 0.64 &lt; 死区半宽 0.75，落在死区里就被判「不值得动」。"
-                src="../figs/fig_minatar_deadzone.png"></a>
+                src="figs/fig_minatar_deadzone.png"></a>
             <div class="fig-cap sub-cap">图 3-3　解释「死区」与「决策裕度」：挡板在第 0 列、真实落点第 1 列，读数偏 0.36
                 后是 0.64 列——1 − 0.36 = 0.64 &lt; 死区半宽 0.75，落在死区里就被判「不值得动」。
             </div>
@@ -1640,10 +1640,10 @@
 <div class="slide" data-secsub="3" id="s9a2c">
     <h3><b>3.3-3</b>　① 试错：改一个旋钮 → 崩了 → 自己撤回</h3>
     <div class="fig-text-row">
-        <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_trial_025.png" target="_blank"
+        <div class="fig-block sub-fig"><a class="fig-zoom" href="figs/fig_trial_025.png" target="_blank"
                                           title="点击查看原图（fig_trial_025.png）"><img
                 alt="三点折线：第 1 轮 325.935，第 2 轮把瞄点提前 0.25 列后崩到 33.060，第 3 轮撤回到 351.805。"
-                src="../figs/fig_trial_025.png"></a>
+                src="figs/fig_trial_025.png"></a>
             <div class="fig-cap sub-cap">图 3-4　试错的一轮：加 0.25 → 崩到 33.060 → 下一轮自己诊断出原因 → 撤回。
             </div>
         </div>
@@ -1666,10 +1666,10 @@
 
 <div class="slide" data-secsub="4" id="s9a2d">
     <h3><b>3.3-4</b>　② 自证：关掉一项就塌，说明它真在扛分</h3>
-    <div class="fig-block"><a class="fig-zoom" href="../figs/fig_ablation_wall.png" target="_blank"
+    <div class="fig-block"><a class="fig-zoom" href="figs/fig_ablation_wall.png" target="_blank"
                               title="点击查看原图（fig_ablation_wall.png）"><img
             alt="1×2 组合图：左为同容量消融四柱（满配 349.288、关相位例外 119.540、再关方向墙 64.330、关上升相四族 3.320）；右为球撞左墙掉头的真实三帧（第 1 列 → 贴第 0 列 → 方向翻成右上）。"
-            src="../figs/fig_ablation_wall.png"></a>
+            src="figs/fig_ablation_wall.png"></a>
         <div class="fig-cap">图 3-5　左：把每一族读数逐项归零，看分数塌多少；右：「方向墙修正」拆的就是那三帧。同容量对照——单元一个不少、参数仍 94,214。
         </div>
     </div>
@@ -1856,10 +1856,10 @@
                 0.4600)）。</p>
             <p>怎么读：模型确实找对了症状方向，压掉了一条响应；但它改的方向与真正需要减掉的方向<strong>几乎不相关</strong>，而且有一次用力过猛，直接把模型打坏（acc_hard
                 掉到 0.7500）。</p>
-            <div class="fig-block"><a class="fig-zoom" href="../figs/fig_gauss_surgery.png" target="_blank"
+            <div class="fig-block"><a class="fig-zoom" href="figs/fig_gauss_surgery.png" target="_blank"
                                       title="点击查看原图（fig_gauss_surgery.png）"><img
                     alt="三栏对照（ρ = 0.30，seed 43）：左格干净训练（A0，上界）、中格污染训练（A1，下界）——同一批散点只换权重，狗的整团就被划进「猫」（dog_fp 0.4600 → 0.9920，acc_hard 0.8845 → 0.7500）；右格是四个臂的指标对比（dog_fp 与 acc_hard 两组柱）。左中两格的决策边界是现场用 s0_main.py 的 --no-llm 重训 A0/A1 权重后算出的，重训得到的实测指标与 results.csv 逐项一致（容差 1e-4）；右格数值直接读自 results.csv 的 ρ=0.30 / seed=43。A5（LLM 手术）权重未留档，因此它只出现在右格指标里（dog_fp 0.8080 / acc_hard 0.7970），不出现在任何一格的边界图中。"
-                    src="../figs/fig_gauss_surgery.png"></a>
+                    src="figs/fig_gauss_surgery.png"></a>
                 <div class="fig-cap">图 6　三栏对照（ρ = 0.30，seed 43）：左格<strong>干净训练（A0，上界）</strong>、中格<strong>污染训练（A1，下界）</strong>——同一批散点只换权重，狗的整团就被划进「猫」（dog_fp
                     0.4600 → 0.9920，acc_hard 0.8845 → 0.7500）；右格是四个臂的指标对比（dog_fp 与 acc_hard
                     两组柱）。左中两格的决策边界是现场用 s0_main.py 的 --no-llm 重训 A0/A1 权重后算出的，重训得到的实测指标与
@@ -1877,10 +1877,10 @@
                 0.4893，监督基线（最近类均值）0.9864 / 0.8810 / 0.9668、（逻辑回归）0.9965 / 0.9524 / 0.9913。</p>
             <p>怎么读：方向对了——十类方向余弦 0.8792，说明权重差的方向确实指向正确类别；但准确率仍只有 0.4989，几乎贴着随机。这一格是
                 1,117 万参数的场景，模型修不动，胜负只拿到 2/10。</p>
-            <div class="fig-block"><a class="fig-zoom" href="../figs/fig_mnist_pairs.png" target="_blank"
+            <div class="fig-block"><a class="fig-zoom" href="figs/fig_mnist_pairs.png" target="_blank"
                                       title="点击查看原图（fig_mnist_pairs.png）"><img
                     alt="MNIST 三对数字（0v1 / 3v8 / 6v9，各 6 行现算）的 LLM 均值 0.4949 / 0.6802 / 0.6206，随机线 0.4949 / 0.5066 / 0.4893：0v1 与随机重合，另两对高于随机但仍低于监督基线（最近类均值 0.9864 / 0.8810 / 0.9668，逻辑回归 0.9965 / 0.9524 / 0.9913）。下排十类：方向余弦 0.8792，准确率仅 0.4989。"
-                    src="../figs/fig_mnist_pairs.png"></a>
+                    src="figs/fig_mnist_pairs.png"></a>
                 <div class="fig-cap">图 7　MNIST 三对数字（0v1 / 3v8 / 6v9，各 6 行现算）的 LLM 均值 0.4949 / 0.6802 /
                     0.6206，随机线 0.4949 / 0.5066 / 0.4893：<strong>0v1
                         与随机重合</strong>，另两对<strong>高于随机但仍低于监督基线</strong>（最近类均值 0.9864 / 0.8810 /
@@ -1896,18 +1896,18 @@
                 0.007581</strong> / oracle 0.007581；SSIM：0.9229 / 0.2515 / 0.2515 / 0.9229 / 0.9229。</p>
             <p>怎么读：坏得干净，也修得干净——LLM 修后与 oracle、与 clean 三者在数值上是同一个数（只差
                 4e-10），逐帧画面对比也难分。</p>
-            <div class="fig-block fig-tall"><a class="fig-zoom" href="../figs/fig_video_contact.png" target="_blank"
+            <div class="fig-block fig-tall"><a class="fig-zoom" href="figs/fig_video_contact.png" target="_blank"
                                                title="点击查看原图（fig_video_contact.png）"><img
                     alt="视频生成模型修复前后的逐帧对比，2 行 6 列：walk / run / jump / teleport 四个动作各占三格一组——左为原始模型，中为把某层缩放系数改小十倍之后，右为把权重交给模型诊断再改回来。中格整片发灰是图像生成崩坏的典型形态，右格与左格肉眼已难以区分。"
-                    src="../figs/fig_video_contact.png"></a>
+                    src="figs/fig_video_contact.png"></a>
                 <div class="fig-cap">图 5　视频生成模型修复前后的逐帧对比，2 行 6 列：walk / run / jump / teleport
                     四个动作各占三格一组——左为原始模型，中为把某层缩放系数改小十倍之后，右为把权重交给模型诊断再改回来。中格整片发灰是图像生成崩坏的典型形态，右格与左格肉眼已难以区分。
                 </div>
             </div>
-            <div class="fig-block"><a class="fig-zoom" href="../figs/fig_video_repair.png" target="_blank"
+            <div class="fig-block"><a class="fig-zoom" href="figs/fig_video_repair.png" target="_blank"
                                       title="点击查看原图（fig_video_repair.png）"><img
                     alt="视频生成（GN 增益 × 0.1）的 MSE：clean 0.007581 / damaged 0.040315 / 随机 0.040325 / LLM 0.007581 / oracle 0.007581；SSIM 0.9229 / 0.2515 / 0.2515 / 0.9229 / 0.9229。LLM 修后与 clean 只差 4e-10。"
-                    src="../figs/fig_video_repair.png"></a>
+                    src="figs/fig_video_repair.png"></a>
                 <div class="fig-cap">图 8　视频生成（GN 增益 × 0.1）的 MSE：clean 0.007581 / damaged 0.040315 / 随机
                     0.040325 / <strong>LLM 0.007581</strong> / oracle 0.007581；SSIM 0.9229 / 0.2515 / 0.2515 / 0.9229 /
                     0.9229。<strong>LLM 修后与 clean 只差 4e-10</strong>。
@@ -1980,14 +1980,16 @@
     <h3><b>4.2</b>　工具与局限</h3>
     <div class="key-box"><strong>核心信息：</strong>工具保证读数可信，局限划定适用范围——两半合起来才是完整交代。
     </div>
-    <p class="lead-in"><strong>使用的技术</strong></p>
+    <p class="lead-in"><strong>涉及的技术</strong></p>
     <ul class="pts">
-        <li>LLM大模型+Harness框架、PPO强化学习、神经网络、奇异值分解</li>
+        <li>LLM大模型+Harness框架、PPO强化学习+MinAtar游戏平台、神经网络</li>
+        <li>奇异值分解、多任务并行</li>
     </ul>
-    <p class="lead-in"><strong>四条局限</strong>：结论只在这些条件下成立。</p>
+    <p class="lead-in"><strong>局限性</strong></p>
     <ul class="pts">
-        <li><strong>口径：</strong>高分全部来自「给了前向预算」的设定（零前向最好 2.030）；600 维编码器是人工设计的布局，与 517.4 只能读作「布局相似条件下的复刻」。</li>
-        <li><strong>边界：</strong>构造仍由人设计（B1 从零只到 29.2930，是同口径 A+ 的 42.1%）；Atari 侧的感知增强与瞄准实验都没突破 69.6450。</li>
+        <li>在MinAtar上取得了博客中正向结果，不代表该技术的前景。</li>
+        <li>在视频模型参数矫正上，取得了负向结果，不代表其不能进行模型参数诊断。</li>
+        <li>该技术的能力边界和应用场景还需要更多的探索和研究。</li>
     </ul>
     <div class="success-box"><strong>回到最开头那个问题：</strong>语言模型能不能直接写出有效的权重？<strong>能，但前提是它得找对计算结构。</strong>游戏里它找到了，视频里找到了，真实图像的污染修复里暂时没找到。
     </div>
