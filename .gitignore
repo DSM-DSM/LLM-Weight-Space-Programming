@@ -26,7 +26,12 @@ __pycache__/
 # ---- 3. 大数据（数据类，均可由下载 / 预处理脚本重建）----
 #   按 _migration\large_assets.csv 43 项 ≥10MB 里的「数据类」路径精确排除：
 #   MovingMNIST 原始 npy（781MB）、MNIST 原始 idx（44.86MB）与各预处理 npz。
-#   注意：w*.npz 权重与 checkpoints 的 .pt 不在此列（2026-11-23 已拍板全部入库）。
+#   2026-11-24 修订：checkpoints 的 .pt 共 339 个 / 1.48 GB，原按「全部入库」处理，
+#   但首次推送时打包达 935 MB，HTTPS 多次被连接重置、SSH 停滞推不上去，且与
+#   README「不小于 10 MB 的写下载或重建说明」自相矛盾。故改为不入库：
+#   本地文件保留在数据盘，需要时用训练脚本重建（各 configs 可复现对应 checkpoint）。
+#   历史中的 .pt 已于 2026-11-24 从全部提交移除；回退点 tag: pre-shrink-20261124。
+*.pt
 video-diagnosis/data/movingmnist/
 video-diagnosis/data/mnist_raw/
 video-diagnosis/data/moving_proc/*.npz
