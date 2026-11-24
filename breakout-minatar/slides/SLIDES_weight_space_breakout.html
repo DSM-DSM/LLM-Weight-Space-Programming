@@ -953,14 +953,25 @@
 
         /* 2026-11-24 第七轮：报告时间 / 主讲 / 学号 一行三段，从页脚移到封面（紧跟标题下方的日期行）。
            封面是深蓝渐变 + 白字，所以这里只调字号/不透明度，让它落在封面的字号体系里。 */
-        header .cover-report {
+        /* 报告时间 / 主讲 / 学号：一行三段，封面与页脚共用同一套模板 */
+        .cover-report {
             font-size: 0.92em;
-            opacity: 0.92;
             margin-top: 10px;
             letter-spacing: 0.02em;
         }
 
-        header .cover-report strong {
+        /* 封面是深蓝渐变 + 白字，压一点不透明度让它落在封面的字号体系里 */
+        header .cover-report {
+            opacity: 0.92;
+        }
+
+        /* 页脚是白底，正常不透明 */
+        footer .cover-report {
+            opacity: 1;
+            margin-top: 12px;
+        }
+
+        .cover-report strong {
             font-weight: 700;
         }
 
@@ -1983,6 +1994,9 @@
 
 <footer>
     <p class="brand">基于LLM的小模型权重空间编程探索</p>
+    <div class="cover-report"><strong>报告时间：</strong>2026 年 11 月 24 日 · <strong>制作&主讲：</strong>俞锦越 ·
+        <strong>学号：</strong>2026001411
+    </div>
     <p class="exit" style="margin-top:10px;">[ 会话结束 ] — 感谢观看</p>
 </footer>
 
