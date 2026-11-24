@@ -1666,33 +1666,17 @@
 
 <div class="slide" data-secsub="4" id="s9a2d">
     <h3><b>3.3-4</b>　② 自证：关掉一项就塌，说明它真在扛分</h3>
-    <div class="fig-text-row">
-        <div class="fig-block sub-fig"><a class="fig-zoom" href="../figs/fig_ablation.png" target="_blank"
-                                          title="点击查看原图（fig_ablation.png）"><img
-                alt="柱状图：满配 349.288，关相位例外掉到 119.540，再关方向墙修正 64.330，关上升相四族 3.320。"
-                src="../figs/fig_ablation.png"></a>
-            <div class="fig-cap sub-cap">图 3-5　同容量消融：单元一个不少、参数仍 94,214，只把某一族读数归零。
-            </div>
-        </div>
-        <div class="side-text">
-            <div class="info-card">
-                <b>为什么不再继续调参</b>
-                分数已到 250–350，但每个 200 局读数自带 ±32 到 ±40 的噪声——「涨了三十分」根本不算涨。</div>
-            <div class="info-card">
-                <b>换一种办法：关掉看塌不塌</b>
-                关相位例外 → <strong>119.540</strong>，再关方向墙修正 → <strong>64.330</strong>，关上升相四族 → <strong>3.320</strong>。关掉就塌 = 那项真在扛分；关掉不塌 = 白接的。</div>
-            <div class="info-card">
-                <b>看右图那三帧就懂了</b>
-                「方向墙修正」拆的是球贴左墙、方向从「左上」翻「右上」那几帧；不按折返修正，落点会算成墙的镜像位置——这正是最贵的一项。</div>
+    <div class="fig-block"><a class="fig-zoom" href="../figs/fig_ablation_wall.png" target="_blank"
+                              title="点击查看原图（fig_ablation_wall.png）"><img
+            alt="1×2 组合图：左为同容量消融四柱（满配 349.288、关相位例外 119.540、再关方向墙 64.330、关上升相四族 3.320）；右为球撞左墙掉头的真实三帧（第 1 列 → 贴第 0 列 → 方向翻成右上）。"
+            src="../figs/fig_ablation_wall.png"></a>
+        <div class="fig-cap">图 3-5　左：把每一族读数逐项归零，看分数塌多少；右：「方向墙修正」拆的就是那三帧。同容量对照——单元一个不少、参数仍 94,214。
         </div>
     </div>
-    <div class="fig-block sub-fig" style="margin-top:6px;"><a class="fig-zoom" href="../figs/fig_minatar_wall.png"
-                                                              target="_blank" title="点击查看原图（fig_minatar_wall.png）"><img
-            alt="解释「折返帧」：球撞到左墙、掉头的那几帧。相邻两帧球都停在第 0 列，只看单帧判断不出下一步往左还是往右。"
-            src="../figs/fig_minatar_wall.png"></a>
-        <div class="fig-cap sub-cap">图 3-6　解释「折返帧」：球撞到左墙、掉头的那几帧。相邻两帧球都停在第 0 列，只看单帧判断不出下一步往左还是往右。
-        </div>
-    </div>
+    <ul class="pts">
+        <li><strong>为什么不再继续调参：</strong>分数已到 250–350，但每个 200 局读数自带 ±32 到 ±40 的噪声——「涨了三十分」根本不算涨。</li>
+        <li><strong>换一种办法：</strong>关相位例外 → <strong>119.540</strong>、再关方向墙修正 → <strong>64.330</strong>、关上升相四族 → <strong>3.320</strong>。关掉就塌 = 那项真在扛分；关掉不塌 = 白接的。</li>
+    </ul>
 </div>
 
 <div class="slide">
