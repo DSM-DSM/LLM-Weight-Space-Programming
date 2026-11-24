@@ -266,13 +266,13 @@ def fig_wall():
 
 # ===================== 图 3-3：预测落点（解释「落点读数」）=====================
 def fig_landing():
-    start = (8, 5, 2)                      # 球现在第 8 列 / 第 5 行 / 方向右下
-    paddle_col = 5
+    start = (1, 6, 3)                      # 球现在第 1 列 / 第 6 行 / 方向左下（贴着左墙那一侧）
+    paddle_col = 0
 
     # 落点用「不可能接到球」的挡板位（pos=-1）跑真实 act('n')，一直落到第 9 行
     probe = fresh_env()
     set_state(probe, ball_x=start[0], ball_y=start[1], ball_dir=start[2], pos=-1,
-              last=(start[0] - 1, start[1] - 1))
+              last=(start[0] + 1, start[1] - 1))
     path = [(probe.ball_x, probe.ball_y)]
     bounces = 0
     for _ in range(40):
@@ -290,7 +290,7 @@ def fig_landing():
 
     env = fresh_env()
     set_state(env, ball_x=start[0], ball_y=start[1], ball_dir=start[2], pos=paddle_col,
-              last=(start[0] - 1, start[1] - 1))
+              last=(start[0] + 1, start[1] - 1))
 
     fig = plt.figure(figsize=(7.8, 6.4))
     ax = fig.add_axes([0.09, 0.235, 0.52, 0.62])
@@ -313,7 +313,7 @@ def fig_landing():
                 xytext=(10.4, 5.0), fontsize=FS_SMALL, color="#1b1b1b",
                 va="center", ha="left", annotation_clip=False,
                 arrowprops=dict(arrowstyle="->", color="#1b1b1b", lw=0.9))
-    ax.annotate("还要飞 %d 帧\n（含撞右墙折返 %d 次）" % (frames, bounces),
+    ax.annotate("还要飞 %d 帧\n（含撞左墙折返 %d 次）" % (frames, bounces),
                 xy=(9.0, 6.3), xytext=(10.4, 6.6), fontsize=FS_SMALL,
                 color="#a93226", va="center", ha="left", annotation_clip=False,
                 arrowprops=dict(arrowstyle="->", color="#a93226", lw=0.9))
@@ -321,18 +321,22 @@ def fig_landing():
                 xytext=(10.4, 9.0), fontsize=FS_SMALL, color="#1b6b3a",
                 va="center", ha="left", annotation_clip=False,
                 arrowprops=dict(arrowstyle="->", color="#1b6b3a", lw=0.9))
-    ax.annotate("挡板在第 %d 列\n差 %d 列，该往右挪" % (paddle_col, landing_col - paddle_col),
+    ax.annotate("挡板在第 %d 列\n差 %d 列，该往%s挪"
+                % (paddle_col, abs(landing_col - paddle_col),
+                   "左" if landing_col < paddle_col else "右"),
                 xy=(paddle_col - 0.5, 9.0), xytext=(10.4, 8.0), fontsize=FS_SMALL,
                 color="#a93226", va="center", ha="left", annotation_clip=False,
                 arrowprops=dict(arrowstyle="->", color="#a93226", lw=0.9))
 
+    un_fold = start[0] - frames
+    un_fold_clamped = max(0, min(9, un_fold))
     fig.text(0.5, 0.175,
-             "落点读数 = 球现在第几列 + 球还要飞几帧（撞墙要先折返）：第 %d 列 + %d 帧（折返 %d 次）= 第 %d 列"
+             "落点读数 = 球现在第几列 + 球还要飞几帧（撞墙要先折返）：第 %d 列 → 飞 %d 帧（折返 %d 次）→ 第 %d 列"
              % (start[0], frames, bounces, landing_col),
              ha="center", va="center", fontsize=FS + 0.5, color="#1b6b3a")
     fig.text(0.5, 0.125,
-             "不把折返算进去，就会一路数到第 %d 列（越界后被夹回第 9 列），与真实的第 %d 列差 2 列，挡板会白挪一趟。"
-             % (start[0] + frames, landing_col),
+             "不折返就会算到第 %d 列（夹回第 %d 列），与真实第 %d 列差 %d 列——挡板以为不用动，球就从旁边漏掉。"
+             % (un_fold, un_fold_clamped, landing_col, abs(un_fold_clamped - landing_col)),
              ha="center", va="center", fontsize=FS, color="#a93226")
     fig.text(0.5, 0.075,
              "挡板要挪几列，比的就是「落点读数」与「挡板当前列」这两个数。",
@@ -345,15 +349,15 @@ def fig_landing():
 
 # ===================== 图 3-4：死区与决策裕度 =====================
 def fig_deadzone():
-    paddle_col = 5.0
-    true_landing = 6.0
+    paddle_col = 0.0
+    true_landing = 1.0
     read_err = 0.36
-    readout = true_landing - read_err          # 读数被拉低 0.36 列 → 5.64
+    readout = true_landing - read_err          # 读数被拉低 0.36 列 → 0.64
     dead_half = 0.75
 
     fig = plt.figure(figsize=(9.6, 5.6))
     ax = fig.add_axes([0.06, 0.28, 0.90, 0.58])
-    ax.set_xlim(-0.6, 9.6)
+    ax.set_xlim(-1.0, 9.6)
     ax.set_ylim(-2.2, 2.95)
 
     # 0–9 列的一维示意条
@@ -375,24 +379,26 @@ def fig_deadzone():
     # 真实落点（黑实线）与落点读数（橙虚线）
     ax.plot([true_landing, true_landing], [0.45, 1.55], color="#1b1b1b", lw=1.8, zorder=6)
     ax.plot([readout, readout], [0.45, 1.15], color="#e67e22", lw=1.8, ls="-", zorder=6)
-    ax.annotate("真实落点：第 6 列", xy=(true_landing, 1.55), xytext=(6.18, 1.62),
+    ax.annotate("真实落点：第 %d 列" % int(round(true_landing)), xy=(true_landing, 1.55),
+                xytext=(true_landing + 0.22, 1.62),
                 fontsize=FS_SMALL, color="#1b1b1b", ha="left", va="center",
                 annotation_clip=False)
-    ax.annotate("落点读数：第 5.64 列", xy=(readout, 1.12), xytext=(5.42, 1.34),
+    ax.annotate("落点读数：第 %.2f 列" % readout, xy=(readout, 1.12),
+                xytext=(readout - 0.18, 1.34),
                 fontsize=FS_SMALL, color="#d35400", ha="right", va="center",
                 annotation_clip=False)
     # 读数偏差 0.36 列
     ax.annotate("", xy=(true_landing, 0.62), xytext=(readout, 0.62),
                 arrowprops=dict(arrowstyle="<|-|>", color="#e67e22", lw=1.3,
                                 mutation_scale=11))
-    ax.text(6.12, 0.62, "读数偏 0.36 列", ha="left", va="center",
+    ax.text(readout + 0.12, 0.62, "读数偏 0.36 列", ha="left", va="center",
             fontsize=FS_SMALL, color="#d35400")
     # 差 1 列该挪一步
     ax.annotate("", xy=(true_landing, 2.62), xytext=(paddle_col, 2.62),
                 arrowprops=dict(arrowstyle="<|-|>", color="#1b6b3a", lw=1.3,
                                 mutation_scale=11))
-    ax.text((true_landing + paddle_col) / 2.0, 2.74, "差 1 列：挡板该挪一步",
-            ha="center", va="bottom", fontsize=FS_SMALL, color="#1b6b3a")
+    ax.text((true_landing + paddle_col) / 2.0 + 0.14, 2.74, "差 1 列：挡板该挪一步",
+            ha="left", va="bottom", fontsize=FS_SMALL, color="#1b6b3a")
     # 死区半宽标注（条下方括号）
     ax.annotate("", xy=(paddle_col, -1.02), xytext=(paddle_col + dead_half, -1.02),
                 arrowprops=dict(arrowstyle="<|-|>", color="#b7950b", lw=1.1,
@@ -410,7 +416,8 @@ def fig_deadzone():
              "0.36 列读数偏差 + 0.75 列死区半宽 = 1.11 列，已经超过 1 列",
              ha="center", va="center", fontsize=FS + 0.5, color="#a93226")
     fig.text(0.5, 0.185,
-             "所以读数 5.64 落在死区里，挡板判定「不值得动」——本该挪的那 1 列被死区吃掉，球落在第 6 列，掉球。",
+             "所以读数 %.2f 落在死区里，挡板判定「不值得动」——本该挪的那 1 列被死区吃掉，球落在第 %d 列，掉球。"
+             % (readout, int(round(true_landing))),
              ha="center", va="center", fontsize=FS, color="#3f3335")
     fig.text(0.5, 0.118,
              "决策裕度：挡板已经站到接球列之后还剩下的容错余量。它一旦比 10% 的重复动作能挪动的那一下还薄，",
