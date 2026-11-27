@@ -1,11 +1,11 @@
-﻿# 演示页第八轮改动（3.3 图文并排重构 + 验收判据修正）· 独立验收脚本
+# 演示页第八轮改动（3.3 图文并排重构 + 验收判据修正）· 独立验收脚本
 # 2026-11-24 演示日当天 · 逐条落成本工单 ACCEPTANCE COMMANDS 的十三条命令
 #
 # 本轮两件事：
 #   A. 修正上一单（第七轮）第 2 条判据写错的地方：原来用 $c.IndexOf('<footer>')，
 #      而模板使用说明注释里就有一个字面量 <footer>（@707），真实 <footer> 在文件后部，
 #      于是「报告时间在页脚之前」这条对任何一版成品都恒假。本轮改成 $c.LastIndexOf('<footer>')，
-#      并把「上一版（ed5173f~1，报告信息还在页脚）必须 FAIL」写成第 3 条反向判据，
+#      并把「上一版（fb29faf~1，报告信息还在页脚）必须 FAIL」写成第 3 条反向判据，
 #      证明判别力还在，不是把判据改宽松。
 #   B. 3.3 拆成 3.3-1 / 3.3-2 / 3.3-3 三页、四张讲解图放大并与文字横向并排。
 #
@@ -62,10 +62,10 @@ Report 2 '「报告时间」在 <footer> 之前（LastIndexOf 修正版）' `
     ("报告时间@$i2 / LastIndexOf('<footer>')@$f2 / 顺带记录首处 `<footer>` 注释@$f2first")
 
 # ---------- 3. 反向判据：上一版（报告信息还在页脚）同一判据必须 FAIL ----------
-$c3 = git -C $Repo show 'ed5173f~1:breakout-minatar/slides/SLIDES_weight_space_breakout.html' | Out-String
+$c3 = git -C $Repo show 'fb29faf~1:breakout-minatar/slides/SLIDES_weight_space_breakout.html' | Out-String
 $i3 = $c3.IndexOf('报告时间')
 $f3 = $c3.LastIndexOf('<footer>')
-Report 3 '反向判别力：ed5173f~1 版同一判据必须不成立（$i > $f）' `
+Report 3 '反向判别力：fb29faf~1 版同一判据必须不成立（$i > $f）' `
     (($i3 -gt 0) -and ($f3 -gt 0) -and ($i3 -gt $f3)) `
     ("旧版 报告时间@$i3 / LastIndexOf('<footer>')@$f3，$i3 -gt $f3 = " + ($i3 -gt $f3))
 
