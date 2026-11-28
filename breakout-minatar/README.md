@@ -31,8 +31,8 @@ python code/w128b_forward.py --round k --diag results/weights/w128b_diag/w128b_r
 python code/w128b_forward.py --assemble
 python code/w128b_forward.py --ledger
 
-# 重建演示页（HTML 由 build_slides.py 生成，输出到 slides/）
-python code/build_slides.py
+# 演示页（slides/SLIDES_weight_space_breakout.html）自 2026-11-24 起以手改版为准，
+# 由人工维护，**不要再跑 code/build_slides.py 覆盖它**（该生成器为历史版本，已过时）。
 ```
 
 ## 结果表（1,000 局口径，sticky 0.1）

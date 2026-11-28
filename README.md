@@ -4,7 +4,7 @@
 
 本项目研究一个具体问题：**不经过任何梯度计算，让大语言模型直接写出一个神经网络的权重**，这条路能走多远、瓶颈在哪里。主线实验在 MinAtar Breakout 上把分数从零前向的 2.030 分迭代到带前向预算的 349.288 分（统一 1,000 局口径）。仓库另外包含四个子项目：Atari ALE Breakout 上的迁移（breakout-atari）、小型视频预测模型的 LLM 神经外科（video-diagnosis）、高斯污染注入（gaussian-contamination）、CIFAR-10 上的权重手术（cifar-surgery）。
 
-仓库链接与最终提交的 commit ID 在首次提交后补填本节：仓库于 2026-11-23 创建，建库当日尚无提交，因此这里暂不写 commit ID，避免与提交记录不符。
+仓库地址：<https://github.com/DSM-DSM/LLM-Weight-Space-Programming>。本节写入时 `main` 分支的提交为 `bc0a37c`。仓库于 2026-11-23 创建，2026-11-24 首次推送至 GitHub；此后的提交仍在同一 `main` 分支，最新提交见该仓库的提交历史页。
 
 ## 一、成员及分工
 
@@ -260,7 +260,7 @@ LLM-Weight-Space-Programming/
 
 管理方式是两层分组：项目一层按"哪个子课题"分（minatar / atari / video / 污染 / CIFAR / 环境），项目内一层按"这批文件是干什么的"分——`code / scripts / data / results / docs / slides / figs` 各占一个目录，入口脚本留在 `code/` 与 `scripts/` 的根上（读的人不必先猜它躺在哪个子目录），其余脚本与结果再按实验方向（weights、eval、probe、route_a、v2、aim、b1 等）分下去。这样做的目的是让"读代码的人"和"看结果的人"不必共用一套命名约定，也让新增一个实验方向时只需新建一个同名子目录，而不是在一个平铺目录里继续加前缀。
 
-数据与权重政策：`data/` 下的大数据（MNIST、MovingMNIST、sprite 的原始与预处理 npz）不入 git，获取与预处理命令见各项目 `data/README.md`；checkpoints 与权重 npz 按体积区分，小于 10 MB 的直接入库（主线四个容量档的权重都在 160 KB 到 755 KB 之间），不小于 10 MB 的写下载或重建说明。`_migration/` 只记录迁移过程，不入 git。
+数据与权重政策：`data/` 下的大数据（MNIST、MovingMNIST、sprite 的原始与预处理 npz）不入 git，获取与预处理命令见各项目 `data/README.md`；**`.pt` 检查点一律不入 git**（共 339 个、约 1.48 GB，首次推送时使打包体积达 935 MB，且与本政策原本写的「不小于 10 MB 的写下载或重建说明」一致，故统一按重建处理：各 `configs/*.json` 可复现对应检查点，命令行见各项目 README）。权重 `.npz` 体积很小（主线四个容量档在 160 KB 到 755 KB 之间），全部入库。`_migration/` 只记录迁移过程，不入 git。
 
 ## 八、主要结果与口径
 
