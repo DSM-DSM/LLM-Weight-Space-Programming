@@ -1,0 +1,8 @@
+# latexmkrc —— 期末报告编译配置（latexmk 会自动读取本文件）
+# 引擎 xelatex（ctex 中文），参考文献走 biblatex + biber；全部产物写入 out/，源码目录保持干净。
+$pdf_mode = 5;                       # 5 = xelatex 经 xdvipdfmx 直接出 PDF
+$out_dir  = 'out';                   # aux/bcf/bbl/PDF/日志都放 out/
+$bibtex_use = 2;                     # 参考文献变化时重跑 biber
+@default_files = ('report.tex');     # 在本目录直接运行 latexmk 即可
+$clean_ext .= ' %R.bbl %R.bcf %R.run.xml %R.bcf-SAVE-ERROR';
+$maximum_line_size = 200;            # 让日志里的长行（中文路径）不被折断

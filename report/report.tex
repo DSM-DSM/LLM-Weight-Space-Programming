@@ -1,0 +1,381 @@
+% !TEX program = xelatex
+% report.tex —— 《数据科学中的计算机技能 I》期末报告（中文送审稿）
+% 编译：在本目录运行 latexmk（配置见 latexmkrc；中间产物与 PDF 一律写入 out/）
+% 图件：figures/（索引与数据出处见 figures/README.md）
+\documentclass[zihao=5,a4paper]{ctexart}
+\usepackage[top=1.9cm,bottom=2.1cm,left=2.0cm,right=2.0cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{xspace}
+\usepackage[backend=biber,style=numeric,sorting=none,maxnames=3,giveninits=true,doi=false,isbn=false]{biblatex}
+\usepackage[hidelinks]{hyperref}
+\addbibresource{reference.bib}
+
+% ---------- 版式：标题、图表注、参考文献都压紧一点，给 8 页留余量 ----------
+\ctexset{
+    section={format=\large\bfseries,beforeskip=7pt plus 2pt minus 1pt,afterskip=4pt plus 1pt},
+    subsection={format=\normalsize\bfseries,beforeskip=6pt plus 2pt minus 1pt,afterskip=2pt plus 1pt}}
+\captionsetup{font={footnotesize,stretch=1.1},labelfont=bf,skip=3pt}
+\renewcommand*{\bibfont}{\footnotesize\linespread{1.1}\selectfont}
+\setlength{\bibitemsep}{0.5pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\parskip}{1pt}
+\linespread{1.3}                                   % 正文行距：1.3 倍（约等于 Word 的 1.5 倍行距）
+\hypersetup{pdftitle={LLM 权重空间编程：期末报告},pdfauthor={俞锦越}}
+\pagestyle{plain}                    % 页码居中放页脚；不用 ctexart 默认页眉（会把英文标题强转大写）
+
+% ---------- 代码排版（XeLaTeX + ctex，中文注释走 CJK 字体）----------
+\lstset{
+    language=Python,basicstyle=\ttfamily\footnotesize\linespread{1.0}\selectfont,columns=flexible,keepspaces=true,
+    breaklines=true,breakatwhitespace=false,showstringspaces=false,
+    keywordstyle=\color{blue!70!black},commentstyle=\color{green!35!black},
+    stringstyle=\color{orange!70!black},numbers=left,numberstyle=\tiny\color{gray},
+    xleftmargin=1.8em,frame=single,rulecolor=\color{gray!40},aboveskip=4pt,belowskip=4pt}
+
+% 常用简写
+\newcommand{\ds}{\texorpdfstring{DeepSeek\xspace}{DeepSeek }}
+\newcommand{\dsh}{\texorpdfstring{DeepSeek Harness\xspace}{DeepSeek Harness }}
+
+\title{\vspace{-1.6cm}\Large LLM 权重空间编程：用 \ds 与 \dsh 直写游戏网络权重、\\[2pt]诊断受损的视频预测模型\vspace{-0.3cm}}
+\author{\normalsize 俞锦越（学号 2026001411）\\[2pt]\small 《数据科学中的计算机技能 I》期末报告 \quad 2026 年 12 月}
+\date{}
+
+\begin{document}
+    \maketitle
+    \vspace{-0.6cm}
+
+    \begin{center}
+        \begin{minipage}{0.96\textwidth}
+            \small\textbf{摘要}\quad
+            不经过任何梯度计算，让大语言模型直接写出一个小网络的全部权重。本项目以 DeepSeek-V4.1-Flash 为生成端、\dsh 为编排端，复现了 Takehi 等人的“权重空间编程”实验\cite{takehi2026wsp}：零前向口径下只拿到 2.030 分，是博客 517.4 分的 0.39\%；在 50 次前向预算下，128 单元网络从初建 11.940 分经一次诊断跃迁到 325.935 分，1{,}000 局终评 349.288 分，同配置的 PPO 训练 1 亿步是 20.120 分。报告拆解了其中两段会话：第 0$\to$1 轮，94.5\% 的掉球只差一列，模型把病因定在合取太软并换成硬合取，拿到 $+313.995$ 分；第 1$\to$2$\to$3 轮，模型改一个旋钮、崩掉、自行诊断后撤回。同容量消融显示每一族构造都在扛分。第二部分把同一思路用于受损模型的诊断：对 856{,}712 参数的视频预测模型注入 GroupNorm 缩放、SVD 低秩截断、幅度剪枝三种缺陷，两种模型只看权重统计做出 6/6 正确的盲诊断（\ds 占 3 次），确定性修复代码在 GroupNorm 缩放上把 MSE 从 0.040315 拉回 0.007581，与干净模型只差 $4\times10^{-10}$；低秩与剪枝两种缺陷诊断正确，但修复没有优于随机对照。
+
+            \textbf{关键词}\quad 权重空间编程；DeepSeek Harness；MinAtar Breakout；模型诊断；无数据修复
+        \end{minipage}
+    \end{center}
+    \vspace{-0.2cm}
+
+
+    \section{问题背景与项目概览}
+
+    首先交代问题的来历。训练一个能玩 Atari 游戏的小型神经网络，通常要一亿步强化学习。Takehi 等人的博客报告了另一个办法：让大语言模型阅读网络结构、直接写出全部权重，中间不经过一次梯度计算，在 MinAtar Breakout 上得到 517.4 分；同尺寸的 PPO 训练一亿步是 15.8 分，五亿步是 25.3 分\cite{takehi2026wsp}。博客发布后一个多月出现了上百个复现，没有一条明确复现出 517.4。本项目要回答的是：换掉生成模型与编排框架（DeepSeek + \dsh），这条路能否复现；如果能，差距在哪里、怎么补；“把权重当成可读可写的数据”还能用到哪里。
+
+    其次说清一个口径。零前向（写完不许看结果）和给前向预算（允许在环境里跑若干局再改）是两种设定。本项目两条都测了，高分全部来自后者，后文逐处标注。项目含五个子项目，本报告只讲其中两个：MinAtar Breakout 上的权重直写（第 3 节），和小型视频预测模型的诊断与无数据修复（第 4 节）。Atari ALE 迁移、二维高斯污染注入、CIFAR-10 权重手术三个延伸实验只在第 5 节作为结论的边界提到。
+
+    最后说明计算开销在哪里。权重直写没有反向传播，也没有优化器状态，开销只有三块：模型产出构造代码的 token 成本、前向评测的墙钟时间（200 局在 CPU 上 3$\sim$60 秒，1{,}000 局终评约 1$\sim$6 分钟），以及每轮的诊断分析。一次完整实验是 50 轮 $\times$ 200 局 $=$ 10{,}000 局经验；对照的 PPO 是每臂 1 亿步、3 个种子，两者经验量差四个数量级。实测墙钟：四个容量档的 50 轮前向并发约 44.1 分钟，PPO 每臂约 5.24 小时（3 臂并发）。
+
+
+    \section{场地与工具}
+
+    游戏、网络、评测口径、PPO 对照和软硬件的取值列在表~\ref{tab:setup} 里，后文所有数字都基于这套设置。MinAtar 是 Atari 的紧凑重实现\cite{young2019minatar}，PPO 对照\cite{schulman2017ppo}的超参与训练反馈的口径一致。
+
+    \begin{table}[htbp]
+                \centering\footnotesize\linespread{1.0}\selectfont\setlength{\tabcolsep}{4pt}
+            \caption{实验设置一览（取值均为实测值或脚本中的字面值）}
+            \label{tab:setup}
+            \begin{tabular}{l >{\centering\arraybackslash}p{3.0cm} >{\centering\arraybackslash}p{5.9cm} >{\centering\arraybackslash}p{4.6cm}}
+                \toprule
+                类别 & 项目 & 取值 & 说明 \\
+                \midrule
+                游戏 & 画面状态 & $10\times10\times4$ 布尔张量 & 挡板、球、轨迹、砖块四层；MinAtar 1.0.15，仓库内逐行等价副本 \\
+                 & 动作数 & 6 个，有效 3 个 & 不动、左、右 \\
+                \midrule
+                网络 & 输入编码 & $10\times10\times6$ 语义通道，展平 600 维 & 本项目实现（\texttt{encode6.py}），非原生 400 维 \\
+                 & 结构 & $600\to128\to128\to6$，隐层 tanh & 参数量逐层（含偏置）$76{,}928+16{,}512+774=94{,}214$ \\
+                \midrule
+                评测口径 & 局数与采样 & 5 seed $\times$ 200 局 $=$ 1{,}000 局，softmax 采样 & \texttt{env.reset(seed=1000+k)} \\
+                 & sticky action 概率 & 0.1 & 与训练反馈口径一致 \\
+                 & 单局步数上限 & 10{,}000 步 & 跑满记为触顶 \\
+                \midrule
+                PPO 对照 & 折扣 $\gamma$ / GAE $\lambda$ & 0.99 / 0.95 & \\
+                 & clip / 熵系数 / 值函数系数 & 0.2 / 0.01 / 0.5 & \\
+                 & 学习率 & $2.5\times10^{-4}$ & 全程恒定 \\
+                 & rollout $\times$ minibatch $\times$ epoch & 2048 $\times$ 256 $\times$ 4 & \\
+                 & 训练预算 & 1 亿步，每档 3 个种子 & 取评测最好者 \\
+                \midrule
+                硬件与软件 & PPO 训练 & 双 RTX 4090D，PyTorch 2.12.1+cu130 & \\
+                 & MinAtar 评测 & Linux 评估机（CPU），numpy 2.2.6，minatar 1.0.15 & \\
+                 & 视频线 & 远端 Linux 评估机 + 本机 RTX 5090 Laptop（24 GB） & 两次同臂指标绝对差 $\le1.4\times10^{-8}$ \\
+                \bottomrule
+            \end{tabular}
+    \end{table}
+
+    生成端是 DeepSeek-V4.1-Flash（DeepSeek 模型族\cite{deepseek2024v3}），负责写出权重构造和每轮的修改方案；编排端是 \dsh 的 worker 会话，负责改构造器、跑对局、汇总反馈、落盘留痕。实验以工单派发，管理会话写任务书，worker 会话一口气做完 50 轮再交付。评测和训练反馈分开，避免自证；600 维编码不是 MinAtar 原生 400 维，和博客 517.4 的对比只能读作“布局相似条件下的复刻”。
+
+
+    \section{权重直写：\dsh 如何一步步写出 Breakout 的网络权重}
+
+    \subsection{闭环：任务书、每轮动作与预算硬约束}
+
+    本节拆解的是 2026-11-21 派发的工单 079b1494：“补全 w128 缺失的两个关键构造（相位例外、方向墙修正）并把回弹族真正接进输出层，看 128 单元能否超过 96 单元的 287.894。”任务书给模型的信息分八条：任务定位（按给定骨架在权重空间里编程，全程不训练）、诊断起点（给一份带缺陷的既有权重，先定位再改）、网络与输入编码、评测口径（要求每轮按当轮分数水平现场估计噪声带）、逐轮记录项与判据、自证要求（中间表示对目标物理量的相关性阈值）、单元分配建议，以及硬纪律（禁止训练、梯度与随机搜索；前向预算严格受限且逐次留痕；未达标须如实报告）。
+
+    每一轮，worker 会话执行固定的三个动作：\textcircled{\scriptsize 1} 改 \texttt{w128b\_build.py} 里的构造常数并重建权重；\textcircled{\scriptsize 2} 运行 \texttt{w128b\_forward.py -{}-round k}，跑 200 局，得到十项读数（平均分与标准差、步数分布、动作频率、球在挡板左/中/右时的动作分布、掉球列分布、挡板停留、落点误差五档、死区反馈、落点预测保真度、掉球瞬时归因）和触顶统计；\textcircled{\scriptsize 3} 写诊断与改动，记入台账。噪声带每轮现场估计，$\text{band}=1.96\,\cdot\,\text{sd}/\sqrt{200}$，可分阈值取 $\text{band}/2$，改动落在带内一律记“不可分”。前向硬上限 50 次，\texttt{w128b\_forward.py} 对超过上限或重复轮次直接拒绝运行。
+
+    模型没有逐个写出 94{,}214 个数字，它写的是构造器：权重是结构常数的解析函数（tanh 线性形、阈值阶梯、饱和合取掩膜），校准只允许解方程。每轮改权重，实际改的是几行公式，可以逐项审计。
+
+    \subsection{50 轮全貌：一次大跃迁，四十九轮精修}
+
+    \begin{figure}[htbp]
+                \centering
+            \includegraphics[width=0.86\textwidth]{figures/fig_w128b_50rounds.png}
+            \caption{$600\to128\to128\to6$ 网络 50 轮前向的得分轨迹。横轴为前向轮次（第 0 轮 $=$ 补全版初建），纵轴为该轮 200 局平均得分；蓝色虚线为严格同配置 PPO（94{,}214 参数、1 亿步、3 个训练种子取最优）的 1{,}000 局评测均值 20.120；灰色虚线为候选 A 的 10 次重复读数均值 346.9，标准 1{,}000 局终评 349.288。数据读自 \texttt{w128b\_rounds.json} 与 \texttt{ppo\_600\_wide.json}。}
+            \label{fig:rounds}
+    \end{figure}
+
+    第 0 轮 11.940 分，第 1 轮跳到 325.935，此后 49 轮都在 250$\sim$380 之间精修：最好的单轮是第 35 轮 379.655，末 10 次同权重重复读数落在 309.9$\sim$379.3（均值 346.9），标准 1{,}000 局终评 349.288。分数几乎全部来自第 1 轮那一次找对机制错误，后 49 轮多出来的前向主要买到了诊断，没有买到更多次试对。下面拆解第 0$\to$1 轮和第 1$\to$3 轮。
+
+    \subsection{拆解一（第 0\texorpdfstring{$\to$}{→}1 轮）：从“掉球全在最左列”到“硬合取”}
+
+    \begin{figure}[htbp]
+                \centering
+            \begin{subfigure}[b]{0.40\textwidth}
+                        \centering
+                    \includegraphics[width=\textwidth]{figures/fig_minatar_landing.png}
+                    \caption{落点读数 $=$ 球现在第几列 $+$ 还要飞几帧（撞墙先折返）}\label{fig:landing}
+            \end{subfigure}\hfill
+            \begin{subfigure}[b]{0.44\textwidth}
+                        \centering
+                    \includegraphics[width=\textwidth]{figures/fig_minatar_deadzone.png}
+                    \caption{死区：读数偏 0.36 列后 $1-0.36=0.64<0.75$，判为“不值得动”}\label{fig:deadzone}
+            \end{subfigure}
+            \caption{第 0 轮病因的两个概念。左：落点读数与挡板当前列之差决定挡板挪不挪；右：软合取累积的 0.36 列偏差把“差 1 列”的正确修正推进了死区。轨迹与落点由真实 \texttt{act('n')} 在 \texttt{env/minatar\_breakout.py} 上逐帧推进得到；死区半宽 0.75 列取自日志原文。}
+            \label{fig:concepts}
+    \end{figure}
+
+    表~\ref{tab:steps} 按时间顺序列出四轮里 Harness 的动作、模型看到的读数和模型给出的判断。
+
+    \begin{table}[htbp]
+                \centering\footnotesize\linespread{1.0}\selectfont\setlength{\tabcolsep}{3pt}
+            \caption{第 0$\sim$3 轮逐轮拆解（读数均为 200 局均值）}
+            \label{tab:steps}
+            \begin{tabular}{>{\centering\arraybackslash}p{0.45cm} >{\centering\arraybackslash}p{3.7cm} >{\centering\arraybackslash}p{4.1cm} >{\centering\arraybackslash}p{3.5cm} >{\centering\arraybackslash}p{1.3cm}}
+                \toprule
+                轮 & Harness 执行的动作                      & 模型看到的读数                                      & 模型的判断与改动      & 结果      \\
+                \midrule
+                0 & 按任务书写补全版构造，跑前向                     & 11.940；掉球 200/200；掉球列 88\% 在第 0 列、8\% 在第 9 列 & 记录读数，诊断留给下一轮  & 11.940  \\
+                1 & 改 $K_c$、$K_{off}$、上升阶梯与回弹权重，重建并跑前向 & 瞬时归因：“差 1 列、最后一帧没动”占 94.5\%                  & 合取太软；硬化合取     & 325.935 \\
+                2 & 把瞄准点沿运动方向前移 0.25 列，跑前向             & 上一轮“挡板到位却被最后一帧挪开”34.8\%、sticky 47.2\%        & 决策裕度太薄，给粘性留余量 & 33.060  \\
+                3 & 撤回上一轮改动，跑前向                        & 200/200 掉球，98 次在第 0 列，“差 1 列没动”80\%          & lead 是有偏旋钮，撤回 & 351.805 \\
+                \bottomrule
+            \end{tabular}
+    \end{table}
+
+    第 0 轮 200 局平均 11.940 分（标准差 14.377，噪声带 $\pm1.99$），200 局全部掉球。掉球集中得反常：掉球列分布 $[176,1,2,3,0,0,2,0,0,16]$，176 球（88\%）从画面最左边的第 0 列漏掉，16 球（8\%）从第 9 列漏掉，中间八列只有 8 球；瞬时归因里“挡板差 1 列、最后一帧没动”占 0.9450。
+
+    第 1 轮的诊断把病因定在“合取太软”（沿用了 $K_c=1.0$）。软合取在折返边界（球正好落到第 0 列或第 9 列）只饱和到 $-0.95$，24 个单元累积出 $+0.36$ 列的读数偏差；$0.36$ 加上死区半宽 $0.75$ 已经超过 1 列，“差 1 列”的正确修正于是被死区吞掉。图~\ref{fig:landing} 与图~\ref{fig:deadzone} 对应这两个量：落点读数 $=$ 球列 $+$ 剩余帧数（撞墙先折返），它与挡板列之差决定挡板挪不挪；读数偏 0.36 列后 $1-0.36=0.64<0.75$，挡板就判为“不值得动”。
+
+    改动是：$K_c\ 1.0\to6.0$、$K_{off}\ 40\to150$（要求 $K_{off}>K_c\cdot\max|\Sigma h_1|\approx60$）、阈值软化 $k_s\ 0.55\to0.60$、上升相阶梯由 6 阈值 $\times$ 1.8 列改成 12 阈值 $\times$ 0.9 列、回弹族接线权重 $0.20\to0.05$、关闭深度切换。读数 325.935（标准差 260.456，噪声带 $\pm36.10$），与上一轮差 $325.935-11.940=+313.995$，远超半带 $\pm18.05$；同一批折返帧的读数偏差由 $+0.36$ 列降到 0.00 列；合成状态上上升相读数精度由 0.673 提到 0.796。自证四项：h2 对落点列 $R^2=0.7264$（只用球列 0.0318、原始 600 维 $-0.6595$）、对回弹点列 $R^2=0.8185$、w3 对回弹族权重 $L_1=34.6>0$、下降相一致率 0.9778。
+
+    \subsection{拆解二（第 1\texorpdfstring{$\to$}{→}2\texorpdfstring{$\to$}{→}3 轮）：改一个旋钮、崩了、自己撤回}
+
+    \begin{figure}[htbp]
+                \centering
+            \includegraphics[width=0.36\textwidth]{figures/fig_trial_025.png}
+            \caption{试错的一轮：第 1 轮 325.935 $\to$ 第 2 轮把瞄点提前 0.25 列后崩到 33.060 $\to$ 第 3 轮自行诊断出原因并撤回，回到 351.805。读数取自 \texttt{w128b\_rounds.json} 第 1/2/3 轮；一崩一撤之间没有人工干预。}
+            \label{fig:trial}
+    \end{figure}
+
+    第 1 轮的掉球归因里，“挡板已站到接球位、却被最后一帧动作挪开”占 34.8\%，“最后一帧被 10\% 的重复动作粘住”占 47.2\%。模型判断决策裕度太薄，把瞄准点朝运动方向多推 0.25 列（lead $0\to0.25$），想给粘性留余量。结果崩了：33.060 分，200 局全掉，98 球从第 0 列漏。
+
+    第 3 轮它自己找到了原因：lead 只抬 logit$_3$、只压 logit$_1$（$b_3[3]\mathrel{+}=2C_c\cdot\text{lead}$、$b_3[1]\mathrel{-}=2C_c\cdot\text{lead}$），等于整体偏右，左墙附近的左移修正被抑制，局面回到第 0 轮那种“球落在第 0 列、挡板在第 1 列不动”的形态。它把 lead 记为“有偏旋钮”并撤回，读数 351.805。撤回后的权重 md5（\texttt{7e72153b10d9}）与第 1 轮完全相同，这一轮因此成了第 1 轮配置的第二次独立读数，可以当噪声尺。
+
+    \subsection{自证：关掉一项就塌，说明它真在扛分}
+
+    \begin{figure}[htbp]
+                \centering
+            \includegraphics[width=0.84\textwidth]{figures/fig_ablation_wall.png}
+            \caption{左：同容量消融，把每一族读数逐项归零看分数塌多少（单元一个不少、参数仍 94{,}214）；柱上数字为相对 1{,}000 局终评 349.288 的逐级差：$349.288-119.540=229.748$、$119.540-64.330=55.210$、$64.330-3.320=61.010$。右：“方向墙修正”拆的就是那三帧：球撞左墙不掉格，方向从“左上”翻成“右上”；不修正时落点会被估到墙的镜像位置。}
+            \label{fig:ablation}
+    \end{figure}
+
+    分数到 250$\sim$350 之后，单轮读数自带 $\pm32\sim\pm40$ 的噪声，“涨了三十分”不算涨。模型改用消融自证：参数一个不动，逐项关掉构造，看分数塌多少（表~\ref{tab:ablation}）。
+
+    \begin{table}[htbp]
+                \centering\footnotesize\linespread{1.0}\selectfont\setlength{\tabcolsep}{4pt}
+            \caption{同容量消融（原始读数与逐行算式；差值落在当轮半带内的记为不可分辨）}
+            \label{tab:ablation}
+            \begin{tabular}{lcccc}
+                \toprule
+                关掉什么                       & 参考轮读数   & 消融读数    & 算式                        & 可分辨 \\
+                \midrule
+                相位例外（关掉后行差为 0 的接球帧被误判为下降相） & 303.650 & 119.540 & $303.650-119.540=184.110$ & 是   \\
+                方向墙修正（关掉后撞墙停留帧方向恒判 $+1$）   & 303.650 & 64.330  & $303.650-64.330=239.320$  & 是   \\
+                上升相四族（48 个单元读数归零）          & 344.365 & 3.320   & $344.365-3.320=341.045$   & 是   \\
+                回弹族接线（$0.05\to0$）          & 344.365 & 328.460 & $344.365-328.460=15.895$  & 否   \\
+                \bottomrule
+            \end{tabular}
+    \end{table}
+
+    三族各管一种“球走到边缘位置就被算错”的情形。相位例外管接球那一帧：行差为 0 时若按“球在下落”处理，落点估计会退化成挡板当前位置。方向墙修正管球贴墙停留的几帧（图~\ref{fig:ablation} 右）。上升相四族管球撞砖后往上飞的四种方向组合。回弹族那一行是负结果：固定回弹深度时回弹点族与落点族仿射等价（$L=c_b+s(8-b)$ 恒成立），接线本身不换分，模型在日志里写明了这一点。还有一处合成状态测不出来：关掉相位例外与方向墙修正后，合成状态一致率仍是 0.9778，因为这两类帧根本不在合成网格里，只能由前向量出。
+
+    \subsection{主要结果}
+
+    \begin{table}[htbp]
+                \centering\footnotesize\linespread{1.0}\selectfont\setlength{\tabcolsep}{4pt}
+            \caption{MinAtar Breakout 各方法的 1{,}000 局原始读数（5 seed $\times$ 200 局，sticky 0.1，单局上限 10{,}000 步）}
+            \label{tab:main}
+            \begin{tabular}{lcccc}
+                \toprule
+                方法                            & 参数量      & 经验量        & 分数      & 95\% 置信区间          \\
+                \midrule
+                随机策略                          & ---      & 0          & 0.512   & [0.466, 0.558]     \\
+                手工 PD 控制律                     & 1{,}634  & 人设计        & 11.040  & [10.313, 11.767]   \\
+                \ds 零前向（600 维，最好）             & 20{,}486 & 0          & 2.030   & ---                \\
+                PPO 400 维，1 亿步（best-of-3）     & 14{,}119 & 1 亿步       & 21.378  & ---                \\
+                PPO 600 维，1 亿步（best-of-3）     & 94{,}214 & 1 亿步       & 20.120  & ---                \\
+                \dsh 直写 32 单元 $\times$ 50 前向  & 20{,}486 & 10{,}000 局 & 119.176 & [110.716, 127.636] \\
+                \dsh 直写 96 单元 $\times$ 50 前向  & 67{,}590 & 10{,}000 局 & 323.166 & [307.315, 339.017] \\
+                \dsh 直写 128 单元 $\times$ 50 前向 & 94{,}214 & 10{,}000 局 & 349.288 & [332.448, 366.128] \\
+                博客 Astra，零前向（他人结果）            & 20{,}486 & 0          & 517.4   & ---                \\
+                \bottomrule
+            \end{tabular}
+    \end{table}
+
+    从表~\ref{tab:main} 的原始值直接算：本项目最好成绩相对同配置 PPO，$349.288-20.120=+329.168$，即 $349.288\div20.120=17.36$ 倍；相对 PPO 400 维最好成绩，$349.288\div21.378=16.34$ 倍；相对随机策略，$349.288-0.512=+348.776$。128 单元相对 96 单元 $349.288-323.166=+26.122$，但把 5 个 seed 当独立块按 $t(4)$ 算区间时两者重叠，取保守读法：同一水平带，不宣称 128 更强。与博客只作并列：$349.288\div517.4=67.5\%$；零前向口径下 $2.030\div517.4=0.39\%$，两者差两个数量级。容量本身不是瓶颈：32 单元 119.176 高于 64 单元的 58.590（50 次前向，单次 200 局读数），而同一份 94{,}214 参数从构造残缺的 58.593 走到 349.288，比值 5.96 倍。
+
+    \begin{figure}[htbp]
+                \centering
+            \includegraphics[width=0.66\textwidth]{figures/fig_demo_strip.png}
+            \caption{用写出的权重直接打游戏的四帧实录（第 1 局第 10/1000/2000/3000 步，左上角为实时得分与步数）：全程没有训练、微调或额外搜索，每一帧的动作都由那 94{,}214 个数字算出。抽自演示动图 \texttt{slides/demo\_breakout.gif} 的第 0/99/199/299 帧。}
+            \label{fig:demo}
+    \end{figure}
+
+    图~\ref{fig:demo} 里挡板会提前往落点方向移动，不追着球跑，对应的就是“落点 $=$ 球列 $+$ 帧数”这条读数。
+
+
+    \section{视频预测模型的诊断：投毒方法与 \ds 的解决思路}
+
+    \subsection{被诊断的对象}
+
+    病人是一个在 sprite 短剧数据上训练好的小型视频预测网络 MiniSimVP（SimVP 的精简版\cite{gao2022simvp}）：输入 4 帧、预测后 8 帧，$64\times64$ 灰度；7 层 Conv2d 与 6 层 GroupNorm\cite{wu2018groupnorm}，共 856{,}712 个参数。验证集 300 条，干净模型的 MSE 0.0075805300、SSIM 0.9228650610、PSNR 21.224。要回答的是：模型被人在权重空间里弄坏之后，\ds 只读权重能否定位病因，并开出不用数据的修复处方。
+
+    \subsection{三种投毒方法}
+
+    \begin{table}[htbp]
+                \centering\footnotesize\linespread{1.0}\selectfont\setlength{\tabcolsep}{2.5pt}
+            \caption{三种权重空间投毒：操作、强度与损坏后的原始指标（clean 列对三种缺陷相同）}
+            \label{tab:inject}
+            \begin{tabular}{>{\centering\arraybackslash}p{1.3cm} >{\centering\arraybackslash}p{4.6cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{1.65cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{1.65cm}}
+                \toprule
+                缺陷   & 操作与位置                                                      & 改动元素（占比）           & clean MSE & damaged MSE & clean SSIM & damaged SSIM \\
+                \midrule
+                低秩截断 & \texttt{svd\_lowrank}，\texttt{mid.0}，秩比 0.15（秩 $192\to29$） & 331{,}776（38.73\%） & 0.0075805 & 0.0075959 & 0.92287 & 0.92086 \\
+                幅度剪枝 & \texttt{magnitude\_prune}，\texttt{enc2.0.weight}，置零 50\%   & 82{,}944（9.68\%）   & 0.0075805 & 0.0075868 & 0.92287 & 0.92272 \\
+                增益缩放 & \texttt{gn\_gain\_rescale}，6 个 GroupNorm 增益 $\times0.1$    & 672（0.08\%）        & 0.0075805 & 0.0403150 & 0.92287 & 0.25153 \\
+                \bottomrule
+            \end{tabular}
+    \end{table}
+
+    三种缺陷分别模拟三类真实的“坏法”：低秩压缩或奇异值截断、幅度剪枝\cite{zhu2018prune}把小权重清零、归一化增益被误缩放。MSE 增量按 damaged $-$ clean 逐行相减：增益缩放 $0.0403149850-0.0075805300=+0.0327344550$，低秩 $+0.0000153518$，剪枝 $+0.0000062591$。三者强度不可比：增益缩放改动的元素最少（672 个）却伤害最重，另两种在规定强度下损伤轻微，后文恢复率要带着这一点读。
+
+    \subsection{盲诊断：DeepSeek 只看权重统计，6/6 答对}
+
+    诊断输入只有两样：架构描述，以及每个参数张量的九项统计（形状、元素数、均值、总体标准差、Frobenius 范数、零元素比例、前三个奇异值、数值秩、有效秩）的 current/original 两列。没有验证图像、没有指标、没有缺陷名与受损位置。输出被 Schema 钉死为一个 JSON 对象（缺陷类型、位置、严重度、不超过 100 字的依据、一句修复建议、置信度）。整条流水线由 \dsh 的 worker 会话分三段执行：\texttt{prepare} 注入三种缺陷并生成统计，\texttt{diagnose} 调用模型，\texttt{finalize} 评测并独立复核。
+
+    API 记录（\texttt{llm\_calls} 目录下各 JSON 的 \texttt{reasoning\_content} 字段）保留了模型的推理原文。下面把 \ds 对两种缺陷的推理链按步骤拆开，引文为意译。
+
+    增益缩放。\textcircled{\scriptsize 1} 逐层比较卷积权重的 current 与 original，所有统计完全一致、零元素比例全为 0，不是低秩也不是剪枝；\textcircled{\scriptsize 2} 看六个 GroupNorm 增益张量，current 均值约 0.10、original 约 1.0，标准差恰为原来的 $1/10$，Frobenius 由 7.26655 降到 0.72665，六个张量同步缩至 0.1 倍、偏置不变；\textcircled{\scriptsize 3} 判定 \texttt{gn\_scale}、位置 \texttt{all\_gn}、严重度 severe（量级变化达一个数量级）；\textcircled{\scriptsize 4} 处方：六个增益张量全部乘以 10，置信度 1.0。
+
+    低秩截断。\textcircled{\scriptsize 1} 逐层比较，只有 \texttt{mid.0.weight} 变化，六个 GN 增益不变，排除另两类；\textcircled{\scriptsize 2} 前三个奇异值几乎不变、零元素比例仍为 0，不是剪枝；\textcircled{\scriptsize 3} 数值秩 $192\to29$、Frobenius $16.104\to13.212$，能量比 $(13.2116/16.1041)^2=0.673$，损失 32.7\% 的谱能量，符合 SVD 截断；\textcircled{\scriptsize 4} 判定 \texttt{lowrank}、\texttt{mid.0}、严重度 moderate（秩掉了 85\% 但前三个主方向完好），置信度 0.99。
+
+    六次盲诊断（3 种缺陷 $\times$ 2 个模型，另一模型为 Kimi K3.1-Pro）的类型与位置全部命中，置信度均不低于 0.99，没有出现低置信度或 unknown。处方方向对了，修不修得好取决于执行粒度。
+
+    \subsection{修复代码：确定性执行、只动处方指定的参数、3\% 编辑预算}
+
+    \ds 的角色被限在“开处方”：它不能写代码，也不能碰原始权重张量。修复由确定性代码按诊断映射执行（\texttt{v1\_core.py} 的 \texttt{llm\_repair}），先按 \texttt{defect\_type}/\texttt{layer} 选出参数，再在候选改动里只落实绝对变化最大的前 3\%（25{,}701 个元素；GN 只有 672 个增益）。随机对照臂编辑的元素数与它相同。
+
+    \begin{lstlisting}[caption={\texttt{llm\_repair} 的核心：按诊断选参数、按类型选算法、按预算截断（节选自 \texttt{v1\_core.py}，注释为原文）},label={lst:repair}]
+targets = _target_names(output, defect_type, layer)   # 严格按 LLM 的 defect_type/layer 选参数，不读 ground truth
+for name in targets:
+    reference = original_stats[name]
+    if defect_type == "lowrank":
+        candidate, detail = _lowrank_candidate(output[name], reference)
+    elif defect_type == "gn_scale":
+        scale = reference["frobenius"] / float(output[name].float().norm())   # 按原始增益范数比例恢复
+        candidate = output[name] * scale
+# 在目标参数的全量候选中只落实绝对变化最大的前 budget 个元素（3% = 25,701）
+deltas = torch.cat([(candidates[name] - output[name]).reshape(-1).abs() for name in targets])
+threshold = torch.topk(deltas, budget, largest=True).values[-1]
+    \end{lstlisting}
+
+    三种修复算法的差别在于丢失的信息能不能由统计量约束。增益缩放可逆：逐通道乘以原始范数与当前范数之比，实测因子 9.9999994$\sim$10.0000007。低秩截断丢失了尾部奇异向量，只能近似：保留现有谱方向，用残差能量 $r=\lVert W\rVert_F^2-\sum_{i\le r}\sigma_i^2$ 外推被截断的尾部，衰减率取相邻奇异值比的最近 8 个的中位数，尾部按几何衰减生成后整体缩放到残差能量，并施加单调上限。剪枝用无数据矩阵补全：以非零元素为观测，秩 8 的软填补迭代 20 次，只填零位置，最后仅调整填补位置，使全张量的均值与二阶矩匹配原始统计。
+
+    \begin{lstlisting}[caption={低秩的无数据谱修复核心（节选自 \texttt{\_lowrank\_candidate}）：保留谱方向，外推被截断的尾部},label={lst:lowrank}]
+residual = reference["frobenius"] ** 2 - float(kept.pow(2).sum())   # 被截断的尾部能量
+ratios = kept[1:rank] / kept[:rank - 1].clamp_min(1e-12)
+decay = float(ratios[-min(8, len(ratios)):].median().clamp(0.05, 0.995))   # 相邻奇异值比的中位数
+raw = kept[rank - 1] * torch.pow(torch.tensor(decay), torch.arange(1, tail_n + 1).float())
+tail = raw * math.sqrt(residual / float(raw.pow(2).sum()))             # 尾部缩放到残差能量
+kept = torch.cat([kept[:rank], tail])
+candidate = (u[:, :len(kept)] * kept) @ vh[:len(kept)]
+    \end{lstlisting}
+
+    \subsection{结果：一种修到上限，两种没有修好}
+
+    \begin{figure}[htbp]
+                \centering
+            \includegraphics[width=0.78\textwidth]{figures/fig_video_contact.png}
+            \caption{视频预测模型修复前后的逐帧对比（walk / run / jump / teleport 四个动作）：左为原始模型，中为把 6 个 GroupNorm 增益缩小 10 倍之后，右为把权重交给 \ds 诊断再按处方改回来。中格整片发灰是生成崩坏的典型形态，右格与左格肉眼已难区分。}
+            \label{fig:contact}
+    \end{figure}
+
+    \begin{table}[htbp]
+                \centering\footnotesize\linespread{1.0}\selectfont\setlength{\tabcolsep}{5pt}
+            \caption{三种缺陷下五种状态的原始指标（300 条验证样本，单次评测 seed $=$ 0；\ds 臂与另一模型臂数值相同，此处列 \ds 臂）}
+            \label{tab:repair}
+            \begin{tabular}{lccccc}
+                \toprule
+                缺陷   & 指标   & 不修复       & 随机同预算     & \ds 处方    & oracle（上限） \\
+                \midrule
+                增益缩放 & MSE  & 0.0403150 & 0.0403246 & 0.0075805 & 0.0075805  \\
+                & SSIM & 0.25153   & 0.25149   & 0.92287   & 0.92287    \\
+                \midrule
+                低秩截断 & MSE  & 0.0075959 & 0.0075978 & 0.0076048 & 0.0075805  \\
+                & SSIM & 0.92086   & 0.92038   & 0.91913   & 0.92287    \\
+                \midrule
+                幅度剪枝 & MSE  & 0.0075868 & 0.0075887 & 0.0077406 & 0.0075805  \\
+                & SSIM & 0.92272   & 0.92249   & 0.92138   & 0.92287    \\
+                \bottomrule
+            \end{tabular}
+    \end{table}
+
+    从表~\ref{tab:repair} 逐行读。增益缩放上，\ds 处方的 MSE 与 oracle 完全相等：$0.0403150-0.0075805=0.0327345$ 被全部补回，恢复率
+    \begin{equation*}
+        \frac{0.0403149850-0.0075805304}{0.0403149850-0.0075805300}=1.000000,
+    \end{equation*}
+    与干净模型只差 $4\times10^{-10}$；随机同预算几乎没动（0.0403246）。
+
+    低秩和剪枝两条是负结果。低秩那条 MSE 由 0.0075959 升到 0.0076048（$+0.0000089$），SSIM 由 0.92086 降到 0.91913，比不修复还差，也没有优于随机（0.0075978）；剪枝那条 $0.0077406-0.0075868=+0.0001538$，同样更差。原因在投毒强度：这两种缺陷在规定强度下损伤本来就轻，MSE 增量只有 $10^{-5}\sim10^{-6}$ 量级，恢复率的分母极小；低秩丢掉的奇异向量、剪枝清零的原值又都无法由九项统计唯一确定，近似修复带来的扰动超过了它补回的东西。
+
+    \subsection{延伸：把处方关进 Schema 的手术闭环}
+
+    同一思路还有一个更大规模的版本，叫“神经外科闭环”。病人换成在域 A（自研双目标 MNIST\cite{lecun1998mnist} 运动序列）上预训练的模型，任务是迁移到域 B 的 sprite 短剧；每轮体检（逐层权重谱、死通道率、梯度范数、时序抖动）、开方、校验、手术、康复与门控。它和模型编辑文献里的 ROME、MEMIT、任务算术一样是“编辑而非重训练”\cite{meng2022rome,meng2023memit,ilharco2023task}，区别在于把 LLM 的权限收缩为开处方。\ds 只能从 6 个封闭原语里选（幅度剪枝、权重缩放、GN 增益缩放、SVD 低秩、死通道重置、选择性解冻），其中只调归一化增益的轻量基线与 Surgical Fine-Tuning、BitFit 的思路相近\cite{hartvigsen2023surgical,zaken2022bitfit}；每个原语的参数都有闭区间约束，例如 \texttt{sparsity} $\in[0,0.9)$，不允许把整层剪光，\texttt{finetune\_steps} $\in[0,2000]$；未知字段直接报错；处方不合法时把错误原文回传给模型重写一次。执行由确定性代码完成，康复只训练本轮真正改到的参数，术后不优于最佳快照则回滚。这条线在预注册的 17 个场景上得到的是条件性结论：域 B 迁移主实验里全量微调最好（MSE 0.009096、SSIM 0.7481），\ds 处方（0.015259、0.4897）没有超过随机处方（0.012788、0.5020），只优于规则处方（0.016410、0.4354）；“样本极少 $+$ 步数很多”时全量微调会把源域 SSIM 从 0.7545 打到 0.0695，受限编辑几乎无损（0.7038）。
+
+
+    \section{局限}
+
+    零前向口径下本项目最好 2.030 分，是博客 517.4 的 0.39\%。带前向预算的 349.288 不能用来论证零前向能力，表~\ref{tab:main} 中四行直写结果都不属于博客实验 5 的口径。
+
+    噪声随分数放大，单轮读数不可强读。200 局读数的 95\% 噪声带在 8 分时约 $\pm1.2$、38 分时 $\pm5.7$、120 分时 $\pm18\sim21$、320 分时 $\pm36$；同一份权重 10 次读数极差 69.4。交付配置只有 2 次读数，它相对对照配置的 $+29.6$ 只能读作“很可能更好”。
+
+    视频线的三种投毒强度不同，所有指标来自单 checkpoint、单评估种子、单一 300 条验证集，没有跨种子显著性，“优于随机”只指原始指标数值更好。
+
+    项目最初替模型设计了 danger 与 gauge 两个语义通道，三次实验分别是无效、有害（$-0.596$）、模型自己不接。模型需要的是足够的单元与前向反馈，替它造特征没有用。
+
+    三个延伸实验划出了边界：二维高斯污染上手术只补回 34.6\% 的伤害；真实图像一格（CIFAR-10 / ResNet-18，1{,}117 万参数）模型修不动；MNIST 十类任务上权重差的方向余弦有 0.8792，准确率仍只有 0.4989，和随机差不多。参数一多、类别一多，模型修不动。
+
+    复现方面，仓库 \texttt{README.md} 给出三套环境的 pip freeze、安装与运行命令。评测一份权重 50 局为秒级，1{,}000 局终评 1$\sim$6 分钟（CPU）；50 轮前向四档并发约 44 分钟；PPO 每臂约 5.24 小时（双 4090D）；视频线的注入、6 次诊断与 5 臂评测在单卡笔记本上完成，没有单独计时。作者能解释的核心实现：\texttt{w128b\_build.py}（构造器）、\texttt{w128b\_forward.py}（前向驱动与十项读数）、\texttt{v1\_core.py}（注入、诊断映射与三种修复）、\texttt{neurosurg/schema.py}（处方校验）。
+
+
+    \section*{AI 使用声明}
+    实验设计、任务派发与结果核验由作者完成；Breakout 权重的具体数值由 DeepSeek-V4.1-Flash 在 \dsh 的 worker 会话内以构造器形式生成；视频线的盲诊断与处方由 DeepSeek 模型给出，修复代码与评测脚本由 AI 辅助编写。
+
+    \printbibliography[title={参考资料}]
+\end{document}
