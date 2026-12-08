@@ -4,7 +4,7 @@
 
 本项目研究一个具体问题：**不经过任何梯度计算，让大语言模型直接写出一个神经网络的权重**，这条路能走多远、瓶颈在哪里。主线实验在 MinAtar Breakout 上把分数从零前向的 2.030 分迭代到带前向预算的 349.288 分（统一 1,000 局口径）。仓库另外包含四个子项目：Atari ALE Breakout 上的迁移（breakout-atari）、小型视频预测模型的 LLM 神经外科（video-diagnosis）、高斯污染注入（gaussian-contamination）、CIFAR-10 上的权重手术（cifar-surgery）。
 
-仓库地址：<https://github.com/DSM-DSM/LLM-Weight-Space-Programming>。本节写入时 `main` 分支的提交为 `bc0a37c`。仓库于 2026-11-23 创建，2026-11-24 首次推送至 GitHub；此后的提交仍在同一 `main` 分支，最新提交见该仓库的提交历史页。
+仓库地址：<https://github.com/DSM-DSM/LLM-Weight-Space-Programming>。代码定稿提交为 `7e65b36e166ba08bd6953a30a77a8b69653642bb`（2026-12-08）；此后的提交只改本 README，不涉及代码，`main` 分支最新提交见该仓库的提交历史页。仓库于 2026-11-23 创建，2026-11-24 首次推送至 GitHub。期末报告、演示 PDF 与提交压缩包的构成见第十一节。
 
 ## 一、成员及分工
 
@@ -231,7 +231,7 @@ LLM-Weight-Space-Programming/
 │   ├── results/               评测 JSON 与轮次台账，根上留演示页要读的 w32b_rounds.json 与初始任务书
 │   │   ├── probe/  weights/  eval/  baseline/     四类结果按来源分组
 │   ├── docs/                  design / eval / forward_log / probe / baseline / receipts
-│   ├── slides/                演示页 HTML、模板与生成器
+│   ├── slides/                演示页 HTML、导出的 PDF（make_slides_pdf.py）与模板；生成器已过时
 │   ├── figs/                  图件
 │   └── README.md
 ├── breakout-atari/            Atari ALE Breakout：编码器 v1/v2、A 路与 A+ 路
@@ -254,6 +254,7 @@ LLM-Weight-Space-Programming/
 ├── env-setup/                 三套 pip freeze 与环境说明（已清洗）
 │   ├── llm-surgery/  new5090/  ruc5090/           每台机器一个子目录：freeze + 环境说明
 │   └── scripts/               装环境与验收脚本（01-install / 02-verify / 03-acceptance / probe_env）
+├── report/                    期末报告源码：report.tex、reference.bib、latexmkrc、figures/；产物在 out/（不入库）
 ├── docs/inventory/            资产盘点报告
 └── _migration/                迁移清单与 MD5 核对记录（不入 git）
 ```
@@ -306,3 +307,22 @@ Atari ALE Breakout 侧（同一套 5 seed × 200 局口径，sticky 0.1）：
 ## 十、许可
 
 代码以 MIT 许可发布，全文见 `LICENSE`。复用的第三方组件遵循各自许可（见第五节）。
+
+## 十一、期末报告与提交包
+
+期末报告共 8 页（含参考资料），源码在 `report/`：`report.tex`（ctexart + XeLaTeX）、`reference.bib`（biblatex，第一条即原始博客）、`latexmkrc` 与 `figures/`（7 张图，来源与数据出处见 `report/figures/README.md`）。编译只需在 `report/` 目录运行 `latexmk`，中间产物与 `report.pdf` 全部写入 `report/out/`（不入库）。报告第 3 节按逐轮记录拆解 w128b 会话第 0→1 轮与第 1→3 轮的"读数、诊断、改动"，第 4 节给出三种投毒方法、DeepSeek 的盲诊断推理链与修复代码；表中的数字均取自 `results/` 与 `data/` 下的原始记录，并附逐步算式。
+
+演示 PDF 为 `breakout-minatar/slides/SLIDES_weight_space_breakout.pdf`，21 页（封面、4 个幕头、16 页正文），由 `python breakout-minatar/slides/make_slides_pdf.py` 从演示页 HTML 逐节导出（需要 `playwright`、`pymupdf` 与本机 Edge）。
+
+提交压缩包 `final-2026001411.zip`（顶层目录 `final-2026001411/`）的构成如下。
+
+|:---:|:---:|
+|:---:|:---:|
+| 组成 | 说明 |
+| 代码与记录 | 定稿提交 `7e65b36` 的全部 git 跟踪文件，再按下表剔除三类中间数据与一份旧备份；剔除项不含任何代码 |
+| 新增两件 | 顶层 `report.pdf`（`report/out/report.pdf` 的副本）与 `slides.pdf`（上述演示 PDF 的副本） |
+| 剔除：逐轮权重快照 | `breakout-minatar/data/w*_round_data/*.npz` 与 `data/w32b_round_weights/*.npz`，294 个文件、141.0 MB |
+| 剔除：逐局原始记录 | `breakout-minatar/data/w64b_round_data/*_record.json`，50 个文件、31.1 MB |
+| 剔除：旧备份 | `breakout-minatar/slides/SLIDES_backup_20261123.pdf`，6.2 MB，已被新导出的 PDF 取代 |
+
+剔除的三类都是可重建的中间数据或旧备份。同目录的参数、预算与前向摘要 JSON（`*_params_round*.json`、`*_budget_round*.json`、`*_forward.json`、`*_build.json`）与逐轮日志全部保留，逐轮权重可由它们配合各容量档的 `code/weights/w*_build.py` 重建（w128b 的重建已核对 md5 与快照一致），逐局记录可由 `w*_forward.py --round k` 重跑得到。仓库本身（GitHub 与 `git archive`）仍完整包含这些文件。
